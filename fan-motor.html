@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="ซ่อมมอเตอร์พัดลมไฟฟ้า | สื่อการเรียนการสอน" data-title-en="Fan Motor Repair | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ซ่อมมอเตอร์พัดลมไฟฟ้า | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.fm-coil-tbl td.hi { font-weight:700; color:var(--primary-dark); }
+.fm-steps { counter-reset:fm-step; list-style:none; padding:0; margin:0; }
+.fm-steps > li { counter-increment:fm-step; position:relative; padding:0.55rem 0 0.55rem 2.4rem; border-bottom:1px solid var(--border); }
+.fm-steps > li:last-child { border-bottom:none; }
+.fm-steps > li::before { content:counter(fm-step); position:absolute; left:0; top:0.45rem; width:1.7rem; height:1.7rem; line-height:1.7rem; text-align:center; border-radius:50%; background:var(--primary); color:#fff; font-weight:700; font-size:0.85rem; }
+.fm-steps ol { margin:0.4rem 0 0.2rem 1.2rem; padding:0; }
+
+/* ---------- Interactive speed-switch simulator ---------- */
+#fan-motor-sim { --fms-amber:#f59e0b; }
+.fms-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem; margin-bottom:.9rem; }
+.fms-btn { min-width:64px; padding:.45rem .9rem; border:2px solid var(--border); border-radius:12px; background:var(--card); color:var(--text); font-family:inherit; font-size:1.05rem; font-weight:700; line-height:1.25; cursor:pointer; transition:.18s; }
+.fms-btn:hover { border-color:var(--primary); transform:translateY(-1px); }
+.fms-btn small { display:block; font-size:.66rem; font-weight:500; opacity:.85; }
+.fms-btn-on { background:var(--primary); border-color:var(--primary); color:#fff; box-shadow:0 5px 16px rgba(37,99,235,.32); }
+.fms-btn-fuse { margin-left:.6rem; font-size:.95rem; }
+.fms-btn-fuse:hover { border-color:#dc2626; }
+.fms-btn-blown { background:#dc2626; border-color:#dc2626; color:#fff; box-shadow:0 5px 16px rgba(220,38,38,.32); }
+.fms-fuse rect { fill:var(--bg); stroke:var(--text-light); stroke-width:2; transition:.2s; }
+.fms-fuse path { stroke:var(--text); stroke-width:2.6; stroke-linecap:round; fill:none; }
+.fms-fuse text { font-size:10.5px; font-weight:700; fill:var(--text-light); }
+.fms-fuse .fms-f-bad { display:none; }
+.fms-fuse.fms-blown .fms-f-ok { display:none; }
+.fms-fuse.fms-blown .fms-f-bad { display:block; }
+.fms-fuse.fms-blown rect { fill:#fee2e2; stroke:#dc2626; }
+.fms-fuse.fms-blown path { stroke:#dc2626; }
+.fms-fuse.fms-blown text { fill:#dc2626; }
+.fms-desc-bad { border-left-color:#dc2626; }
+.fms-desc-bad h4 { color:#b91c1c; }
+#fms-canvas svg { width:100%; height:auto; font-family:inherit; }
+.fms-base path { fill:none; stroke:var(--border); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+.fms-coil { fill:none; stroke-width:3; stroke-linecap:round; }
+.fms-c-choke { stroke:var(--secondary); } .fms-c-run { stroke:var(--primary); } .fms-c-start { stroke:#dc2626; }
+.fms-c-choke-t { fill:var(--secondary); } .fms-c-run-t { fill:var(--primary); } .fms-c-start-t { fill:#dc2626; }
+.fms-c-run-f { fill:var(--primary); } .fms-c-start-f { fill:#dc2626; }
+.fms-live { fill:none; stroke:var(--fms-amber); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; opacity:.38; transition:opacity .25s; }
+.fms-live-run { stroke:var(--primary); } .fms-live-start { stroke:#dc2626; }
+.fms-waiting { stroke-dasharray:9 8; opacity:.6; }
+.fms-src { fill:var(--card); stroke:var(--text-light); stroke-width:2; }
+.fms-sine { fill:none; stroke:var(--text); stroke-width:2; stroke-linecap:round; }
+.fms-box { fill:var(--card); stroke:var(--border); stroke-width:2; }
+.fms-pad rect { fill:var(--bg); stroke:var(--border); stroke-width:2; transition:.2s; }
+.fms-pad text { fill:var(--text); font-weight:700; font-size:15px; transition:.2s; }
+.fms-pad-on rect { fill:var(--fms-amber); stroke:var(--fms-amber); }
+.fms-pad-on text { fill:#fff; }
+.fms-lbl { fill:var(--text); font-weight:700; font-size:13px; }
+.fms-dim { fill:var(--text-light); font-weight:500; }
+.fms-val { font-size:11px; font-weight:700; fill:var(--text-light); }
+.fms-name { font-size:12.5px; font-weight:700; }
+.fms-tap { fill:var(--secondary); }
+.fms-dimfill { fill:var(--text-light); }
+.fms-node-ring { fill:var(--card); stroke:var(--border); stroke-width:1.5; }
+.fms-node { fill:var(--text); }
+.fms-cap { stroke:var(--text); stroke-width:3.5; stroke-linecap:round; }
+.fms-pivot { fill:var(--text); }
+.fms-wiper { fill:none; stroke:var(--text); stroke-width:5; stroke-linecap:round; transition:d .2s; }
+.fms-stator { fill:none; stroke:var(--border); stroke-width:2; stroke-dasharray:5 7; }
+.fms-blades path { fill:var(--accent); opacity:.9; }
+.fms-hub { fill:var(--text-light); }
+.fms-wind path { fill:none; stroke:var(--accent); stroke-width:2.5; stroke-linecap:round; }
+.fms-wind { transition:opacity .5s; }
+.fms-readout { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-top:.6rem; }
+.fms-cell { flex:1 1 120px; max-width:180px; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:.5rem .7rem; text-align:center; }
+.fms-cell b { display:block; font-size:1.1rem; color:var(--primary); }
+.fms-cell span { font-size:.72rem; color:var(--text-light); }
+.fms-meter { height:10px; border-radius:999px; background:var(--border); overflow:hidden; margin:.8rem auto 0; max-width:560px; }
+.fms-meter i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--secondary),var(--accent)); transition:width .5s; }
+.fms-desc { margin-top:.9rem; border-left:4px solid var(--primary); background:var(--bg); border-radius:0 10px 10px 0; padding:.7rem .95rem; }
+.fms-desc h4 { margin:0 0 .35rem; font-size:1rem; color:var(--primary); }
+.fms-desc p { margin:0 0 .4rem; }
+.fms-desc p:last-child { margin-bottom:0; }
+.fms-legend { display:flex; flex-wrap:wrap; gap:.9rem; justify-content:center; margin-top:.7rem; font-size:.78rem; color:var(--text-light); }
+.fms-legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:.3rem; vertical-align:middle; }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">🌀</div>
+    <div>
+      <h1 class="th-only">ซ่อมมอเตอร์พัดลมไฟฟ้า</h1>
+      <h1 class="en-only">Electric Fan Motor Repair</h1>
+      <p class="th-only">มอเตอร์คาปาซิเตอร์รัน • ขดรัน/ขดสตาร์ท/ขดโช้ค • หาขั้วสายด้วยมัลติมิเตอร์ • ตรวจอาการเสีย</p>
+      <p class="en-only">Capacitor-run motor • Run/start/choke windings • Finding leads with a multimeter • Fault diagnosis</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card" style="border-left:4px solid var(--secondary); display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+    <div style="font-size:2rem;">📥</div>
+    <div style="flex:1; min-width:220px;">
+      <strong class="th-only">อยากได้ไฟล์ PDF เก็บไว้อ่าน?</strong><strong class="en-only">Want the PDF to keep?</strong><br>
+      <span class="th-only">ใบความรู้ฉบับเต็มของบทนี้อยู่ในหมวด "งานซ่อม" ที่หน้าดาวน์โหลด</span>
+      <span class="en-only">The full worksheet for this lesson is in the "Repair" section of the downloads page</span>
+    </div>
+    <a class="btn btn-green" href="downloads.html?cat=repair&amp;file=pdf%2Fworkshop%2F%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B9%80%E0%B8%8A%E0%B9%87%E0%B8%84_%E0%B8%A1%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9E%E0%B8%B1%E0%B8%94%E0%B8%A5%E0%B8%A1%E0%B9%84%E0%B8%9F%E0%B8%9F%E0%B9%89%E0%B8%B2.pdf"><span class="th-only">เปิดหน้าดาวน์โหลด →</span><span class="en-only">Open Downloads →</span></a>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">วัตถุประสงค์การเรียนรู้</span><span class="en-only">Learning Objectives</span></div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li>บอกโครงสร้างขดลวด 3 ชุดในมอเตอร์พัดลม (ขดรัน / ขดสตาร์ท / ขดโช้ค) และหน้าที่ของแต่ละชุดได้</li>
+        <li>วัดค่าความต้านทานขดลวดด้วยมัลติมิเตอร์ และแปลผลว่าขดลวดขาด/ช็อตรอบ/ปกติได้</li>
+        <li>หาขั้วสาย R / S / 1 / 2 / 3 ของพัดลมทั้งแบบ 5 สายและ 6 สายได้ด้วยตัวเอง แม้ไม่ทราบสีสายเดิม</li>
+        <li>วิเคราะห์อาการเสียเบื้องต้นจากค่าที่วัดได้</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li>Identify the 3 windings in a fan motor (run / start / choke) and what each one does</li>
+        <li>Measure winding resistance with a multimeter and interpret open / shorted / normal</li>
+        <li>Identify the R / S / 1 / 2 / 3 leads on both 5-wire and 6-wire fans without knowing the original wire colors</li>
+        <li>Diagnose basic faults from the readings</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1. โครงสร้าง -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">มอเตอร์พัดลมคืออะไร</span><span class="en-only">What Kind of Motor Is It?</span></div>
+    <div class="card">
+      <p class="th-only">พัดลมไฟฟ้าในบ้านเกือบทั้งหมดใช้ <strong>มอเตอร์ไฟฟ้ากระแสสลับ 1 เฟส ชนิดคาปาซิเตอร์รันมอเตอร์ (Capacitor Run Motor)</strong> — อาศัยตัวเก็บประจุสร้างสนามแม่เหล็กหมุนให้มอเตอร์เริ่มหมุนและวิ่งต่อได้ ภายในมีขดลวด 3 ชุดพันอยู่ร่วมแกนเดียวกัน:</p>
+      <p class="en-only">Almost every household fan uses a <strong>single-phase capacitor-run AC motor</strong> — a capacitor creates a rotating magnetic field that starts and sustains the spin. Inside, three windings share the same core:</p>
+      <div class="table-scroll" style="overflow-x:auto;">
+      <table class="fm-coil-tbl">
+        <thead><tr>
+          <th><span class="th-only">ขดลวด</span><span class="en-only">Winding</span></th>
+          <th><span class="th-only">ค่าความต้านทานทั่วไป</span><span class="en-only">Typical Resistance</span></th>
+          <th><span class="th-only">หน้าที่</span><span class="en-only">Role</span></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td class="hi"><span class="th-only">ขดรัน (Run)</span><span class="en-only">Run</span></td>
+            <td>~350 Ω</td>
+            <td><span class="th-only">ทำให้มอเตอร์หมุนต่อเนื่อง ทำงานตลอดเวลาที่พัดลมเปิด</span><span class="en-only">Keeps the motor spinning; energized the whole time the fan runs</span></td>
+          </tr>
+          <tr>
+            <td class="hi"><span class="th-only">ขดสตาร์ท (Start)</span><span class="en-only">Start</span></td>
+            <td>~400 Ω</td>
+            <td><span class="th-only">ให้แรงบิดเริ่มหมุน ลวดเล็กกว่าขดรัน ทำงานร่วมกับคาปาซิเตอร์ — พัดลมเป็นแบบคาปาซิเตอร์รัน ขดนี้จึง<strong>ทำงานตลอดเวลาเช่นเดียวกับขดรัน</strong> ไม่ได้ถูกตัดออกหลังสตาร์ท</span><span class="en-only">Provides starting torque; thinner wire than the run winding, works with the capacitor — since a fan is a capacitor-run motor, this winding <strong>stays energized the whole time</strong> like the run winding, it is not switched out after starting</span></td>
+          </tr>
+          <tr>
+            <td class="hi"><span class="th-only">ขดโช้ค (Choke)</span><span class="en-only">Choke</span></td>
+            <td>~80 Ω × 2</td>
+            <td><span class="th-only">ลดแรงดันไปหน่วงความเร็ว แบ่งเป็น 2 ชุดเพื่อให้ได้ความเร็ว 3 ระดับ</span><span class="en-only">Drops voltage to slow the motor; split into 2 sections so the switch gives 3 speeds</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div style="text-align:center; margin-top:1.1rem;">
+        <svg viewBox="0 0 470 272" style="max-width:100%;height:auto;font-family:inherit;font-size:11px;" role="img" aria-label="Fan motor winding diagram">
+          <defs>
+            <marker id="fm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0,1 L9,5 L0,9 z" fill="var(--text-light)"/>
+            </marker>
+            <filter id="fm-soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#0f172a" flood-opacity=".16"/>
+            </filter>
+          </defs>
+
+          <!-- speed direction arrow -->
+          <line x1="21" y1="222" x2="21" y2="134" stroke="var(--text-light)" stroke-width="1.4" marker-end="url(#fm-arrow)"/>
+          <text class="th-only" x="9" y="180" text-anchor="middle" fill="var(--text-light)" font-size="9" transform="rotate(-90 9 180)">เร็วขึ้น</text>
+          <text class="en-only" x="9" y="180" text-anchor="middle" fill="var(--text-light)" font-size="9" transform="rotate(-90 9 180)">faster</text>
+
+          <!-- terminal block -->
+          <rect x="30" y="24" width="40" height="212" rx="11" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" filter="url(#fm-soft)"/>
+
+          <!-- ===== run winding ===== -->
+          <g stroke="var(--primary)" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M70,44 h42 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 L405,120"/>
+          </g>
+          <circle cx="70" cy="44" r="4.5" fill="var(--primary)"/>
+          <text x="50" y="48" text-anchor="middle" fill="var(--primary)" font-weight="700" font-size="13">R</text>
+          <text class="th-only" x="192" y="26" text-anchor="middle" fill="var(--primary)" font-weight="700">ขดรัน (Run) · 350 Ω</text>
+          <text class="en-only" x="192" y="26" text-anchor="middle" fill="var(--primary)" font-weight="700">Run winding · 350 Ω</text>
+
+          <!-- ===== start winding ===== -->
+          <g stroke="#dc2626" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M70,90 h42 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 L405,120"/>
+          </g>
+          <circle cx="70" cy="90" r="4.5" fill="#dc2626"/>
+          <text x="50" y="94" text-anchor="middle" fill="#dc2626" font-weight="700" font-size="13">S</text>
+          <text class="th-only" x="192" y="72" text-anchor="middle" fill="#dc2626" font-weight="700">ขดสตาร์ท (Start) · 400 Ω</text>
+          <text class="en-only" x="192" y="72" text-anchor="middle" fill="#dc2626" font-weight="700">Start winding · 400 Ω</text>
+
+          <!-- ===== choke winding (2 sections) + taps 1/2/3 ===== -->
+          <g stroke="var(--secondary)" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M160,196 a15 12 0 0 1 30 0 a15 12 0 0 1 30 0 a15 12 0 0 1 30 0 a15 12 0 0 1 30 0 a15 12 0 0 1 30 0 a15 12 0 0 1 30 0 L405,120"/>
+          </g>
+          <text class="th-only" x="205" y="216" text-anchor="middle" fill="var(--secondary)" font-weight="700" font-size="10">80 Ω</text>
+          <text class="en-only" x="205" y="216" text-anchor="middle" fill="var(--secondary)" font-weight="700" font-size="10">80 Ω</text>
+          <text x="295" y="216" text-anchor="middle" fill="var(--secondary)" font-weight="700" font-size="10">80 Ω</text>
+          <text class="th-only" x="250" y="236" text-anchor="middle" fill="var(--secondary)" font-weight="700">ขดโช้ค (Choke)</text>
+          <text class="en-only" x="250" y="236" text-anchor="middle" fill="var(--secondary)" font-weight="700">Choke winding</text>
+
+          <!-- tap 3: end nearest the common point → no choke at all -->
+          <path d="M70,140 H340 V196" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="70" cy="140" r="4.5" fill="var(--secondary)"/>
+          <circle cx="340" cy="196" r="3.4" fill="var(--secondary)"/>
+          <text x="50" y="144" text-anchor="middle" fill="var(--secondary)" font-weight="700" font-size="13">3</text>
+          <text class="th-only" x="80" y="134" fill="var(--text-light)" font-size="9.5">0 Ω — แรงสุด</text>
+          <text class="en-only" x="80" y="134" fill="var(--text-light)" font-size="9.5">0 Ω — fastest</text>
+
+          <!-- tap 2: centre tap → one section -->
+          <path d="M70,178 H250 V196" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+          <circle cx="70" cy="178" r="4.5" fill="var(--secondary)"/>
+          <circle cx="250" cy="196" r="3.4" fill="var(--secondary)"/>
+          <text x="50" y="182" text-anchor="middle" fill="var(--secondary)" font-weight="700" font-size="13">2</text>
+          <text class="th-only" x="80" y="172" fill="var(--text-light)" font-size="9.5">80 Ω — ปานกลาง</text>
+          <text class="en-only" x="80" y="172" fill="var(--text-light)" font-size="9.5">80 Ω — medium</text>
+
+          <!-- tap 1: far end → both sections -->
+          <path d="M70,216 H160 V196" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+          <circle cx="70" cy="216" r="4.5" fill="var(--secondary)"/>
+          <text x="50" y="220" text-anchor="middle" fill="var(--secondary)" font-weight="700" font-size="13">1</text>
+          <text class="th-only" x="80" y="210" fill="var(--text-light)" font-size="9.5">160 Ω — เบาสุด</text>
+          <text class="en-only" x="80" y="210" fill="var(--text-light)" font-size="9.5">160 Ω — slowest</text>
+
+          <!-- ===== common node C ===== -->
+          <circle cx="405" cy="120" r="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+          <circle cx="405" cy="120" r="5" fill="var(--text)"/>
+          <text x="405" y="102" text-anchor="middle" fill="var(--text)" font-weight="700" font-size="13">C</text>
+          <text class="th-only" x="405" y="146" text-anchor="middle" fill="var(--text-light)" font-size="9.5">จุดร่วม</text>
+          <text class="en-only" x="405" y="146" text-anchor="middle" fill="var(--text-light)" font-size="9.5">common</text>
+        </svg>
+        <p class="th-only" style="font-size:.85rem;color:var(--text-light);margin-top:.3rem">ปลายทั้งขดรัน ขดสตาร์ท และขดโช้ค มาบรรจบกันที่จุดร่วม <strong>C</strong> ภายในตัวมอเตอร์ (ต่ออนุกรมกันไว้แล้วจากโรงงาน) — วัดคร่อมปลายสาย R กับ S จะได้ค่าความต้านทานรวมสูงสุด ประมาณ 750 Ω<br>สายเบอร์ <strong>3</strong> ต่อที่ปลายโช้คฝั่งจุดร่วม จึงไม่ผ่านโช้คเลย (0 Ω) ได้แรงดันเต็ม → <strong>แรงสุด</strong>, เบอร์ 2 ผ่านโช้ค 1 ชุด (~80 Ω), เบอร์ 1 ผ่านทั้ง 2 ชุด (~160 Ω) → <strong>เบาสุด</strong></p>
+        <p class="en-only" style="font-size:.85rem;color:var(--text-light);margin-top:.3rem">The run, start, and choke windings all meet at a common point <strong>C</strong> inside the motor (factory-wired in series) — measuring across leads R and S gives the highest combined reading, around 750 Ω<br>Lead <strong>3</strong> taps the choke end at the common point, so it bypasses the choke entirely (0 Ω) and gets full voltage → <strong>fastest</strong>; lead 2 goes through one section (~80 Ω); lead 1 through both (~160 Ω) → <strong>slowest</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. วัดขดลวด -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">วัดค่าขดลวดเพื่อวินิจฉัยอาการเสีย</span><span class="en-only">Measuring Windings to Diagnose Faults</span></div>
+    <div class="card">
+      <p class="th-only">ตั้งมัลติมิเตอร์ไปที่โหมดวัดความต้านทาน แล้ววัดคร่อมแต่ละคู่ขา อาการเสียของขดลวดแบ่งได้ 3 แบบ:</p>
+      <p class="en-only">Set the multimeter to resistance mode and measure across each pair of leads. Winding faults fall into 3 patterns:</p>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong class="th-only">✅ ขดลวดปกติ</strong><strong class="en-only">✅ Normal winding</strong>
+          <p class="th-only" style="margin:.4rem 0 0">วัดค่าได้ตามมาตรฐาน (ขดรัน ~350 Ω, ขดสตาร์ท ~400 Ω, ขดโช้คชุดละ ~80 Ω) ค่าอาจคลาดเคลื่อนได้บ้างตามขนาดลวดของแต่ละยี่ห้อ</p>
+          <p class="en-only" style="margin:.4rem 0 0">Reads close to spec (run ~350 Ω, start ~400 Ω, each choke section ~80 Ω). Values vary a little between brands depending on wire gauge.</p>
+        </div>
+        <div class="warn-box">
+          <strong class="th-only">⚠ ขดลวดขาด (Open)</strong><strong class="en-only">⚠ Open winding</strong>
+          <p class="th-only" style="margin:.4rem 0 0">เข็มมิเตอร์ไม่กระดิกขึ้นเลย (อนันต์ / OL) — ลวดขาดภายใน มักเกิดจากความร้อนสะสม</p>
+          <p class="en-only" style="margin:.4rem 0 0">The needle never moves (infinite / OL) — the wire has broken internally, often from heat build-up</p>
+        </div>
+        <div class="warn-box" style="border-left-color:#dc2626; background:#fef2f2;">
+          <strong class="th-only" style="color:#b91c1c">🔴 ขดลวดช็อตรอบ (Shorted turns)</strong><strong class="en-only" style="color:#b91c1c">🔴 Shorted turns</strong>
+          <p class="th-only" style="margin:.4rem 0 0">วัดค่าได้ 0 หรือน้อยกว่าปกติมาก (เช่น ต่ำกว่า 100 Ω) ฉนวนระหว่างรอบลวดเสื่อม ลัดวงจรกันเอง มอเตอร์จะร้อนจัดและกินกระแสสูงผิดปกติ</p>
+          <p class="en-only" style="margin:.4rem 0 0">Reads 0 or far below normal (e.g. under 100 Ω) — insulation between turns has failed and shorted internally; the motor runs hot and draws abnormally high current</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ส่วนประกอบหลัก -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">ส่วนประกอบหลักของวงจรพัดลม</span><span class="en-only">Main Parts of the Fan Circuit</span></div>
+    <div class="card">
+      <p class="th-only">ก่อนลงมือซ่อม ต้องรู้จักอุปกรณ์ที่เกี่ยวข้องกับวงจรไฟฟ้าของพัดลม ซึ่งมี 5 ส่วนหลัก ตั้งแต่ปลั๊กไฟจนถึงขดลวด:</p>
+      <p class="en-only">Before repairing, know the 5 parts that make up the fan's electrical path, from the plug through to the windings:</p>
+      <ol class="fm-steps">
+        <li><strong class="th-only">สายเสียบปลั๊กไฟ (AC Cord)</strong><strong class="en-only">AC Cord</strong> — <span class="th-only">นำไฟจากเต้ารับเข้าเครื่อง</span><span class="en-only">brings mains power into the unit</span></li>
+        <li><strong class="th-only">สวิตช์ควบคุมความเร็ว (Speed Switch)</strong><strong class="en-only">Speed Switch</strong> — <span class="th-only">เลือกว่าจะป้อนไฟผ่านขดโช้คมากหรือน้อย (ตำแหน่ง 1/2/3)</span><span class="en-only">selects how much choke winding is in the path (position 1/2/3)</span></li>
+        <li>
+          <strong class="th-only">คาปาซิเตอร์ (Capacitor)</strong><strong class="en-only">Capacitor</strong> —
+          <span class="th-only">ต่อคร่อมระหว่างสาย <strong>R กับ S</strong> ทำให้มันไป <strong>อนุกรมกับขดสตาร์ท</strong> (ไม่ใช่ขนานกับขดสตาร์ท) ช่วยเลื่อนเฟสกระแสให้เกิดสนามแม่เหล็กหมุน จึงมีแรงบิดออกตัวและหมุนต่อเนื่อง</span>
+          <span class="en-only">connects between leads <strong>R and S</strong>, which puts it <strong>in series with the start winding</strong> (not in parallel with it). It shifts the current phase to create the rotating field that both starts and keeps the motor turning</span>
+        </li>
+        <li><strong class="th-only">มอเตอร์ (Motor)</strong><strong class="en-only">Motor</strong> — <span class="th-only">ขดลวด 3 ชุดตามหัวข้อก่อนหน้า</span><span class="en-only">the 3 windings covered above</span></li>
+        <li>
+          <strong class="th-only">เทอร์โมฟิวส์ (Thermal Fuse)</strong><strong class="en-only">Thermal Fuse</strong> —
+          <span class="th-only">ฝังอยู่ในกลุ่มขดลวด ต่ออนุกรมอยู่ในเส้นทางไฟของมอเตอร์ ปกติวัดได้ราว 0 Ω แต่ถ้าขดลวดร้อนเกินพิกัด (มักราว 120–150 °C แล้วแต่รุ่น) จะ<strong>ขาดถาวร</strong> ต่อกลับไม่ได้ ต้องเปลี่ยนใหม่ — พัดลมที่ "ไฟเข้าแต่ไม่ทำงานเลยทุกเบอร์" ให้สงสัยตัวนี้ไว้ด้วยเสมอ (ดูวิธีเช็คในหัวข้อพัดลม 6 สาย)</span>
+          <span class="en-only">buried inside the winding bundle, in series with the motor's supply path. It normally reads about 0 Ω, but once the winding overheats past its rating (typically 120–150 °C depending on the model) it <strong>opens permanently</strong> and must be replaced. A fan that is "getting power but dead on every speed" is a classic symptom (see the 6-wire section for how to check it)</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 3b. ซิมโต้ตอบ: ไฟวิ่งอย่างไรเมื่อกดแต่ละเบอร์ -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">ลองกดดู — ไฟวิ่งผ่านอะไรบ้างในแต่ละเบอร์</span><span class="en-only">Try It — Where the Current Flows at Each Speed</span></div>
+    <div class="card">
+      <p class="th-only">กดปุ่มสวิตช์ด้านล่างแล้วดูเส้นทางกระแสไฟในวงจรจริงของพัดลม จุดสีที่วิ่งคือ <strong>กระแสสมมติ</strong> (ไหลจากขั้วบวกไปลบ) สังเกตว่าเบอร์ยิ่งสูง ไฟยิ่งผ่านขดโช้คน้อยลง แรงดันที่ถึงมอเตอร์จึงสูงขึ้น</p>
+      <p class="en-only">Press a switch position below and watch the current path through the fan's actual circuit. The moving dots are <strong>conventional current</strong> (+ to −). Notice that the higher the position, the less choke winding the current passes through, so more voltage reaches the motor.</p>
+
+      <div id="fan-motor-sim">
+        <div class="fms-bar" role="group" aria-label="Speed switch">
+          <button class="fms-btn" data-speed="0" aria-pressed="false">0<small class="th-only">ปิด</small><small class="en-only">off</small></button>
+          <button class="fms-btn" data-speed="1" aria-pressed="false">1<small class="th-only">เบา</small><small class="en-only">low</small></button>
+          <button class="fms-btn" data-speed="2" aria-pressed="false">2<small class="th-only">กลาง</small><small class="en-only">med</small></button>
+          <button class="fms-btn" data-speed="3" aria-pressed="false">3<small class="th-only">แรงสุด</small><small class="en-only">high</small></button>
+          <button class="fms-btn fms-btn-fuse" id="fms-fuse-btn" aria-pressed="false">
+            <span class="fms-lbl-ok">🔥<small class="th-only">จำลองฟิวส์ขาด</small><small class="en-only">blow fuse</small></span>
+            <span class="fms-lbl-bad" hidden>↺<small class="th-only">ใส่ฟิวส์ใหม่</small><small class="en-only">new fuse</small></span>
+          </button>
+        </div>
+
+        <div id="fms-canvas"></div>
+
+        <div class="fms-legend">
+          <span><i style="background:#f59e0b"></i><span class="th-only">กระแสจากปลั๊ก→สวิตช์→โช้ค</span><span class="en-only">plug → switch → choke</span></span>
+          <span><i style="background:var(--primary)"></i><span class="th-only">แยกเข้าขดรัน</span><span class="en-only">run-winding branch</span></span>
+          <span><i style="background:#dc2626"></i><span class="th-only">แยกเข้าขดสตาร์ท + คาปาซิเตอร์</span><span class="en-only">start winding + capacitor</span></span>
+        </div>
+
+        <div class="fms-readout">
+          <div class="fms-cell"><b id="fms-v">—</b><span class="th-only">แรงดันที่ถึงมอเตอร์</span><span class="en-only">voltage at motor</span></div>
+          <div class="fms-cell"><b id="fms-ohm">—</b><span class="th-only">โช้คที่กระแสต้องผ่าน</span><span class="en-only">choke in the path</span></div>
+          <div class="fms-cell"><b id="fms-rpm">—</b><span class="th-only">รอบต่อนาที (โดยประมาณ)</span><span class="en-only">rpm (approx.)</span></div>
+          <div class="fms-cell"><b id="fms-pct">—</b><span class="th-only">กำลัง/แรงลม</span><span class="en-only">power / airflow</span></div>
+        </div>
+        <div class="fms-meter"><i id="fms-fill" style="width:0"></i></div>
+
+        <div class="fms-desc" data-speed="0" hidden>
+          <h4 class="th-only">เบอร์ 0 — สวิตช์ตัดวงจร พัดลมหยุด</h4>
+          <h4 class="en-only">Position 0 — switch open, fan stops</h4>
+          <p class="th-only">หน้าสัมผัสของสวิตช์ไม่ต่อกับเบอร์ไหนเลย วงจรจึงเปิด (open circuit) — <strong>ไม่มีกระแสไหลได้ครบวง</strong> ทั้งขดรัน ขดสตาร์ท และขดโช้คจึงไม่มีกระแส ไม่มีสนามแม่เหล็ก ใบพัดที่ยังหมุนอยู่จะค่อยๆ ช้าลงด้วยแรงเฉื่อยแล้วหยุดเอง</p>
+          <p class="en-only">The switch contacts touch none of the taps, so the circuit is open — <strong>no current can complete the loop</strong>. Run, start and choke windings all carry zero current, no magnetic field is produced, and the spinning blades simply coast down to a stop.</p>
+          <p class="th-only" style="color:#b91c1c"><strong>⚠ ระวัง:</strong> เส้นประสีส้มคือไฟบ้านที่ยัง <em>ค้างอยู่ที่ขั้วสวิตช์</em> ตราบใดที่ยังเสียบปลั๊ก — ปิดสวิตช์ไม่เท่ากับปลอดภัย ต้องถอดปลั๊กก่อนซ่อมเสมอ</p>
+          <p class="en-only" style="color:#b91c1c"><strong>⚠ Careful:</strong> the dashed amber line is live mains still sitting <em>at the switch terminals</em> as long as the plug is in — switching off is not the same as being safe. Always unplug before servicing.</p>
+        </div>
+
+        <div class="fms-desc" data-speed="1" hidden>
+          <h4 class="th-only">เบอร์ 1 — ผ่านขดโช้คทั้ง 2 ชุด → ลมเบาสุด</h4>
+          <h4 class="en-only">Position 1 — through both choke sections → slowest</h4>
+          <p class="th-only">ไฟจากปลั๊ก (L) → สวิตช์เบอร์ 1 → เข้าขดโช้คที่ <strong>ปลายไกลสุด</strong> จึงต้องไหลผ่านโช้คครบทั้ง 2 ชุด (~160 Ω) กว่าจะถึงจุดร่วม C</p>
+          <p class="en-only">Mains (L) → switch position 1 → enters the choke at its <strong>far end</strong>, so the current must pass through both sections (~160 Ω) before reaching common point C.</p>
+          <p class="th-only">ขดโช้คกินแรงดันไปส่วนหนึ่ง เหลือถึงมอเตอร์เพียง ~165 V สนามแม่เหล็กจึงอ่อน แรงบิดน้อย ลมเบาที่สุด — ที่ใช้ "ขดลวด" แทนตัวต้านทานเพราะมันหน่วงด้วยรีแอกแตนซ์ (X<sub>L</sub>) จึงไม่เผาผลาญพลังงานทิ้งเป็นความร้อนมากเท่าตัวต้านทาน</p>
+          <p class="en-only">The choke drops part of the voltage, leaving only ~165 V at the motor: weaker field, less torque, least airflow. A coil is used instead of a resistor because it opposes current by reactance (X<sub>L</sub>), so far less energy is wasted as heat.</p>
+        </div>
+
+        <div class="fms-desc" data-speed="2" hidden>
+          <h4 class="th-only">เบอร์ 2 — ผ่านขดโช้คชุดเดียว → ลมปานกลาง</h4>
+          <h4 class="en-only">Position 2 — through one choke section → medium</h4>
+          <p class="th-only">สวิตช์เบอร์ 2 ต่อเข้าที่ <strong>จุดกลาง (tap)</strong> ของขดโช้ค กระแสจึงผ่านโช้คเพียงชุดเดียว (~80 Ω) แรงดันตกคร่อมโช้คน้อยลง เหลือถึงมอเตอร์ ~190 V</p>
+          <p class="en-only">Position 2 connects to the <strong>centre tap</strong> of the choke, so current passes through only one section (~80 Ω). Less voltage is dropped, leaving about 190 V at the motor.</p>
+          <p class="th-only">สังเกตในภาพว่าครึ่งซ้ายของขดโช้คไม่มีจุดกระแสวิ่งเลย — เพราะกระแสเข้าตรงกลาง ไม่ได้เข้าที่ปลาย</p>
+          <p class="en-only">Notice that the left half of the choke has no current dots at all — the current enters at the middle, not at the end.</p>
+        </div>
+
+        <div class="fms-desc" data-speed="3" hidden>
+          <h4 class="th-only">เบอร์ 3 — ไม่ผ่านโช้คเลย → ลมแรงสุด</h4>
+          <h4 class="en-only">Position 3 — bypasses the choke → fastest</h4>
+          <p class="th-only">สายเบอร์ 3 ต่ออยู่ที่ <strong>ปลายโช้คด้านจุดร่วม C พอดี</strong> กระแสจึงข้ามขดโช้คไปทั้งเส้น (0 Ω) มอเตอร์ได้รับแรงดันเต็ม 220 V</p>
+          <p class="en-only">Lead 3 taps the choke <strong>right at the end nearest common point C</strong>, so the current bypasses the whole choke (0 Ω) and the motor gets the full 220 V.</p>
+          <p class="th-only">เพราะ <strong>กำลังแปรผันตามแรงดันยกกำลังสอง (P ∝ V²)</strong> แรงดันที่มากขึ้นเพียง ~33% จากเบอร์ 1 จึงให้กำลังเกือบสองเท่า สนามแม่เหล็กแรงขึ้น แรงบิดมากขึ้น รอบสูงขึ้น ลมจึงแรงกว่าเบอร์อื่นชัดเจน</p>
+          <p class="en-only">Because <strong>power scales with the square of voltage (P ∝ V²)</strong>, roughly 33% more voltage than position 1 gives nearly double the power — stronger field, more torque, higher rpm, and noticeably more airflow.</p>
+        </div>
+
+        <div class="fms-desc fms-desc-bad" data-speed="blown" hidden>
+          <h4 class="th-only">🔥 เทอร์โมฟิวส์ขาด — กดเบอร์ไหนก็ไม่ทำงาน</h4>
+          <h4 class="en-only">🔥 Thermal fuse blown — dead on every position</h4>
+          <p class="th-only">เทอร์โมฟิวส์ฝังอยู่ในกลุ่มขดลวด ต่ออนุกรมอยู่ในเส้นทางไฟฝั่งนิวทรัลของมอเตอร์ พอมันขาด วงจรจึง<strong>เปิดวงจรทั้งวง</strong> — ลองกดเบอร์ 1/2/3 สลับไปมาดูได้ แขนปัดสวิตช์ยังเลื่อนตามปกติ แต่<strong>ไม่มีจุดกระแสวิ่งเลยสักเบอร์</strong> เพราะกระแสไม่มีทางกลับแหล่งจ่าย</p>
+          <p class="en-only">The thermal fuse is buried in the winding bundle, in series with the motor's neutral-side path. Once it opens, the <strong>whole loop is broken</strong> — switch between 1/2/3 and the wiper still moves, but <strong>not a single current dot flows</strong>, because there is no return path to the supply.</p>
+          <p class="th-only">เส้นประสีส้ม/น้ำเงิน/แดงหมายถึงจุดที่ยัง <strong>มีแรงดันค้างอยู่</strong> แต่ไม่มีกระแส — ไฟยังเดินมาถึงขดลวดทุกชุดจนถึงจุดที่ฟิวส์ขาด</p>
+          <p class="en-only">The dashed amber/blue/red lines mark where <strong>voltage is still present</strong> but no current flows — the mains still reaches every winding right up to the break.</p>
+          <p class="th-only"><strong>วิธีตรวจจริง (ถอดปลั๊กก่อน):</strong> วัดความต้านทานจากสายนิวทรัลไปยังคู่สายคาปาซิเตอร์ ปกติต้องได้ราว 0 Ω ถ้าอ่านได้ <strong>OL / อนันต์</strong> แสดงว่าเทอร์โมฟิวส์ขาด (ดูขั้นตอนที่ 1 ในหัวข้อพัดลม 6 สาย)</p>
+          <p class="en-only"><strong>Checking it for real (unplug first):</strong> measure resistance from the neutral lead to the capacitor pair — it should read about 0 Ω. An <strong>OL / infinite</strong> reading means the thermal fuse has opened (see step 1 of the 6-wire section).</p>
+          <p class="th-only" style="color:#b91c1c"><strong>⚠ อย่าลัดข้ามฟิวส์ทิ้ง</strong> — ฟิวส์ขาดแปลว่ามอเตอร์เคยร้อนจัด (ลูกปืนฝืด ใบพัดติดขัด หรือคาปาเสื่อมจนกินกระแสเกิน) ต้องหาสาเหตุก่อนแล้วเปลี่ยนฟิวส์ตัวใหม่พิกัดเดิม ไม่ใช่ต่อข้ามไป ไม่งั้นครั้งหน้าขดลวดจะไหม้แทน</p>
+          <p class="en-only" style="color:#b91c1c"><strong>⚠ Never bypass the fuse</strong> — it opened because the motor overheated (stiff bearings, jammed blade, or a failing capacitor drawing excess current). Find the cause, then fit a new fuse of the same rating. Shorting it out means the winding burns next time instead.</p>
+        </div>
+
+        <div class="info-box" style="margin-top:1rem">
+          <strong class="th-only">🔀 ที่จุดร่วม C กระแสแยกเป็น 2 ทางเสมอ (ทั้งขดรันและขดสตาร์ททำงานพร้อมกันตลอดเวลา)</strong>
+          <strong class="en-only">🔀 At common point C the current always splits in two (both windings work all the time)</strong>
+          <ul class="content-list th-only" style="margin-top:.5rem">
+            <li><strong style="color:var(--primary)">ทางขดรัน (เส้นน้ำเงิน)</strong> — จาก C ผ่านขดรัน 350 Ω ออกสาย R กลับเข้านิวทรัลโดยตรง เป็นกระแสหลักที่สร้างแรงบิดให้พัดลมหมุนต่อเนื่อง</li>
+            <li><strong style="color:#dc2626">ทางขดสตาร์ท (เส้นแดง)</strong> — จาก C ผ่านขดสตาร์ท 400 Ω ออกสาย S แล้ว <strong>ผ่านคาปาซิเตอร์</strong> ก่อนกลับเข้านิวทรัล คาปาทำให้กระแสในขดสตาร์ท <strong>นำหน้าเฟส</strong> กระแสขดรันประมาณ 90° <em>(ปลายอีกข้างของคาปาไปบรรจบรางนิวทรัล ซึ่งเป็นโหนดเดียวกับขา R อยู่แล้ว — จึงเท่ากับคาปาคร่อม R–S ตามที่ใบงานทั่วไปวาด)</em></li>
+            <li>เมื่อสนามแม่เหล็กของสองขดเกิด <em>ไม่พร้อมกัน</em> และวางเยื้องกันในตัวมอเตอร์ จึงกลายเป็น <strong>สนามแม่เหล็กหมุน</strong> ที่ลากโรเตอร์ให้หมุนตาม — นี่คือเหตุผลที่มอเตอร์ 1 เฟสต้องมีขดสตาร์ทกับคาปาซิเตอร์ ถ้าคาปาเสื่อม พัดลมจะไม่ออกตัวเอง ต้องเอามือปัดใบพัดช่วย</li>
+            <li>พัดลมเป็นแบบ <strong>คาปาซิเตอร์รัน (PSC)</strong> คาปาจึงต่อค้างไว้ตลอด ไม่ได้ตัดออกหลังสตาร์ทเหมือนมอเตอร์คาปาซิเตอร์สตาร์ทของปั๊มน้ำ</li>
+          </ul>
+          <ul class="content-list en-only" style="margin-top:.5rem">
+            <li><strong style="color:var(--primary)">Run branch (blue)</strong> — from C through the 350 Ω run winding, out lead R, straight back to neutral. This is the main current that produces the running torque.</li>
+            <li><strong style="color:#dc2626">Start branch (red)</strong> — from C through the 400 Ω start winding, out lead S, then <strong>through the capacitor</strong> before returning to neutral. The capacitor makes this current <strong>lead</strong> the run current by roughly 90°. <em>(Its far end joins the neutral rail, which is already the same node as lead R — so it is bridging R–S exactly as most worksheets draw it.)</em></li>
+            <li>Because the two fields peak at <em>different instants</em> and the windings sit at an angle to each other, the result is a <strong>rotating magnetic field</strong> that drags the rotor around — this is why a single-phase motor needs a start winding and a capacitor. If the capacitor fails, the fan will not start on its own and needs a push.</li>
+            <li>A fan is a <strong>permanent-split-capacitor (PSC)</strong> motor, so the capacitor stays in circuit permanently — it is not switched out after starting like the capacitor-start motor in a water pump.</li>
+          </ul>
+        </div>
+
+        <p class="th-only" style="font-size:.8rem;color:var(--text-light);margin-top:.8rem">* ตัวเลขแรงดัน/รอบเป็นค่าโดยประมาณเพื่อการเรียนรู้ ค่าจริงต่างกันไปตามรุ่นและขนาดมอเตอร์</p>
+        <p class="en-only" style="font-size:.8rem;color:var(--text-light);margin-top:.8rem">* Voltage and rpm figures are approximate teaching values; real numbers vary by model and motor size.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. หาขั้วสาย 5 สาย -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">หาขั้วสาย — พัดลมรุ่นเก่า (5 สาย)</span><span class="en-only">Finding Leads — Older Fans (5 Wires)</span></div>
+    <div class="card">
+      <p class="th-only">พัดลมรุ่นเก่าสายไฟทั้ง 5 เส้น (R, S, 1, 2, 3) จะยาวเท่ากันหมด เพราะทุกเส้นร้อยลงมาต่อกับสวิตช์ที่ฐานพัดลม หากไม่ทราบขั้วสายเดิม ให้ไล่ตามขั้นตอนนี้:</p>
+      <p class="en-only">On older fans all 5 leads (R, S, 1, 2, 3) are the same length, since every one of them routes down to the switch at the base. If the original colors are unknown, work through these steps:</p>
+      <ol class="fm-steps">
+        <li>
+          <strong class="th-only">หาคู่สายคาปาซิเตอร์:</strong><strong class="en-only">Find the capacitor pair:</strong>
+          <span class="th-only">วัดความต้านทานทีละคู่จนหมด คู่ที่ได้ <strong>ค่าความต้านทานสูงที่สุด (ประมาณ 750 Ω)</strong> คือสายสำหรับต่อเข้าคาปาซิเตอร์ (คือคู่ R–S)</span>
+          <span class="en-only">Measure every possible pair. The pair with the <strong>highest reading (about 750 Ω)</strong> is the one that connects to the capacitor (this is the R–S pair)</span>
+          <p class="th-only" style="font-size:.85rem;color:var(--text-light);margin:.3rem 0 0"><em>วิเคราะห์อาการเสีย: หากเข็มไม่ขึ้นเลยแสดงว่าขดรันหรือขดสตาร์ทขาด</em></p>
+          <p class="en-only" style="font-size:.85rem;color:var(--text-light);margin:.3rem 0 0"><em>Fault check: if the needle never moves, the run or start winding is open</em></p>
+        </li>
+        <li>
+          <strong class="th-only">หาคู่สายสวิตช์ (1, 2, 3):</strong><strong class="en-only">Find the switch leads (1, 2, 3):</strong>
+          <span class="th-only">นำสายมิเตอร์เส้นหนึ่งจับที่สายคาปาซิเตอร์ <strong>เส้นใดเส้นหนึ่ง</strong> (ตอนนี้ยังไม่ต้องรู้ว่าเส้นไหนคือ R เส้นไหนคือ S — ขั้นตอนที่ 3 จะแยกให้เอง จับเส้นไหนก็ได้ลำดับเบอร์ออกมาเหมือนกัน) แล้วใช้มิเตอร์อีกเส้นไล่วัดปลายสายที่เหลือ 3 เส้น</span>
+          <span class="en-only">Hold one meter lead on <strong>either</strong> capacitor lead (no need to know yet which is R and which is S — step 3 sorts that out, and either one gives the same ordering), then use the other to probe the remaining 3 leads</span>
+          <ol>
+            <li class="th-only">ค่าน้อยที่สุด 👉 ต่อสวิตช์เบอร์ 3 (แรงสุด)</li><li class="en-only">Lowest value 👉 wire to switch position 3 (fastest)</li>
+            <li class="th-only">ค่าปานกลาง 👉 ต่อสวิตช์เบอร์ 2</li><li class="en-only">Middle value 👉 switch position 2</li>
+            <li class="th-only">ค่ามากที่สุด 👉 ต่อสวิตช์เบอร์ 1 (เบาสุด)</li><li class="en-only">Highest value 👉 switch position 1 (slowest)</li>
+          </ol>
+        </li>
+        <li>
+          <strong class="th-only">หาจุดต่อสายนิวทรัล (N):</strong><strong class="en-only">Find the neutral lead (N):</strong>
+          <span class="th-only">นำสายมิเตอร์เส้นหนึ่งจับที่สายสวิตช์เบอร์ 3 อีกเส้นไล่วัดปลายสายคาปาซิเตอร์ทั้ง 2 เส้น ฝั่งที่วัดได้ความต้านทานน้อยกว่าคือปลายของขดรัน ให้นำสายนิวทรัล (N) จากปลั๊กไฟมาต่อที่จุดนี้</span>
+          <span class="en-only">Hold one lead on switch position 3, and probe both capacitor leads with the other. Whichever reads lower resistance is the run-winding end — connect the plug's neutral (N) there</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 5. หาขั้วสาย 6 สาย -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">หาขั้วสาย — พัดลมรุ่นปัจจุบัน (6 สาย)</span><span class="en-only">Finding Leads — Newer Fans (6 Wires)</span></div>
+    <div class="card">
+      <p class="th-only">พัดลมรุ่นใหม่นิยมติดตั้งคาปาซิเตอร์ไว้ด้านบนกระโหลกมอเตอร์เลย จึงมีสายสั้น 2 เส้นอยู่ด้านบน (ต่อคาปาซิเตอร์อยู่แล้ว) และมีสายยาว 4 เส้นร้อยลงมาที่ฐาน คือ นิวทรัล (N) 1 เส้น และสายเข้าสวิตช์ 3 เส้น</p>
+      <p class="en-only">Newer fans mount the capacitor right on top of the motor housing, so 2 short leads up top are already wired to it, leaving 4 long leads down to the base: 1 neutral (N) and 3 switch leads</p>
+      <ol class="fm-steps">
+        <li>
+          <strong class="th-only">หาจุดต่อสายนิวทรัล (N) และเช็คเทอร์โมฟิวส์:</strong><strong class="en-only">Find neutral (N) and check the thermal fuse:</strong>
+          <span class="th-only">นำสายสั้น 2 เส้นด้านบนมา พันต่อกลับรวมกันไว้ชั่วคราว ใช้มิเตอร์เส้นหนึ่งจับที่จุดนี้ แล้วไล่วัดสายยาวทั้ง 4 เส้น เส้นที่วัดได้ <strong>0 โอห์ม</strong> คือสายนิวทรัล (N)</span>
+          <span class="en-only">Twist the 2 short top leads together temporarily. Probe there with one meter lead and check all 4 long leads with the other — the one reading <strong>0 Ω</strong> is neutral (N)</span>
+          <p class="th-only" style="font-size:.85rem;color:var(--text-light);margin:.3rem 0 0"><em>วิเคราะห์อาการเสีย: หากวัดแล้วเข็มไม่ขึ้นเลย แสดงว่าเทอร์โมฟิวส์ขาด</em></p>
+          <p class="en-only" style="font-size:.85rem;color:var(--text-light);margin:.3rem 0 0"><em>Fault check: if nothing reads at all, the thermal fuse has blown</em></p>
+        </li>
+        <li>
+          <strong class="th-only">ต่อคาปาซิเตอร์:</strong><strong class="en-only">Reconnect the capacitor:</strong>
+          <span class="th-only">แกะสายสั้น 2 เส้นออกจากกัน แล้วนำไปต่อกับคาปาซิเตอร์ได้เลย</span>
+          <span class="en-only">Untwist the 2 short leads and wire them straight to the capacitor</span>
+          <p class="th-only" style="font-size:.85rem;color:var(--text-light);margin:.3rem 0 0"><em>หากวัดความต้านทานคู่สายสั้นนี้ควรได้ประมาณ 750 Ω หากเข็มไม่ขึ้นแสดงว่าขดลวดขาด</em></p>
+          <p class="en-only" style="font-size:.85rem;color:var(--text-light);margin:.3rem 0 0"><em>This pair should read about 750 Ω — if it reads nothing, a winding is open</em></p>
+        </li>
+        <li>
+          <strong class="th-only">หาคู่สายสวิตช์ (1, 2, 3):</strong><strong class="en-only">Find the switch leads (1, 2, 3):</strong>
+          <span class="th-only">นำสายมิเตอร์เส้นหนึ่งจับที่สายยาวนิวทรัล (N) อีกเส้นไล่วัดปลายสายยาวที่เหลือ 3 เส้น</span>
+          <span class="en-only">Hold one meter lead on the long neutral (N), and probe the remaining 3 long leads with the other</span>
+          <ol>
+            <li class="th-only">ค่าความต้านทานมากที่สุด 👉 ต่อสวิตช์เบอร์ 1 (หมุนช้าสุด)</li><li class="en-only">Highest reading 👉 switch position 1 (slowest)</li>
+            <li class="th-only">ค่าปานกลาง 👉 ต่อสวิตช์เบอร์ 2 (หมุนปานกลาง)</li><li class="en-only">Middle reading 👉 switch position 2 (medium)</li>
+            <li class="th-only">ค่าน้อยที่สุด 👉 ต่อสวิตช์เบอร์ 3 (หมุนเร็วสุด)</li><li class="en-only">Lowest reading 👉 switch position 3 (fastest)</li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 6. ข้อควรจำสำหรับช่างเทคนิค -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">ข้อควรจำสำหรับช่างเทคนิค</span><span class="en-only">Technician Notes</span></div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li><strong>การตั้งย่านวัด:</strong> ตั้งมัลติมิเตอร์แบบเข็มไปที่ย่าน X10 จะอ่านค่าได้สะดวกที่สุด (นำค่าบนหน้าปัดมาคูณ 10 จะได้ค่าโอห์มที่แท้จริง)</li>
+        <li><strong>ข้อยกเว้นเรื่องค่าโอห์ม:</strong> ค่าความต้านทานที่ระบุเป็นเพียงค่ามาตรฐาน หากเป็นมอเตอร์ขนาดใหญ่ที่ใช้ลวดเส้นใหญ่ขึ้น ค่าความต้านทานอาจต่ำลงได้โดยไม่ใช่อาการเสีย</li>
+        <li><strong>การฟันธงอาการช็อต:</strong> หากมอเตอร์ช็อตรอบ ค่าความต้านทานจะตกต่ำมากอย่างเห็นได้ชัด (เช่น เหลือต่ำกว่า 100 Ω) แต่หากวัดได้ค่าโอห์มสูงกว่าปกติมักจะไม่มีปัญหา เพราะผู้ผลิตอาจลดขนาดขดลวดเพื่อประหยัดต้นทุน</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li><strong>Meter range:</strong> on an analog multimeter, the X10 range is easiest to read (multiply the dial reading by 10 for the true ohm value)</li>
+        <li><strong>Ohm-value caveat:</strong> the stated resistances are just typical values — a larger motor with thicker wire can read lower without being faulty</li>
+        <li><strong>Calling a short:</strong> a shorted winding drops resistance dramatically and obviously (e.g. below 100 Ω); a reading higher than typical is usually not a fault — makers sometimes use thinner wire to cut cost</li>
+      </ul>
+      <p class="th-only" style="font-size:.88rem;color:var(--text-light); margin-top:1rem;">🔗 ทบทวนการตั้งย่านวัดความต้านทานในบท <a href="multimeter.html"><strong>เครื่องมือวัด</strong></a></p>
+      <p class="en-only" style="font-size:.88rem;color:var(--text-light); margin-top:1rem;">🔗 Review setting up resistance mode in the <a href="multimeter.html"><strong>Measuring Tools</strong></a> lesson</p>
+    </div>
+  </div>
+
+  <!-- 7. ความปลอดภัย -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">ความปลอดภัยและข้อควรระวัง</span><span class="en-only">Safety &amp; Cautions</span></div>
+    <div class="card">
+      <div class="warn-box">
+        <strong class="th-only">⚠ ถอดปลั๊กก่อนวัดทุกครั้ง</strong>
+        <strong class="en-only">⚠ Always unplug before measuring</strong>
+        <p class="th-only" style="margin:0.4rem 0 0">การวัดความต้านทานต้องทำในสภาวะไม่มีไฟเลี้ยงวงจรเด็ดขาด มิฉะนั้นมัลติมิเตอร์อาจเสียหายและเป็นอันตรายต่อผู้วัด และให้คายประจุคาปาซิเตอร์ (ลัดขาทั้งสองด้วยตัวต้านทานหรือไขควงมีฉนวน) ก่อนสัมผัสทุกครั้ง</p>
+        <p class="en-only" style="margin:0.4rem 0 0">Resistance measurements must always be made with the circuit unpowered, or the meter can be damaged and the user injured. Discharge the capacitor (short its terminals through a resistor or an insulated screwdriver) before touching it.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<footer><strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong><strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong></footer>
+<script src="js/fan-motor-sim.js"></script>
+<script>const CURRENT_PAGE='repair-fan';</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

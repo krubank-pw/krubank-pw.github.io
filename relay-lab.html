@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="ห้องแล็บวงจรรีเลย์ MY4 | สื่อการเรียนการสอน" data-title-en="MY4 Relay Control Lab | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ห้องแล็บวงจรรีเลย์ MY4 | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ===== Relay Control Lab (.rly-*) ===== */
+.rly-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; }
+.rly-btn {
+  background: var(--card); color: var(--text); border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 0.42rem 0.85rem; font-size: 0.9rem; font-family: inherit; font-weight: 600; cursor: pointer;
+  transition: all 0.15s; white-space: nowrap; flex: 0 0 auto;
+}
+.rly-btn:hover { border-color: var(--primary); color: var(--primary); }
+.rly-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.rly-btn.danger.active { background: #dc2626; border-color: #dc2626; }
+.rly-sel {
+  background: var(--card); color: var(--text); border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 0.4rem 0.4rem; font-size: 0.9rem; font-family: inherit; cursor: pointer;
+}
+.rly-group { display: inline-flex; gap: 0.3rem; align-items: center; }
+/* กลุ่มเครื่องมือ — มีป้ายกำกับ ให้รู้ว่าปุ่มไหนอยู่หมวดไหน */
+.rly-toolgroup {
+  display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; flex: 0 0 auto;
+  padding: 0.35rem 0.55rem; border: 1.5px dashed var(--border); border-radius: 12px; background: var(--bg);
+}
+.rly-toolgroup-title {
+  font-size: 0.78rem; font-weight: 700; color: var(--text-light, #64748b); white-space: nowrap;
+  padding-right: 0.45rem; border-right: 1.5px solid var(--border);
+}
+/* ปุ่ม + ตัวเลือกของมันเอง ติดกันเป็นชิ้นเดียว → รู้ทันทีว่าสี/ชนิดนี้เป็นของอุปกรณ์ตัวไหน */
+.rly-combo { display: inline-flex; align-items: stretch; }
+.rly-combo .rly-btn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.rly-combo .rly-sel { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 1.5px solid var(--border); }
+.rly-combo:hover .rly-btn, .rly-combo:hover .rly-sel { border-color: var(--primary); }
+.rly-svgbox { overflow-x: auto; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg); }
+#rly-svg { display: block; min-width: 1000px; width: 100%; height: auto; }
+#rly-svg.rly-mode-wire { cursor: crosshair; }
+#rly-svg.rly-mode-del { cursor: not-allowed; }
+.rly-hint {
+  margin-top: 0.7rem; padding: 0.55rem 0.9rem; border-radius: 10px; font-size: 0.92rem;
+  background: var(--bg); border: 1px dashed var(--border); color: var(--text); min-height: 2.4em;
+}
+.rly-hint-warn { color: #dc2626; border-color: #dc2626; font-weight: 700; }
+/* แผงภารกิจ + ผลตรวจ */
+.rly-mission { margin: 0 0 0.75rem; padding: 0.7rem 0.9rem; border: 1.5px solid var(--border); border-left: 5px solid var(--primary); border-radius: 10px; background: var(--bg); }
+.rly-mission[hidden] { display: none; }
+.rly-mis-goal { font-weight: 700; font-size: 0.95rem; line-height: 1.55; }
+.rly-mis-parts { margin-top: 0.3rem; font-size: 0.86rem; color: var(--text-light, #64748b); }
+.rly-mis-line { margin-top: 0.35rem; font-size: 0.9rem; line-height: 1.5; padding-left: 0.2rem; }
+.rly-mis-line.good { color: #15803d; }
+.rly-mis-line.bad { color: #dc2626; }
+.rly-mis-verdict { margin-top: 0.6rem; padding: 0.45rem 0.7rem; border-radius: 8px; font-weight: 700; font-size: 0.92rem; }
+.rly-mis-verdict.good { background: rgba(34,197,94,0.14); color: #15803d; }
+.rly-mis-verdict.bad { background: rgba(220,38,38,0.12); color: #dc2626; }
+[data-theme="dark"] .rly-mis-line.good, [data-theme="dark"] .rly-mis-verdict.good { color: #4ade80; }
+[data-theme="dark"] .rly-mis-line.bad, [data-theme="dark"] .rly-mis-verdict.bad { color: #f87171; }
+.rly-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.rly-btn.active:disabled { background: var(--card); border-color: var(--border); color: var(--text); }
+.rly-legend { margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-light, #64748b); }
+
+/* SVG element styles */
+.rly-txt { fill: var(--text); font-family: inherit; font-size: 11px; }
+.rly-pin { fill: var(--text-light, #64748b); font-family: inherit; font-size: 9px; }
+.rly-bold { font-weight: 700; }
+.rly-body { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+.rly-rail { stroke-width: 1.5; }
+.rly-rail-p { fill: #ef4444; fill-opacity: 0.14; stroke: #ef4444; }
+.rly-rail-n { fill: #3b82f6; fill-opacity: 0.14; stroke: #3b82f6; }
+.rly-warnbox { stroke: #dc2626; stroke-width: 3; }
+.rly-socket { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+/* จุดพักไฟ (terminal block) */
+.rly-tb-rail { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+.rly-tb-block { fill: var(--card); stroke: #94a3b8; stroke-width: 1.5; }
+.rly-tb-bus { stroke: #b45309; stroke-width: 5; stroke-linecap: round; opacity: 0.75; }
+.rly-ghost { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 7 5; opacity: 0.55; cursor: pointer; }
+.rly-ghost:hover { opacity: 1; stroke: var(--primary); }
+.rly-ghosttxt { fill: var(--text-light, #94a3b8); font-family: inherit; opacity: 0.7; pointer-events: none; }
+.rly-term { fill: #cbd5e1; stroke: #64748b; stroke-width: 1.5; cursor: pointer; transition: r 0.1s; }
+.rly-term:hover { fill: #93c5fd; stroke: var(--primary); r: 9; }
+.rly-term.pending { fill: #f97316; stroke: #ea580c; animation: rlyPulse 0.7s infinite alternate; }
+@keyframes rlyPulse { from { r: 7; } to { r: 10; } }
+.rly-sup-p { fill: #dc2626; font-weight: 700; }
+.rly-sup-n { fill: #2563eb; font-weight: 700; }
+.rly-ind { fill: #7c2d12; stroke: #9a3412; stroke-width: 1; }
+.rly-ind.on { fill: #fb923c; stroke: #f97316; }
+.rly-gdot { fill: var(--text-light, #64748b); }
+.rly-arm { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+.rly-coilsym { fill: none; stroke: var(--text-light, #64748b); stroke-width: 1.5; }
+/* สวิตช์โยก (rocker) — ตัวเรือน + หน้าโยกเอียง ด้านจม/ด้านยก */
+.rly-sw-housing { fill: #64748b; stroke: #475569; stroke-width: 1.5; }
+.rly-sw-recess { fill: #1e293b; stroke: #0f172a; stroke-width: 1; }
+.rly-sw-face-up { fill: #e2e8f0; stroke: rgba(0,0,0,0.4); stroke-width: 1.2; stroke-linejoin: round; cursor: pointer; transition: fill 0.15s; }
+.rly-sw-face-dn { fill: #94a3b8; stroke: rgba(0,0,0,0.4); stroke-width: 1.2; stroke-linejoin: round; cursor: pointer; transition: fill 0.15s; }
+.rly-sw-face-up.on { fill: #22c55e; }
+.rly-sw-face-dn.on { fill: #15803d; }
+.rly-sw-gloss { fill: #ffffff; opacity: 0.28; }
+.rly-sw-mark { font-family: inherit; font-weight: 700; fill: #334155; }
+.rly-sw-mark.up { fill: #1e293b; }
+.rly-sw-mark.sunk { fill: #cbd5e1; opacity: 0.85; }
+.rly-sw-lbl-on { fill: #16a34a; }
+.rly-lampring { fill: var(--card); stroke-width: 3; cursor: pointer; }
+.rly-lead { fill: none; stroke: var(--text-light, #94a3b8); stroke-width: 1.5; }
+.rly-wirehalo { fill: none; stroke: var(--bg); stroke-width: 8; stroke-linecap: round; }
+.rly-wire { fill: none; stroke-width: 3.4; stroke-linecap: round; opacity: 1; }
+.rly-wire-end { stroke: var(--bg); stroke-width: 1.5; }
+.rly-pinbg { fill: var(--card); opacity: 0.92; }
+.rly-wirehit { fill: none; stroke: #000; stroke-opacity: 0; stroke-width: 15; cursor: pointer; }
+.rly-mode-del .rly-wirehit:hover { stroke-opacity: 0.12; }
+.rly-dot { fill: #fb923c; stroke: #fff7ed; stroke-width: 0.6; }
+.rly-clickable { cursor: pointer; }
+
+/* push button — ตัวเรือนสี่เหลี่ยม + หัวกดกลมนูน (ให้ต่างจากไฟกลม) */
+.rly-btn-housing { fill: #64748b; stroke: #475569; stroke-width: 1.5; }
+.rly-btn-recess { fill: #1e293b; stroke: #0f172a; stroke-width: 1; }
+.rly-btn-cap { stroke: rgba(0,0,0,0.35); stroke-width: 1.5; fill-opacity: 1; cursor: pointer; transition: r 0.06s; }
+.rly-btn-cap.down { r: 13.5; }
+.rly-btn-hi { fill: #ffffff; opacity: 0.45; }
+/* motor (โหลดกำลัง — ทิศหมุนตามขั้ว) */
+.rly-motor { fill: var(--card); stroke: #0284c7; stroke-width: 3; cursor: pointer; }
+.rly-motor-rotor { stroke: #0284c7; stroke-width: 4; stroke-linecap: round; }
+.rly-motor-hub { fill: #0284c7; }
+.rly-motor-lbl { fill: #0284c7; }
+/* buzzer */
+.rly-buzz { fill: var(--card); stroke: #d97706; stroke-width: 3; cursor: pointer; }
+.rly-buzzwave { fill: none; stroke: #d97706; stroke-width: 2.5; stroke-linecap: round; }
+
+/* schematic (ladder) */
+#rly-sch { display: block; min-width: 560px; width: 100%; height: auto; }
+.rly-schlbl { fill: var(--text); font-family: inherit; font-size: 12px; }
+.rly-schnote { fill: var(--text-light, #64748b); font-family: inherit; font-size: 14px; }
+.rly-toolbar-2 { margin-top: -0.15rem; }
+.rly-sel-wide { width: 20rem; max-width: 100%; min-width: 0; flex: 0 1 auto; }
+.rly-tb-right { margin-left: auto; }
+
+/* modal บันทึก/โหลด */
+.rly-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.rly-modal[hidden] { display: none; }
+.rly-modal-box { background: var(--card); border-radius: 14px; width: 100%; max-width: 460px; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.rly-modal-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+.rly-modal-title { flex: 1; font-weight: 700; }
+.rly-modal-body { padding: 0.9rem 1rem; overflow-y: auto; }
+.rly-save-row { display: flex; gap: 0.5rem; margin-bottom: 0.9rem; }
+.rly-save-row input { flex: 1; padding: 0.45rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: var(--bg); color: var(--text); }
+.rly-savelist { list-style: none; padding: 0; margin: 0; }
+.rly-savelist li { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0; border-top: 1px solid var(--border); }
+.rly-savelist li span { flex: 1; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rly-savelist .rly-sv-del { color: #dc2626; border-color: #dc2626; }
+.rly-modal-empty { color: var(--text-light, #64748b); font-size: 0.9rem; text-align: center; padding: 0.6rem 0; }
+
+/* pinout table */
+.rly-pintable { border-collapse: collapse; width: 100%; max-width: 460px; font-size: 0.92rem; }
+.rly-pintable th, .rly-pintable td { border: 1px solid var(--border); padding: 0.4rem 0.7rem; text-align: center; }
+.rly-pintable th { background: var(--bg); }
+@media (max-width: 760px) {
+  /* จอแคบ: ให้กลุ่มยุบตัว + ปุ่มขึ้นบรรทัดใหม่ในกลุ่มแทนการล้นออกนอกการ์ด */
+  .rly-toolgroup { flex: 0 1 auto; }
+  .rly-tb-right { margin-left: 0; }
+}
+@media (max-width: 640px) { .rly-btn, .rly-sel { font-size: 0.82rem; } }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">🎛</div>
+    <div>
+      <h1 class="th-only">ห้องแล็บวงจรรีเลย์ — OMRON MY4</h1>
+      <h1 class="en-only">Relay Control Lab — OMRON MY4</h1>
+      <p class="th-only">ต่อวงจรควบคุม 24VDC ด้วยรีเลย์ 4 หน้าสัมผัสบนแผงเสมือน — เดินสายเอง เห็นกระแสวิ่งจริง</p>
+      <p class="en-only">Wire real 24VDC control circuits with 4-pole relays on a virtual panel — run your own jumpers and watch the current flow</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- รู้จัก MY4 -->
+  <div class="section">
+    <h2 class="section-title th-only">รู้จัก OMRON MY4</h2>
+    <h2 class="section-title en-only">Meet the OMRON MY4</h2>
+    <div class="card">
+      <p class="th-only">
+        <strong>MY4</strong> คือรีเลย์ขนาดเล็กแบบ <strong>4PDT</strong> — มีหน้าสัมผัสสลับ (COM–NC–NO) ถึง
+        <strong>4 ชุด</strong> ที่ขยับพร้อมกันด้วยคอยล์เดียว ตัวที่ใช้ในแล็บนี้เป็นรุ่นคอยล์
+        <strong>24VDC</strong> (~650Ω) เสียบบนซ็อกเก็ต 14 ขา
+      </p>
+      <p class="en-only">
+        The <strong>MY4</strong> is a miniature <strong>4PDT</strong> relay — <strong>four</strong> changeover
+        contact sets (COM–NC–NO) that all move together on a single coil. This lab uses the
+        <strong>24VDC</strong> coil version (~650Ω) on a 14-pin socket.
+      </p>
+      <table class="rly-pintable">
+        <tr>
+          <th class="th-only">ชุดหน้าสัมผัส</th><th class="en-only">Contact set</th>
+          <th>COM</th><th>NO</th><th>NC</th>
+        </tr>
+        <tr><td>1</td><td>9</td><td>5</td><td>1</td></tr>
+        <tr><td>2</td><td>10</td><td>6</td><td>2</td></tr>
+        <tr><td>3</td><td>11</td><td>7</td><td>3</td></tr>
+        <tr><td>4</td><td>12</td><td>8</td><td>4</td></tr>
+        <tr>
+          <td class="th-only"><strong>คอยล์</strong></td><td class="en-only"><strong>Coil</strong></td>
+          <td colspan="3"><strong>14 (+) — 13 (−)</strong></td>
+        </tr>
+      </table>
+      <p style="margin-top:0.8rem">
+        <span class="th-only">💡 จำง่ายๆ: ชุดที่ <em>n</em> → COM = ขา 8+<em>n</em>, NO = ขา 4+<em>n</em>, NC = ขา <em>n</em> •
+          คอยล์: ต่อ + ที่ขา <strong>14</strong> และ − (0V) ที่ขา <strong>13</strong> • ดึงเข้าเมื่อคอยล์ได้ ≥ ~16.8V และปล่อยเมื่อต่ำกว่า ~2.4V (hysteresis)</span>
+        <span class="en-only">💡 Easy rule: set <em>n</em> → COM = pin 8+<em>n</em>, NO = pin 4+<em>n</em>, NC = pin <em>n</em> •
+          coil: wire + to pin <strong>14</strong> and − (0V) to pin <strong>13</strong> • pulls in at ≥ ~16.8V and releases below ~2.4V (hysteresis)</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- จุดพักไฟ -->
+  <div class="section">
+    <h2 class="section-title th-only">จุดพักไฟ (เทอร์มินอลบล็อก) คืออะไร</h2>
+    <h2 class="section-title en-only">What is a Terminal Block?</h2>
+    <div class="card">
+      <p class="th-only">
+        <strong>จุดพักไฟ</strong> หรือ <strong>เทอร์มินอลบล็อก (Terminal Block)</strong> — ที่ร้านไฟฟ้าเรียกกันหลายชื่อ:
+        เทอร์มินอลสตริป, ขั้วต่อสายไฟ, "เทอร์มินอล 12 ช่อง", หรือแบบรางปีกนก (DIN rail) ในตู้คอนโทรล
+        ข้างในแต่ละ "จุด" มีแผ่นทองเหลือง 1 ชิ้นที่เชื่อม<strong>ทุกรูในจุดนั้นถึงกันหมด</strong>
+        ส่วนจุดที่อยู่ติดกันถูกแผ่นกั้นแยกออกจากกัน — ไม่ถึงกัน (ถ้าอยากให้ถึงกันต้องใส่ "หวี" จัมเปอร์คร่อม)
+      </p>
+      <p class="en-only">
+        A <strong>terminal block</strong> (terminal strip, barrier strip, or DIN-rail terminal in a control panel)
+        holds one brass plate per terminal, tying <strong>every hole of that terminal together</strong>.
+        Neighbouring terminals are separated by barriers and stay isolated — bridge them with a jumper comb if you want them common.
+      </p>
+      <p class="th-only"><strong>ทำไมตู้คอนโทรลจริงต้องมี</strong></p>
+      <p class="en-only"><strong>Why real panels always have one</strong></p>
+      <ol class="th-only">
+        <li><strong>ห้ามยัดสายหลายเส้นเข้าสกรูตัวเดียว</strong> — ขา COM ของรีเลย์มีรูเดียว แต่วงจรล็อกตัวเองต้องแตกไป 3 ทาง จึงลากมาพักที่เทอร์มินอลแล้วค่อยแตกออก</li>
+        <li><strong>เป็นจุดวัดไฟ</strong> — เอาโพรบมัลติมิเตอร์จิ้มที่จุดพักได้เลย ไม่ต้องรื้ออุปกรณ์</li>
+        <li><strong>แยกสายในตู้ ↔ สายนอกตู้</strong> — ปุ่มกด/ไฟหน้าตู้ และมอเตอร์ข้างนอก มาจบที่เทอร์มินอล เปลี่ยนอุปกรณ์ทีหลังได้โดยไม่ต้องรื้อวงจรในตู้</li>
+        <li><strong>ทำเลขสายได้</strong> — ติดเลขที่จุดพัก (TB-1, TB-2, …) แล้วไล่วงจรตามแบบได้ง่าย</li>
+      </ol>
+      <ol class="en-only">
+        <li><strong>Never stack many wires under one screw</strong> — a relay COM pin has a single hole, but a self-holding circuit needs three branches, so the wire lands on a terminal and fans out from there</li>
+        <li><strong>A built-in test point</strong> — probe the terminal with a multimeter without disturbing any device</li>
+        <li><strong>Splits panel wiring from field wiring</strong> — door buttons/lamps and outside motors all end at the block, so parts can be swapped without touching the panel circuit</li>
+        <li><strong>Enables wire numbering</strong> — label the terminals (TB-1, TB-2, …) and tracing against the drawing becomes easy</li>
+      </ol>
+      <p style="margin-top:0.8rem">
+        <span class="th-only">💡 ทางไฟฟ้าแล้วจุดพักไฟ "ไม่ทำอะไรเลย" — มันไม่ใช่โหลด ไม่กินแรงดัน เป็นแค่จุดที่สายหลายเส้นมาเจอกัน
+          ลองเปิดตัวอย่าง <strong>"วงจรล็อกตัวเอง"</strong> แล้วคลิกที่จุด TB-1 ดู — ทุกสายที่ถึงกันทางไฟฟ้าจะกระพริบพร้อมกัน</span>
+        <span class="en-only">💡 Electrically a terminal block does <em>nothing</em> — it is not a load and drops no voltage; it is just where several wires meet.
+          Open the <strong>self-holding</strong> example and click terminal TB-1 — every wire on that same node blinks together.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- fail-safe: ทำไม STOP ต้องเป็น NC -->
+  <div class="section">
+    <h2 class="section-title th-only">ทำไมปุ่ม STOP / ปุ่มฉุกเฉิน ต้องเป็น NC เสมอ</h2>
+    <h2 class="section-title en-only">Why STOP / E-Stop Buttons Are Always NC</h2>
+    <div class="card">
+      <p class="th-only">
+        ปุ่ม START ใช้หน้าสัมผัส <strong>NO</strong> (กดแล้วต่อ) — ถูกต้องแล้ว เพราะถ้าสายขาด ผลคือ "สั่งเดินไม่ได้" ซึ่งไม่อันตราย
+        แต่ปุ่ม <strong>STOP และปุ่มหยุดฉุกเฉิน (E-Stop) ต้องเป็น NC</strong> (ปกติต่อ กดแล้วตัด) เสมอ
+        เพราะมันต่อ<strong>อนุกรม</strong>อยู่ในเส้นคอยล์ — อะไรก็ตามที่ทำให้เส้นนั้นขาด (สายหลุด หน้าสัมผัสไหม้ ขั้วคลาย สายโดนหนูกัด)
+        จะให้ผลเหมือน "มีคนกดปุ่มหยุด" คือเครื่องหยุดเอง นี่คือหลัก <strong>fail-safe</strong>: ความเสียหายต้องพาระบบไปสู่สถานะปลอดภัย
+      </p>
+      <p class="en-only">
+        A START button uses an <strong>NO</strong> contact — that is correct, because a broken wire only means "cannot start", which is harmless.
+        But a <strong>STOP button and an emergency stop must always be NC</strong> (closed at rest, opens when pressed).
+        It sits <strong>in series</strong> with the coil line, so anything that breaks that line — a wire pulled loose, a burnt contact,
+        a loose terminal, a chewed cable — has the same effect as someone pressing STOP: the machine stops by itself.
+        That is the <strong>fail-safe</strong> principle: a fault must drive the system towards the safe state.
+      </p>
+      <p class="th-only"><strong>ลองพิสูจน์เองในแผงด้านล่าง</strong> — มีตัวอย่างให้เทียบกัน 2 วงจร ทำงานเหมือนกันเป๊ะตอนทุกอย่างปกติ</p>
+      <p class="en-only"><strong>Prove it yourself on the panel below</strong> — two examples behave identically while everything is intact</p>
+      <ol class="th-only">
+        <li>เปิดตัวอย่าง <strong>"fail-safe ✔ STOP แบบ NC"</strong> → กด START (มอเตอร์เดินค้าง) → กดปุ่ม <strong>🗑 ลบ</strong> แล้วคลิกสายเส้นใดก็ได้ที่ต่อกับปุ่ม STOP → <strong>มอเตอร์หยุดทันทีเอง</strong> = ปลอดภัย</li>
+        <li>เปิดตัวอย่าง <strong>"fail-safe ✘ STOP แบบ NO ผ่านรีเลย์"</strong> → กด START → กด STOP ก็หยุดได้ปกติ ดูเหมือนใช้งานได้ • แต่ลองกด START ใหม่ แล้วลบสายที่ปุ่ม STOP → คราวนี้ <strong>กด STOP เท่าไรมอเตอร์ก็ไม่หยุด</strong> เพราะการหยุดต้องอาศัยสายที่ยังดีอยู่</li>
+        <li>สรุป: อย่าออกแบบให้ "การหยุด" ต้องพึ่งอุปกรณ์หรือสายที่ยังทำงานได้ — ให้การหยุดเกิดจาก<strong>การขาดวงจร</strong>แทน</li>
+      </ol>
+      <ol class="en-only">
+        <li>Open <strong>"Fail-safe ✔ NC STOP"</strong> → press START (the motor seals in) → hit <strong>🗑 Delete</strong> and click any wire on the STOP button → <strong>the motor stops instantly by itself</strong> = safe</li>
+        <li>Open <strong>"Fail-safe ✘ NO stop through a relay"</strong> → START runs, STOP stops, it looks perfectly fine • now start it again and delete a wire on the STOP button → <strong>pressing STOP no longer stops anything</strong>, because stopping relies on an intact wire</li>
+        <li>Rule: never make "stopping" depend on something still working — make stopping happen through <strong>a broken circuit</strong> instead</li>
+      </ol>
+      <p style="margin-top:0.8rem">
+        <span class="th-only">⚠ ของจริงเพิ่มอีกชั้น: ปุ่ม E-Stop ต้องเป็นแบบ <strong>หัวเห็ดกดค้าง-บิดปลด</strong> (ปลดล็อกเองไม่ได้), หน้าสัมผัสเป็นแบบ
+          <strong>บังคับเปิด (positive-opening)</strong> คือถึงหน้าสัมผัสเชื่อมติดกันก็ยังถูกก้านดันให้แยกออก และวงจรความปลอดภัยจริงมักใช้ 2 ช่องทางคู่กัน (dual-channel)</span>
+        <span class="en-only">⚠ Real installations add more: an E-Stop must be a <strong>latching mushroom head</strong> (it cannot reset itself), its contacts must be
+          <strong>positive-opening</strong> (the plunger forces them apart even if they have welded shut), and real safety circuits are usually dual-channel</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- flyback / snubber -->
+  <div class="section">
+    <h2 class="section-title th-only">ไดโอดกันย้อน (Flyback) และ RC Snubber คร่อมคอยล์</h2>
+    <h2 class="section-title en-only">Flyback Diode &amp; RC Snubber Across the Coil</h2>
+    <div class="card">
+      <p class="th-only">
+        คอยล์รีเลย์คือ<strong>ตัวเหนี่ยวนำ</strong> — กระแสในตัวเหนี่ยวนำเปลี่ยนทันทีไม่ได้ พอเราตัดไฟคอยล์ (สวิตช์/ทรานซิสเตอร์เปิดวงจร)
+        กระแสที่ยังไหลอยู่ถูกบังคับให้หยุดเร็วมาก คอยล์จึงสร้างแรงดันย้อนกลับพุ่งขึ้นได้ถึง<strong>หลายร้อยโวลต์</strong>
+        (v = L·di/dt) ผลคือหน้าสัมผัสสวิตช์เกิดอาร์ก ไหม้ดำ อายุสั้นลง และถ้าขับด้วยทรานซิสเตอร์/MOSFET ก็พังได้ในพริบตา
+      </p>
+      <p class="en-only">
+        A relay coil is an <strong>inductor</strong> — its current cannot change instantly. When you cut the coil supply (a switch or transistor opens),
+        the still-flowing current is forced to stop very fast, so the coil throws back a spike of <strong>hundreds of volts</strong> (v = L·di/dt).
+        That arcs and blackens switch contacts, shortening their life, and it destroys a driving transistor or MOSFET almost immediately.
+      </p>
+      <div style="display:flex;gap:1.2rem;flex-wrap:wrap;align-items:flex-start;margin:0.6rem 0 0.2rem">
+        <svg viewBox="0 0 260 150" width="260" style="max-width:100%">
+          <text x="130" y="14" text-anchor="middle" font-size="11" fill="currentColor" font-weight="700">DC coil → flyback diode</text>
+          <line x1="30" y1="40" x2="30" y2="120" stroke="#dc2626" stroke-width="2"/>
+          <line x1="230" y1="40" x2="230" y2="120" stroke="#2563eb" stroke-width="2"/>
+          <text x="30" y="34" text-anchor="middle" font-size="10" fill="#dc2626">+24V</text>
+          <text x="230" y="34" text-anchor="middle" font-size="10" fill="#2563eb">0V</text>
+          <line x1="30" y1="60" x2="95" y2="60" stroke="currentColor" stroke-width="2"/>
+          <rect x="95" y="46" width="60" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text x="125" y="64" text-anchor="middle" font-size="11" fill="currentColor">coil</text>
+          <line x1="155" y1="60" x2="230" y2="60" stroke="currentColor" stroke-width="2"/>
+          <line x1="95" y1="60" x2="95" y2="105" stroke="#16a34a" stroke-width="2"/>
+          <line x1="155" y1="60" x2="155" y2="105" stroke="#16a34a" stroke-width="2"/>
+          <line x1="95" y1="105" x2="112" y2="105" stroke="#16a34a" stroke-width="2"/>
+          <line x1="128" y1="105" x2="155" y2="105" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="128,96 128,114 112,105" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="112" y1="95" x2="112" y2="115" stroke="#16a34a" stroke-width="3"/>
+          <circle cx="95" cy="60" r="3" fill="#16a34a"/><circle cx="155" cy="60" r="3" fill="#16a34a"/>
+          <text x="125" y="136" text-anchor="middle" font-size="10" fill="#16a34a">1N4007 — แถบคาดชี้ไปฝั่ง +</text>
+        </svg>
+        <div style="flex:1 1 16rem;min-width:14rem">
+          <ul class="th-only" style="margin:0">
+            <li><strong>คอยล์ DC → ใช้ไดโอด</strong> ต่อ<strong>กลับขั้ว</strong>คร่อมคอยล์ (แถบคาดชี้ไปด้าน +) ปกติไม่นำกระแส แต่ตอนตัดไฟมันเปิดทางให้กระแสวนในคอยล์จนหมดพลังงาน — แรงดันย้อนถูกจำกัดเหลือ ~0.7V</li>
+            <li><strong>คอยล์ AC → ใช้ RC snubber</strong> (เช่น 100Ω + 0.1µF ต่ออนุกรมแล้วคร่อมคอยล์) เพราะไดโอดใช้กับ AC ไม่ได้ • หรือใช้ MOV/varistor</li>
+            <li><strong>ผลข้างเคียง:</strong> ไดโอดทำให้รีเลย์<strong>ปล่อยช้าลง</strong> (หน่วงเป็นมิลลิวินาที) ถ้าต้องการให้ตัดไว ให้ใส่ซีเนอร์อนุกรมกับไดโอด</li>
+            <li>ตำแหน่งที่ถูก: ต่อ<strong>ชิดคอยล์ที่สุด</strong> ไม่ใช่ที่ปลายสายอีกฝั่งของตู้</li>
+          </ul>
+          <ul class="en-only" style="margin:0">
+            <li><strong>DC coil → use a diode</strong> across the coil, <strong>reverse-biased</strong> (band towards +). It conducts nothing normally, but at switch-off it lets the coil current circulate until the energy is gone — the kickback is clamped to ~0.7V</li>
+            <li><strong>AC coil → use an RC snubber</strong> (e.g. 100Ω + 0.1µF in series across the coil), since a diode cannot work on AC • an MOV/varistor also works</li>
+            <li><strong>Side effect:</strong> the diode makes the relay <strong>release more slowly</strong> (milliseconds). If you need fast drop-out, put a zener in series with the diode</li>
+            <li>Fit it <strong>as close to the coil as possible</strong>, not at the far end of the cable</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:0.8rem">
+        <span class="th-only">📌 หมายเหตุ: แผงจำลองหน้านี้คำนวณแบบ <strong>DC สถานะคงตัว</strong> จึงยังไม่จำลองแรงดันพุ่งตอนตัดไฟ — จึงยังไม่มีไดโอดให้วางบนแผงนี้
+          อยากเห็นของจริงให้ไปที่ <a href="breadboard.html">หน้าเบรดบอร์ด</a> (มีตัวอย่างออปโต → ทรานซิสเตอร์ขับคอยล์รีเลย์ พร้อมไดโอด flyback ให้ต่อเอง)
+          และอ่านทฤษฎีเพิ่มที่ <a href="relay.html">บทรีเลย์</a></span>
+        <span class="en-only">📌 Note: this panel solves the circuit as <strong>steady-state DC</strong>, so the switch-off spike is not simulated and there is no diode part here.
+          To see it in action use the <a href="breadboard.html">breadboard page</a> (it has an opto → transistor relay-coil driver example with a flyback diode),
+          and read the theory in the <a href="relay.html">relay lesson</a></span>
+      </p>
+    </div>
+  </div>
+
+  <!-- แผงทดลอง -->
+  <div class="section">
+    <h2 class="section-title th-only">แผงทดลอง</h2>
+    <h2 class="section-title en-only">The Panel</h2>
+    <div class="card">
+      <div class="rly-toolbar">
+        <span class="rly-toolgroup">
+          <span class="rly-toolgroup-title">➕ <span class="th-only">วางอุปกรณ์</span><span class="en-only">Add part</span></span>
+          <button class="rly-btn" id="rly-add-relay" type="button">MY4</button>
+          <button class="rly-btn" id="rly-add-switch" type="button"><span class="th-only">สวิตช์</span><span class="en-only">Switch</span></button>
+          <span class="rly-combo">
+            <button class="rly-btn" id="rly-add-button" type="button"><span class="th-only">ปุ่มกด</span><span class="en-only">Button</span></button>
+            <select class="rly-sel" id="rly-button-type" aria-label="Button type / ชนิดปุ่มกด">
+              <option value="no">🟢 NO <span class="th-only">ปกติเปิด</span> open</option>
+              <option value="nc">🔴 NC <span class="th-only">ปกติปิด</span> closed</option>
+            </select>
+          </span>
+          <span class="rly-combo">
+            <button class="rly-btn" id="rly-add-lamp" type="button"><span class="th-only">ไฟแสดง</span><span class="en-only">Lamp</span></button>
+            <select class="rly-sel" id="rly-lamp-color" aria-label="Lamp colour / สีไฟแสดง">
+              <option value="red">🔴 <span class="th-only">แดง</span> Red</option>
+              <option value="green">🟢 <span class="th-only">เขียว</span> Green</option>
+              <option value="yellow">🟡 <span class="th-only">เหลือง</span> Yellow</option>
+            </select>
+          </span>
+          <button class="rly-btn" id="rly-add-buzzer" type="button"><span class="th-only">บัซเซอร์</span><span class="en-only">Buzzer</span></button>
+          <button class="rly-btn" id="rly-add-motor" type="button"><span class="th-only">มอเตอร์</span><span class="en-only">Motor</span></button>
+        </span>
+        <span class="rly-toolgroup">
+          <span class="rly-toolgroup-title">🖊 <span class="th-only">เดินสาย/แก้ไข</span><span class="en-only">Wire &amp; edit</span></span>
+          <span class="rly-combo">
+            <button class="rly-btn" id="rly-wire-btn" type="button"><span class="th-only">เดินสาย</span><span class="en-only">Wire</span></button>
+            <select class="rly-sel" id="rly-wire-color" aria-label="Wire colour / สีสายไฟ">
+              <option value="red">🟥 <span class="th-only">แดง</span> Red</option>
+              <option value="black">⬛ <span class="th-only">ดำ</span> Black</option>
+              <option value="blue">🟦 <span class="th-only">น้ำเงิน</span> Blue</option>
+              <option value="green">🟩 <span class="th-only">เขียว</span> Green</option>
+              <option value="yellow">🟨 <span class="th-only">เหลือง</span> Yellow</option>
+              <option value="orange">🟧 <span class="th-only">ส้ม</span> Orange</option>
+            </select>
+          </span>
+          <button class="rly-btn danger" id="rly-del-btn" type="button">🗑 <span class="th-only">ลบ</span><span class="en-only">Delete</span></button>
+          <button class="rly-btn" id="rly-clear-btn" type="button">🧹 <span class="th-only">ล้างแผง</span><span class="en-only">Clear</span></button>
+        </span>
+      </div>
+      <div class="rly-toolbar rly-toolbar-2">
+        <span class="rly-toolgroup">
+          <span class="rly-toolgroup-title">💡 <span class="th-only">ตัวอย่าง</span><span class="en-only">Examples</span></span>
+          <select class="rly-sel rly-sel-wide" id="rly-example-sel" aria-label="Example circuit"></select>
+        </span>
+        <button class="rly-btn" id="rly-view-btn" type="button"><span class="th-only">🔀 ดูแผนภาพ</span><span class="en-only">🔀 Schematic</span></button>
+        <span class="rly-toolgroup rly-tb-right">
+          <span class="rly-toolgroup-title"><span class="th-only">วงจรของฉัน</span><span class="en-only">My circuit</span></span>
+          <button class="rly-btn" id="rly-save-btn" type="button">💾 <span class="th-only">บันทึก</span><span class="en-only">Save</span></button>
+          <button class="rly-btn" id="rly-load-btn" type="button">📂 <span class="th-only">โหลด</span><span class="en-only">Load</span></button>
+          <button class="rly-btn" id="rly-share-btn" type="button">🔗 <span class="th-only">แชร์ลิงก์</span><span class="en-only">Share</span></button>
+        </span>
+      </div>
+      <div class="rly-toolbar rly-toolbar-2">
+        <span class="rly-toolgroup">
+          <span class="rly-toolgroup-title">🎯 <span class="th-only">ภารกิจ</span><span class="en-only">Mission</span></span>
+          <select class="rly-sel rly-sel-wide" id="rly-mission-sel" aria-label="Mission">
+            <option value="">— <span class="th-only">เลือกภารกิจ</span> pick a mission —</option>
+          </select>
+          <button class="rly-btn" id="rly-mission-prep" type="button" disabled>🧰 <span class="th-only">เตรียมอุปกรณ์</span><span class="en-only">Set up parts</span></button>
+          <button class="rly-btn active" id="rly-mission-check" type="button" disabled>✅ <span class="th-only">ตรวจคำตอบ</span><span class="en-only">Check</span></button>
+        </span>
+      </div>
+      <div class="rly-mission" id="rly-mission" hidden></div>
+      <div class="rly-svgbox" id="rly-panel-box">
+        <svg id="rly-svg" viewBox="0 0 1080 704" role="img" aria-label="Relay control panel"></svg>
+      </div>
+      <div class="rly-svgbox" id="rly-sch-box" hidden>
+        <svg id="rly-sch" viewBox="0 0 700 400" role="img" aria-label="Ladder schematic"></svg>
+      </div>
+      <!-- modal บันทึก/โหลด -->
+      <div class="rly-modal" id="rly-modal" hidden>
+        <div class="rly-modal-box">
+          <div class="rly-modal-head">
+            <span class="rly-modal-title" id="rly-modal-title"></span>
+            <button class="rly-btn" id="rly-modal-x" type="button" aria-label="Close">✕</button>
+          </div>
+          <div class="rly-modal-body" id="rly-modal-body"></div>
+        </div>
+      </div>
+      <div class="rly-hint" id="rly-hint"></div>
+      <div class="rly-legend">
+        <span class="th-only">🔴 รางซ้าย = +24V, 🔵 รางขวา = 0V — มีจุดต่อไฟทุกแถว ดึงไฟจากจุดใกล้อุปกรณ์ได้เลย สายจะได้ไม่พันกัน •
+          🟫 แถบล่าง = <strong>จุดพักไฟ TB-1…TB-10</strong> จุดละ 4 รูที่ถึงกันหมด (คนละจุด = แยกจากกัน) — ใช้พักสายที่ต้องแตกไปหลายทาง •
+          🟠 จุดส้มที่วิ่ง = ทิศทาง "กระแสสมมติ" (+ → −) • จุดต่อ ● หนึ่งจุดรับได้หลายสาย •
+          <strong>คลิกสาย/จุดต่อ/อุปกรณ์ → ไฮไลต์กระพริบเพื่อไล่วงจร</strong> (คลิกจุดต่อ = เห็นทุกสายที่ถึงกันทางไฟฟ้า) • คลิกที่ว่าง/Esc = ยกเลิก</span>
+        <span class="en-only">🔴 left rail = +24V, 🔵 right rail = 0V — power taps on every row, grab power from the nearest point to keep wires untangled •
+          🟫 bottom strip = <strong>terminal block TB-1…TB-10</strong>, 4 interconnected holes per terminal (separate terminals stay isolated) — park any wire that has to branch •
+          🟠 moving orange dots = conventional current (+ → −) • one terminal ● accepts multiple wires •
+          <strong>click a wire/terminal/part → blink-highlight to trace</strong> (clicking a terminal shows every wire on the same node) • click empty/Esc to clear</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ลองทำดู -->
+  <div class="section">
+    <h2 class="section-title th-only">ลองทำดู</h2>
+    <h2 class="section-title en-only">Try This</h2>
+    <div class="card">
+      <ol class="th-only">
+        <li><strong>🎯 ภารกิจ — ต่อเองแล้วให้ระบบตรวจให้</strong> มี 7 โจทย์ไล่ระดับ (คุมไฟด้วย NO → สลับ NC/NO → ล็อกตัวเอง → AND → OR → อินเตอร์ล็อก → กลับทางหมุนมอเตอร์) กด <strong>เตรียมอุปกรณ์</strong> เพื่อวางอุปกรณ์ที่ต้องใช้ เดินสายเอง แล้วกด <strong>ตรวจคำตอบ</strong> — ระบบจะบิด/กดสวิตช์แทนคุณทีละขั้นแล้วบอกว่าขั้นไหนผ่าน/ไม่ผ่าน และได้ผลอะไรแทน</li>
+        <li>เลือกจากเมนู <strong>💡 ตัวอย่าง</strong> — มี 9 วงจร: พื้นฐาน, วงจรล็อกตัวเอง START/STOP, อินเตอร์ล็อก, ลอจิก AND/OR, สลับไฟ NC/NO, สัญญาณเตือน+ปุ่มรับทราบ, fail-safe แบบ NC ✔ / แบบ NO ✘ (ไว้ทดลองตัดสาย) และกลับทางหมุนมอเตอร์ FWD/REV (ติดตรงไหนให้เปิดตัวอย่างดูเป็นแนวทางได้)</li>
+        <li>ลองตัวอย่าง <strong>"วงจรล็อกตัวเอง"</strong> — กดปุ่มเขียว START แป๊บเดียวแล้วปล่อย ไฟยังติดค้าง (รีเลย์ล็อกตัวเองผ่านหน้าสัมผัส NO) จนกดปุ่มแดง STOP</li>
+        <li>คลิกที่จุด <strong>TB-1</strong> บนแถบจุดพักไฟด้านล่าง — สายทุกเส้นที่ต่ออยู่จุดเดียวกันจะกระพริบพร้อมกัน เพราะทั้งหมดเป็น "จุดเดียวกัน" ทางไฟฟ้า</li>
+        <li>ลองต่อวงจรเองโดย<strong>พักสายที่ต้องแตกหลายทางไว้ที่เทอร์มินอล</strong> แทนการยัดสายซ้อนกันที่ขาอุปกรณ์ — จะไล่วงจรง่ายขึ้นมาก</li>
+        <li>กดปุ่ม <strong>🔀 ดูแผนภาพ</strong> เพื่อสลับดูวงจรเดียวกันในรูปแบบ Ladder Diagram — เส้นสีเขียวคือทางที่มีกระแสไหลจริงตามสถานะปัจจุบัน</li>
+        <li>คลิกตัวรีเลย์/ไฟ (โหมดปกติ) เพื่ออ่านค่าแรงดัน/กระแส และลองต่อวงจรเองด้วยปุ่มเพิ่มอุปกรณ์ + เดินสาย</li>
+      </ol>
+      <ol class="en-only">
+        <li><strong>🎯 Missions — build it yourself and get it graded.</strong> Seven graded tasks (NO contact → NC/NO swap → self-holding → AND → OR → interlock → motor forward/reverse). Press <strong>Set up parts</strong> to place what you need, wire it yourself, then press <strong>Check</strong> — the lab flips the switches for you step by step and reports which steps pass, which fail, and what happened instead</li>
+        <li>Pick from the <strong>💡 Example</strong> menu — 9 circuits: basic, self-holding START/STOP, interlock, AND/OR logic, NC/NO swap, alarm + acknowledge, fail-safe NC ✔ / NO ✘ (for the wire-cut test) and motor forward/reverse (open one as a reference if you get stuck)</li>
+        <li>Try <strong>"self-holding"</strong> — tap the green START button briefly and release; the lamp stays on (the relay seals itself in via its NO contact) until you press red STOP</li>
+        <li>Click terminal <strong>TB-1</strong> on the block along the bottom — every wire landing on it blinks at once, because they are all electrically one point</li>
+        <li>Build your own circuit and <strong>park any branching wire on a terminal</strong> instead of stacking wires on a device pin — tracing gets far easier</li>
+        <li>Press <strong>🔀 Schematic</strong> to see the same circuit as a ladder diagram — green lines show where current actually flows in the present state</li>
+        <li>Click a relay/lamp (normal mode) to read its voltage/current, and build your own circuits with the add-part buttons + wiring</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<!-- คำเตือนการใช้งาน -->
+</main>
+
+<footer>
+  <strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong>
+  <strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong>
+</footer>
+<script>const CURRENT_PAGE='relay-lab';</script>
+<script src="js/nav.js"></script>
+<script src="js/relay-lab.js"></script>
+</body>
+</html>

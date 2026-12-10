@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="ซ่อมเตาแม่เหล็กไฟฟ้า | สื่อการเรียนการสอน" data-title-en="Induction Stove Repair | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ซ่อมเตาแม่เหล็กไฟฟ้า | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.ind-stages { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; align-items:stretch; }
+@media (max-width:760px){ .ind-stages{ grid-template-columns:1fr 1fr; } }
+.ind-stage { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:.85rem .6rem; text-align:center; position:relative; }
+.ind-stage .ind-num { display:inline-block; width:24px; height:24px; line-height:24px; border-radius:50%; background:var(--primary); color:#fff; font-weight:700; font-size:.82rem; margin-bottom:.4rem; }
+.ind-stage h4 { margin:.2rem 0 .35rem; font-size:.9rem; color:var(--primary-dark); }
+.ind-stage p { margin:0; font-size:.78rem; color:var(--text-light); }
+.ind-parts-tbl td.hi { font-weight:700; color:var(--primary-dark); white-space:nowrap; }
+.ind-fault { border:1px solid var(--border); border-radius:12px; padding:1rem 1.15rem; margin:0 0 1rem; border-left-width:5px; border-left-style:solid; }
+.ind-fault:last-child { margin-bottom:0; }
+.ind-fault-title { font-weight:700; margin-bottom:.4rem; display:block; }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">🔥</div>
+    <div>
+      <h1 class="th-only">ซ่อมเตาแม่เหล็กไฟฟ้า (Induction)</h1>
+      <h1 class="en-only">Induction Stove Repair</h1>
+      <p class="th-only">หลักการเหนี่ยวนำแม่เหล็กไฟฟ้า • บอร์ด IGBT • คลินิกวิเคราะห์อาการเสีย • กฎความปลอดภัยในการซ่อม</p>
+      <p class="en-only">Electromagnetic induction • IGBT power board • Fault-diagnosis clinic • Repair safety rules</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card" style="border-left:4px solid #dc2626; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+    <div style="font-size:1.6rem;">⚠️</div>
+    <div style="flex:1; min-width:220px;">
+      <strong class="th-only">บทนี้เกี่ยวข้องกับไฟแรงดันสูง (310V DC)</strong><strong class="en-only">This lesson involves high voltage (310V DC)</strong><br>
+      <span class="th-only">อ่านหัวข้อ "ความปลอดภัย" ท้ายบทให้เข้าใจก่อนลงมือแตะต้องบอร์ดจริง</span>
+      <span class="en-only">Read the "Safety" section at the end before touching a real board</span>
+    </div>
+    <a class="btn btn-green" href="downloads.html?cat=repair&amp;file=pdf%2Fworkshop%2F%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B9%80%E0%B8%8A%E0%B9%87%E0%B8%84_%E0%B9%80%E0%B8%95%E0%B8%B2%E0%B9%84%E0%B8%9F%E0%B8%9F%E0%B9%89%E0%B8%B2.pdf"><span class="th-only">เปิดหน้าดาวน์โหลด →</span><span class="en-only">Open Downloads →</span></a>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">วัตถุประสงค์การเรียนรู้</span><span class="en-only">Learning Objectives</span></div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li>อธิบายหลักการเหนี่ยวนำแม่เหล็กไฟฟ้า (Electromagnetic Induction) ที่ทำให้ก้นหม้อร้อนได้ด้วยตัวเอง</li>
+        <li>บอกหน้าที่ของอะไหล่หัวใจหลักทั้ง 7 ชิ้นบนเมนบอร์ด</li>
+        <li>วิเคราะห์อาการเสียจากลักษณะที่พบเจอ แล้วโยงไปยังอะไหล่ต้นตอได้</li>
+        <li>ปฏิบัติตามกฎความปลอดภัยการคายประจุและการทดสอบด้วยปลั๊กอนุกรมก่อนซ่อมทุกครั้ง</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li>Explain the electromagnetic induction that lets a pot heat itself</li>
+        <li>State what each of the 7 core parts on the main board does</li>
+        <li>Match observed symptoms to the likely faulty part</li>
+        <li>Follow the discharge and dim-bulb-tester safety rules before every repair</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1. หลักการทำงาน -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">เตาแม่เหล็กไฟฟ้าทำงานอย่างไร?</span><span class="en-only">How Does Induction Work?</span></div>
+    <div class="card">
+      <p class="th-only">เตาแม่เหล็กไฟฟ้า (Induction Cooker) <strong>ไม่มีฮีตเตอร์เหมือนเตาไฟฟ้ายุคเก่า</strong> แต่ใช้หลักการทางฟิสิกส์ที่เรียกว่า <strong>การเหนี่ยวนำแม่เหล็กไฟฟ้า (Electromagnetic Induction)</strong> เปลี่ยนก้นหม้อให้กลายเป็นแหล่งกำเนิดความร้อนเสียเอง โดยผ่าน 4 ขั้นตอนจากปลั๊กไฟสู่ก้นหม้อ:</p>
+      <p class="en-only">An induction cooker <strong>has no heating element</strong> like an old-style electric stove. It uses <strong>electromagnetic induction</strong> to turn the pot's own base into the heat source, through 4 stages from the wall plug to the pot:</p>
+      <div class="ind-stages">
+        <div class="ind-stage">
+          <span class="ind-num">1</span>
+          <h4 class="th-only">แปลงไฟ (Rectification)</h4><h4 class="en-only">Rectification</h4>
+          <p class="th-only">220V AC 50Hz → ไดโอดบริดจ์ + LC Filter → 310V DC</p>
+          <p class="en-only">220V AC 50Hz → bridge rectifier + LC filter → 310V DC</p>
+        </div>
+        <div class="ind-stage">
+          <span class="ind-num">2</span>
+          <h4 class="th-only">สับสวิตช์ความถี่สูง</h4><h4 class="en-only">HF Switching</h4>
+          <p class="th-only">IGBT สับไฟ 310V ปิด-เปิดเร็ว 20–30 kHz</p>
+          <p class="en-only">IGBT switches the 310V on/off at 20–30 kHz</p>
+        </div>
+        <div class="ind-stage">
+          <span class="ind-num">3</span>
+          <h4 class="th-only">สร้างสนามแม่เหล็ก</h4><h4 class="en-only">Magnetic Field</h4>
+          <p class="th-only">กระแสความถี่สูงในขดลวดทองแดงสร้างสนามแม่เหล็กพุ่งขึ้น</p>
+          <p class="en-only">HF current in the copper coil radiates a field upward</p>
+        </div>
+        <div class="ind-stage">
+          <span class="ind-num">4</span>
+          <h4 class="th-only">Eddy Current &amp; ความร้อน</h4><h4 class="en-only">Eddy Current &amp; Heat</h4>
+          <p class="th-only">สนามเหนี่ยวนำกระแสไหลวนในก้นหม้อเหล็ก → เกิดความร้อน</p>
+          <p class="en-only">The field induces swirling current in the steel pot base → heat</p>
+        </div>
+      </div>
+      <div class="info-box" style="margin-top:1rem;">
+        <strong class="th-only">💡 วิชาช่างวิเคราะห์</strong><strong class="en-only">💡 Technician's insight</strong>
+        <p class="th-only" style="margin:.4rem 0 0">ทำไมใช้หม้ออะลูมิเนียมไม่ได้? เพราะอะลูมิเนียมมีความต้านทานไฟฟ้าต่ำมาก กระแสไหลวนจึงไม่เกิดความร้อน และมันไม่ยอมดูดซับสนามแม่เหล็ก ทำให้พลังงานตีกลับลงมาที่บอร์ด บอร์ดจึงจับได้ว่าผิดปกติและสั่งตัดการทำงาน (โชว์ Error ทันที)</p>
+        <p class="en-only" style="margin:.4rem 0 0">Why can't you use an aluminum pot? Aluminum's electrical resistance is far too low, so the swirling current produces no heat — and it barely absorbs the magnetic field at all. That energy bounces back into the board, which detects the mismatch and cuts power immediately (shows an Error)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ถอดรหัส 7 ขุนพล -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">7 ส่วนประกอบหลักของเมนบอร์ด</span><span class="en-only">The 7 Core Parts of the Main Board</span></div>
+    <div class="card">
+      <p class="th-only">การจะซ่อมเตาได้ ช่างต้องรู้หน้าที่ของอะไหล่หัวใจหลักทั้ง 7 ส่วนก่อน:</p>
+      <p class="en-only">To repair the stove, first know what these 7 core parts do:</p>
+      <div style="overflow-x:auto;">
+      <table class="ind-parts-tbl">
+        <thead><tr>
+          <th style="width:2rem">#</th>
+          <th><span class="th-only">อะไหล่</span><span class="en-only">Part</span></th>
+          <th><span class="th-only">หน้าที่</span><span class="en-only">Role</span></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="hi">Bridge Rectifier</td>
+            <td><span class="th-only">ไดโอด 4 ขา แปลงไฟ AC เป็น DC</span><span class="en-only">4 diodes converting AC to DC</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="hi"><span class="th-only">โช้ก + ตัวเก็บประจุ 5 µF 400V</span><span class="en-only">Filter Choke &amp; 5 µF 400V Cap</span></td>
+            <td><span class="th-only">โช้กกันสัญญาณรบกวน คาปาเก็บและกรองไฟให้เรียบที่ 310V DC (<strong>จุดที่มีไฟแรงสูงค้าง ต้องคายประจุก่อนซ่อมเสมอ</strong>)</span><span class="en-only">The choke filters noise, the capacitor stores &amp; smooths the DC at 310V (<strong>this point holds a lethal charge — always discharge before servicing</strong>)</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="hi">IGBT</td>
+            <td><span class="th-only">ทรานซิสเตอร์กำลังสูง เป็นสวิตช์สับไฟ 310V ด้วยความเร็วสูง</span><span class="en-only">High-power transistor, switches the 310V rail at high speed</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="hi">C-Resonance</td>
+            <td><span class="th-only">0.27/0.3 µF 1200V ทำงานคู่กับ IGBT เป็นวงจร Resonance — ถ้าค่าตัวนี้แห้ง IGBT จะระเบิดทันที</span><span class="en-only">0.27/0.3 µF 1200V, pairs with the IGBT as a resonant circuit — if it dries out, the IGBT blows instantly</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="hi"><span class="th-only">เซ็นเซอร์กระแส (CT)</span><span class="en-only">Current Transformer (CT)</span></td>
+            <td><span class="th-only">หม้อแปลงตัวเล็กตรวจจับกระแสไฟ 220V ขาเข้า คอยดูว่าใช้หม้อถูกไหมและตัดไฟเมื่อกระแสเกินขีดจำกัด</span><span class="en-only">A small transformer that senses the incoming 220V current — checks the pot is valid and cuts power on overcurrent</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="hi"><span class="th-only">ภาคจ่ายไฟต่ำ (Switching PSU)</span><span class="en-only">Switching Power Supply</span></td>
+            <td><span class="th-only">IC เช่น VIPer12A, AP8012 แปลง 310V เป็น 5V (เลี้ยง MCU) และ 18V (เลี้ยงพัดลม + วงจรขับเกต IGBT)</span><span class="en-only">ICs like VIPer12A / AP8012 convert 310V down to 5V (feeds the MCU) and 18V (feeds the fan &amp; the IGBT gate driver)</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="hi">Gate Driver</td>
+            <td><span class="th-only">ทรานซิสเตอร์คู่ (เช่น S8050/S8550) รับสัญญาณ 5V จาก MCU มาขยายเป็น 18V เพื่อเปิดประตูขา Gate ของ IGBT</span><span class="en-only">A transistor pair (e.g. S8050/S8550) amplifies the MCU's 5V signal to 18V to switch the IGBT's gate</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.5 วงจรโต้ตอบทีละขั้น -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">วงจรโต้ตอบ — เดินตามกระแสทีละขั้น</span><span class="en-only">Interactive Circuit — Follow the Current Step by Step</span></div>
+    <div class="card">
+      <p class="th-only" style="margin-bottom:1rem">กดปุ่มขั้นที่ 1–8 เพื่อดูว่าอะไหล่ทั้ง 7 ตัวข้างบนต่อกันอย่างไรและกระแสวิ่งไปทางไหนในแต่ละจังหวะ แล้วลอง <strong>เลือกอาการเสีย</strong> จากช่องด้านล่างเพื่อดูว่าจุดวัด TP1–TP5 จุดไหนจะ "ไฟหาย" — ทั้ง 6 อาการตรงกับคลินิกช่างในหัวข้อถัดไป</p>
+      <p class="en-only" style="margin-bottom:1rem">Use buttons 1–8 to see how the seven parts above connect and where the current flows at each moment, then pick a <strong>fault</strong> from the dropdown to see which of TP1–TP5 loses its voltage — all six match the repair clinic in the next section.</p>
+
+      <div class="bs-wrap" id="stove-circuit">
+        <div class="bs-tabs">
+          <button class="bs-tab" data-step="1"><span class="bs-n">1</span><span class="th-only">ไฟเข้า → บริดจ์</span><span class="en-only">Input → bridge</span></button>
+          <button class="bs-tab" data-step="2"><span class="bs-n">2</span><span class="th-only">โช้ก + C → 310V</span><span class="en-only">Choke + C → 310V</span></button>
+          <button class="bs-tab" data-step="3"><span class="bs-n">3</span><span class="th-only">ไฟเลี้ยง 5V / 18V</span><span class="en-only">5V / 18V rails</span></button>
+          <button class="bs-tab" data-step="4"><span class="bs-n">4</span><span class="th-only">MCU → เกต</span><span class="en-only">MCU → gate</span></button>
+          <button class="bs-tab" data-step="5"><span class="bs-n">5</span><span class="th-only">จังหวะ ON</span><span class="en-only">The ON stroke</span></button>
+          <button class="bs-tab" data-step="6"><span class="bs-n">6</span><span class="th-only">จังหวะ OFF (ZVS)</span><span class="en-only">The OFF stroke (ZVS)</span></button>
+          <button class="bs-tab" data-step="7"><span class="bs-n">7</span><span class="th-only">🍳 หม้อกับ eddy</span><span class="en-only">🍳 Pot &amp; eddy current</span></button>
+          <button class="bs-tab" data-step="8"><span class="bs-n">8</span><span class="th-only">🔧 ไล่วัด 5 จุด</span><span class="en-only">🔧 Probe 5 points</span></button>
+        </div>
+
+        <canvas id="st-canvas" class="bs-canvas" style="aspect-ratio:940/500;"></canvas>
+
+        <div class="bs-nav" style="flex-wrap:wrap;">
+          <button id="st-prev" class="bs-navbtn">◀ <span class="th-only">ก่อนหน้า</span><span class="en-only">Prev</span></button>
+          <button id="st-play" class="bs-navbtn"><span class="th-only">▶ เล่นอัตโนมัติ</span><span class="en-only">▶ Auto-play</span></button>
+          <select id="st-fault" class="bs-select" aria-label="fault mode">
+            <option value="ok">✅ ปกติ — Normal</option>
+            <option value="igbt">🔴 IGBT ช็อต C-E (ฟิวส์ขาด) — IGBT shorted C-E</option>
+            <option value="psu">🔴 ภาคจ่ายไฟต่ำเสีย — LV supply dead</option>
+            <option value="gate">🟡 R-gate ขาด / ซีเนอร์ช็อต — gate drive lost</option>
+            <option value="cres">💥 C-resonance ค่าแห้ง — resonant cap dried out</option>
+            <option value="pot">🔵 ไม่มีหม้อ / หม้ออะลูมิเนียม — no pot / aluminium</option>
+          </select>
+          <button id="st-next" class="bs-navbtn"><span class="th-only">ถัดไป</span><span class="en-only">Next</span> ▶</button>
+        </div>
+
+        <div class="bs-faultnote">
+          <span class="th-only">🔧 กำลังจำลองบอร์ดที่เสียอยู่ — ดูป้าย TP1–TP5 บนวงจรว่าไฟหายที่จุดไหน แล้วกดขั้นที่ 8 เพื่อดูสรุปการไล่วัด</span>
+          <span class="en-only">🔧 A faulty board is being simulated — watch the TP1–TP5 badges to see where the voltage disappears, then press step 8 for the probing summary</span>
+        </div>
+
+        <div class="bs-desc" data-step="1">
+          <p class="th-only"><strong>ขั้นที่ 1 — จากปลั๊กถึงไฟตรง:</strong> ไฟบ้าน 220V ผ่าน <strong>ฟิวส์</strong> → <strong>CT (หม้อแปลงวัดกระแส)</strong> ที่คล้องสาย L ไว้เพื่อรายงานกระแสให้ MCU → เข้า <strong>ไดโอดบริดจ์</strong> ที่พลิกครึ่งลบขึ้นมาเป็นบวก ได้ไฟตรงแบบเป็นลูกคลื่น
+            <br><span style="color:var(--text-light);">ฟิวส์ขาดแบบ "ดำปี๋/แตก" แทบไม่เคยเป็นความผิดของฟิวส์เอง — มันคือผลจากของที่ช็อตอยู่ข้างหลัง ลองเลือกอาการ "IGBT ช็อต C-E" ดู</span></p>
+          <p class="en-only"><strong>Step 1 — from the plug to DC:</strong> 220 V mains passes the <strong>fuse</strong> → the <strong>current transformer (CT)</strong> clamped around the live wire, which reports the current to the MCU → into the <strong>bridge rectifier</strong>, which flips the negative half up to give pulsating DC.
+            <br><span style="color:var(--text-light);">A charred or cracked fuse is almost never the fuse's own fault — it is the symptom of something shorted behind it. Try the "IGBT shorted C-E" fault.</span></p>
+        </div>
+
+        <div class="bs-desc" data-step="2">
+          <p class="th-only"><strong>ขั้นที่ 2 — ทำให้เรียบเป็น 310V DC:</strong> <strong>โช้ก</strong> กันสัญญาณรบกวนความถี่สูงไม่ให้ย้อนออกไปที่สายไฟบ้าน ส่วน <strong>คาปาซิเตอร์ 5µF 400V</strong> เก็บประจุจนแรงดันเรียบที่ราว 310V (= 220 × √2)
+            <br><strong style="color:#dc2626;">⚠ จุดนี้คือจุดที่ต้องคายประจุก่อนซ่อมทุกครั้ง</strong> — ถอดปลั๊กแล้วมันยังอมไฟ 310V ค้างอยู่ได้นาน</p>
+          <p class="en-only"><strong>Step 2 — smoothing it into 310 V DC:</strong> the <strong>choke</strong> keeps high-frequency noise from getting back out onto the mains, and the <strong>5 µF 400 V capacitor</strong> charges until the rail is flat at about 310 V (= 220 × √2).
+            <br><strong style="color:#dc2626;">⚠ This is the point you must discharge before servicing</strong> — it holds 310 V long after the plug is out.</p>
+        </div>
+
+        <div class="bs-desc" data-step="3">
+          <p class="th-only"><strong>ขั้นที่ 3 — ไฟเลี้ยงสมองและไดรเวอร์:</strong> ภาคจ่ายไฟต่ำ (IC อย่าง VIPer12A / AP8012) แบ่งไฟจากบัส 310V ลงมาเป็น <strong>5V เลี้ยง MCU</strong> และ <strong>18V เลี้ยงวงจรขับเกตกับพัดลม</strong>
+            <br><span style="color:var(--text-light);">ถ้าภาคนี้เสีย เตาจะ "เงียบสนิททั้งที่ฟิวส์ยังดี" และอันตรายตรงที่บัส 310V ยังมีไฟเต็มอยู่ — ลองเลือกอาการ "ภาคจ่ายไฟต่ำเสีย"</span></p>
+          <p class="en-only"><strong>Step 3 — powering the brain and the driver:</strong> the low-voltage supply (an IC such as VIPer12A / AP8012) steps the 310 V bus down to <strong>5 V for the MCU</strong> and <strong>18 V for the gate driver and the fan</strong>.
+            <br><span style="color:var(--text-light);">If this stage dies the stove is "silent with a good fuse" — and dangerous, because the 310 V bus is still fully charged. Try the "LV supply dead" fault.</span></p>
+        </div>
+
+        <div class="bs-desc" data-step="4">
+          <p class="th-only"><strong>ขั้นที่ 4 — คำสั่งเดินทางไปถึงขาเกต:</strong> MCU สั่งเป็นสัญญาณ 5V → <strong>ไดรเวอร์</strong> (ทรานซิสเตอร์คู่ S8050/S8550) ขยายเป็นพัลส์ <strong>18V</strong> → ผ่าน <strong>R-gate 10–47Ω</strong> → เข้าขา G ของ IGBT โดยมี <strong>ซีเนอร์ 18V</strong> คร่อม G-E คอยกันแรงดันเกิน
+            <br><span style="color:var(--text-light);">ทำไมต้อง 18V ไม่ใช่ 5V? เพราะ 5V เปิด IGBT ได้แค่ "แง้มประตู" แล้วมันจะไหม้ในไม่กี่วินาที (อ่านเพิ่มในบท <a href="igbt.html">IGBT</a>) · R-gate ไหม้ขาด หรือซีเนอร์ช็อต = คำสั่งไปไม่ถึง ลองเลือกอาการนั้นดู</span></p>
+          <p class="en-only"><strong>Step 4 — the command reaches the gate:</strong> the MCU issues a 5 V signal → the <strong>driver</strong> (an S8050/S8550 pair) amplifies it to an <strong>18 V</strong> pulse → through the <strong>10–47 Ω gate resistor</strong> → into the IGBT's gate, with an <strong>18 V zener</strong> across G-E guarding against overvoltage.
+            <br><span style="color:var(--text-light);">Why 18 V rather than 5 V? Because 5 V only cracks the IGBT open and it burns out in seconds (see the <a href="igbt.html">IGBT lesson</a>). An open gate resistor or a shorted zener means the command never arrives — try that fault.</span></p>
+        </div>
+
+        <div class="bs-desc" data-step="5">
+          <p class="th-only"><strong>ขั้นที่ 5 — จังหวะ ON (สะสมพลังงาน):</strong> IGBT นำกระแส ขา C ถูกกดลงมาเกือบ 0V ไฟ 310V จึงคร่อม <strong>ขดลวดทำงาน</strong> เต็มๆ กระแสในขดลวดค่อยๆ ไต่ขึ้น = <strong>เก็บพลังงานไว้ในสนามแม่เหล็ก</strong>
+            <br><span style="color:var(--text-light);">ช่วงนี้กินเวลาแค่ระดับไมโครวินาที เพราะทั้งวงจรสับที่ 20–30 kHz</span></p>
+          <p class="en-only"><strong>Step 5 — the ON stroke (storing energy):</strong> the IGBT conducts, its collector is pulled down to nearly 0 V, so the full 310 V sits across the <strong>work coil</strong> and the coil current ramps up — <strong>energy is being stored in the magnetic field</strong>.
+            <br><span style="color:var(--text-light);">This lasts only microseconds: the whole circuit switches at 20–30 kHz.</span></p>
+        </div>
+
+        <div class="bs-desc" data-step="6">
+          <p class="th-only"><strong>ขั้นที่ 6 — จังหวะ OFF และหัวใจของเครื่อง (ZVS):</strong> พอ IGBT ปิด กระแสในขดลวดหยุดทันทีไม่ได้ มันจึงวิ่งเข้า <strong>C-resonance 0.27µF</strong> ทำให้แรงดันที่ขา C พุ่งขึ้นเป็นลูกครึ่งไซน์สูงราว <strong>800V</strong> แล้ว<strong>ไหลกลับลงมาที่ศูนย์เอง</strong>
+            <br>บอร์ดจะสั่งเปิด IGBT อีกครั้ง<strong>ตรงจังหวะที่แรงดันเป็นศูนย์พอดี</strong> = <strong>Zero-Voltage Switching</strong> แทบไม่มีกำลังสูญเสียตอนสวิตช์ นี่คือเหตุผลที่ IGBT ตัวเดียวคุมกำลัง 2,000W ที่ 25 kHz ได้โดยไม่ละลาย
+            <br><strong style="color:#dc2626;">และนี่คือเหตุผลที่ C-resonance ค่าแห้งแล้ว IGBT ระเบิดทันที</strong> — ไม่มีตัวรองรับพลังงาน ยอดคลื่นจะพุ่งทะลุพิกัด 1200V (ลองเลือกอาการนั้นดูเส้นสีแดง)</p>
+          <p class="en-only"><strong>Step 6 — the OFF stroke, and the heart of the machine (ZVS):</strong> when the IGBT turns off the coil current cannot stop instantly, so it pours into the <strong>0.27 µF resonant capacitor</strong>. The collector voltage rises as a half-sine to about <strong>800 V</strong> and then <strong>falls back to zero by itself</strong>.
+            <br>The board turns the IGBT on again <strong>exactly as that voltage reaches zero</strong> — <strong>zero-voltage switching</strong>, with almost no switching loss. That is how one IGBT handles 2,000 W at 25 kHz without melting.
+            <br><strong style="color:#dc2626;">And it is why a dried-out resonant capacitor blows the IGBT instantly</strong> — with nothing to absorb the energy the peak clears the 1200 V rating (pick that fault and watch the red trace).</p>
+        </div>
+
+        <div class="bs-desc" data-step="7">
+          <p class="th-only"><strong>ขั้นที่ 7 — หม้อคือส่วนหนึ่งของวงจร:</strong> สนามแม่เหล็กความถี่สูงจากขดลวดพุ่งขึ้นไปเหนี่ยวนำ <strong>กระแสไหลวน (eddy current)</strong> ในก้นหม้อเหล็ก ความต้านทานของเนื้อเหล็กเปลี่ยนกระแสนั้นเป็นความร้อน — <strong>หม้อจึงเป็น "โหลด" ตัวจริงของวงจรนี้</strong>
+            <br>ถ้าไม่มีหม้อ หรือใช้หม้ออะลูมิเนียม จะไม่มีอะไรดูดพลังงาน คลื่นเรโซแนนซ์จะแกว่งยาวผิดปกติ (Q สูง) MCU อ่านค่าผ่าน CT แล้วสั่งตัดพร้อมโชว์ <strong>E0/E1</strong>
+            <br><span style="color:var(--text-light);">เวลาลูกค้าบอกว่า "หาหม้อไม่เจอ" จึงต้องแยกให้ออกว่าเป็นที่หม้อจริงๆ หรือวงจรตรวจจับเพี้ยน</span></p>
+          <p class="en-only"><strong>Step 7 — the pot is part of the circuit:</strong> the coil's high-frequency field induces <strong>eddy currents</strong> in the steel pot base, and the steel's resistance turns them into heat — <strong>the pot is this circuit's real load</strong>.
+            <br>With no pot, or an aluminium one, nothing absorbs the energy: the resonant ring lasts far too long (high Q), the MCU sees it through the CT and shuts down with <strong>E0/E1</strong>.
+            <br><span style="color:var(--text-light);">So when a customer says "it can't find the pot", your job is to tell a genuinely wrong pot from a faulty detection circuit.</span></p>
+        </div>
+
+        <div class="bs-desc" data-step="8">
+          <p class="th-only"><strong>ขั้นที่ 8 — ไล่วัดตามลำดับ:</strong> วัด <strong>TP1 → TP5</strong> ไปทีละจุด <strong>จุดแรกที่ค่าหายไปคือภาคที่เสีย</strong> ไม่ต้องเดาสุ่ม
+            <br>ลองเปลี่ยนอาการเสียในช่องด้านบนแล้วดูว่าแต่ละเคสค่าเปลี่ยนที่จุดไหน — ตารางค่ามาตรฐานเต็มๆ อยู่หัวข้อถัดไป
+            <br><strong style="color:#dc2626;">⚠ TP1 กับ TP5 คือไฟ 310V ขึ้นไป ห้ามวัดโดยไม่คายประจุ/ไม่มีสมาธิ</strong></p>
+          <p class="en-only"><strong>Step 8 — probe in order:</strong> measure <strong>TP1 → TP5</strong> one after another. <strong>The first point where the reading disappears is the stage that failed</strong> — no guessing.
+            <br>Switch faults above and watch which point changes in each case; the full reference table is in the next section.
+            <br><strong style="color:#dc2626;">⚠ TP1 and TP5 sit at 310 V and above — never probe them without discharging first and giving it your full attention.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.6 ตารางจุดวัด -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">ตารางจุดวัด TP1–TP5</span><span class="en-only">Test-Point Reference (TP1–TP5)</span></div>
+    <div class="card">
+      <div class="warn-box" style="margin-top:0;">
+        <strong class="th-only">⚡ ก่อนวัดทุกครั้ง</strong><strong class="en-only">⚡ Before every measurement</strong>
+        <p class="th-only" style="margin:.4rem 0 0;">TP1 และ TP5 อยู่บนไฟ 310V ขึ้นไป (ยอดคลื่นที่ TP5 แตะระดับ 800–1000V) — <strong>วัดตอนจ่ายไฟเฉพาะเมื่อจำเป็น ใช้มือเดียว และห้ามจับตัวถัง</strong> ส่วนการวัดแบบไม่จ่ายไฟให้คายประจุคาปา 5µF ก่อนเสมอ</p>
+        <p class="en-only" style="margin:.4rem 0 0;">TP1 and TP5 live at 310 V and above (the TP5 peak reaches 800–1000 V) — <strong>only probe them live when you must, work one-handed, and never touch the chassis</strong>. For dead tests, always discharge the 5 µF capacitor first.</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ind-parts-tbl">
+          <thead><tr>
+            <th style="width:3.2rem">TP</th>
+            <th><span class="th-only">วัดที่ไหน</span><span class="en-only">Where to probe</span></th>
+            <th><span class="th-only">ค่าที่ควรได้</span><span class="en-only">Expected reading</span></th>
+            <th><span class="th-only">ถ้าไม่ได้ตามนี้ = สงสัยอะไร</span><span class="en-only">If it is wrong, suspect…</span></th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td class="hi">TP1</td>
+              <td><span class="th-only">คร่อมคาปา 5µF (บัส 310V) เทียบกราวด์บอร์ด</span><span class="en-only">Across the 5 µF capacitor (310 V bus) w.r.t. board ground</span></td>
+              <td><strong>≈ 310V DC</strong></td>
+              <td><span class="th-only">0V → ฟิวส์/บริดจ์/โช้กขาด หรือมีของช็อตดึงบัสลง · กระเพื่อมมาก → คาปาค่าแห้ง</span><span class="en-only">0 V → open fuse/bridge/choke, or something shorted dragging the bus down · heavy ripple → the capacitor has dried out</span></td>
+            </tr>
+            <tr>
+              <td class="hi">TP2</td>
+              <td><span class="th-only">ขาไฟเลี้ยงของ MCU</span><span class="en-only">The MCU supply pin</span></td>
+              <td><strong>5.0V</strong> <span class="th-only">(±0.25V)</span><span class="en-only">(±0.25 V)</span></td>
+              <td><span class="th-only">ไม่มี 5V แต่ TP1 ปกติ → ภาคจ่ายไฟต่ำเสีย (เตาเงียบทั้งที่ฟิวส์ดี)</span><span class="en-only">No 5 V while TP1 is fine → the LV supply has failed (silent stove, good fuse)</span></td>
+            </tr>
+            <tr>
+              <td class="hi">TP3</td>
+              <td><span class="th-only">รางไฟเลี้ยงไดรเวอร์/พัดลม</span><span class="en-only">The driver &amp; fan rail</span></td>
+              <td><strong>≈ 18V</strong> <span class="th-only">(บางรุ่น 15–20V)</span><span class="en-only">(15–20 V on some models)</span></td>
+              <td><span class="th-only">ไม่มี 18V → เตาสั่งงานได้แต่ไม่ร้อน · พัดลมมักไม่หมุนด้วย</span><span class="en-only">No 18 V → the stove responds but never heats, and usually the fan does not spin either</span></td>
+            </tr>
+            <tr>
+              <td class="hi">TP4</td>
+              <td><span class="th-only">ขา G ของ IGBT เทียบขา E (ต้องใช้สโคป จะเห็นเป็นพัลส์)</span><span class="en-only">IGBT gate w.r.t. emitter (a scope shows the pulse train)</span></td>
+              <td><strong><span class="th-only">พัลส์ 0 ↔ 18V ที่ 20–30 kHz</span><span class="en-only">0 ↔ 18 V pulses at 20–30 kHz</span></strong></td>
+              <td><span class="th-only">0V ค้าง → R-gate ไหม้ขาด / ซีเนอร์ 18V ช็อต / ไดรเวอร์เสีย · <strong>มี 18V ค้างนิ่งตอนยังไม่ใส่ IGBT = ห้ามใส่ตัวใหม่</strong></span><span class="en-only">Stuck at 0 V → open gate resistor, shorted 18 V zener, or a dead driver · <strong>a steady 18 V there with the IGBT removed means do not fit a new one yet</strong></span></td>
+            </tr>
+            <tr>
+              <td class="hi">TP5</td>
+              <td><span class="th-only">ขา C ของ IGBT เทียบกราวด์ (สโคปพร้อมโพรบ ×10 และหม้อแปลงแยกกราวด์)</span><span class="en-only">IGBT collector w.r.t. ground (scope with a ×10 probe and an isolation transformer)</span></td>
+              <td><strong><span class="th-only">คลื่นครึ่งไซน์ 0 ↔ ~800V แล้วกลับถึงศูนย์</span><span class="en-only">A half-sine, 0 ↔ ~800 V, returning to zero</span></strong></td>
+              <td><span class="th-only">ค้าง 310V → ไม่สับสวิตช์ (ย้อนไปดู TP4) · ยอดเกิน 1200V → C-resonance ค่าแห้ง · แกว่งยาวผิดปกติ → ไม่มีหม้อ/หม้อผิดชนิด</span><span class="en-only">Stuck at 310 V → not switching (go back to TP4) · peaks past 1200 V → the resonant capacitor has dried out · a long ring → wrong pot or no pot</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="th-only" style="font-size:.88rem;color:var(--text-light);margin-top:.9rem;">🔗 วิธีวัดตัว IGBT เองทั้งคาบอร์ดและนอกบอร์ด อยู่ในบท <a href="igbt.html"><strong>IGBT</strong></a> (มีฟอร์มบันทึกผลให้ดาวน์โหลดด้วย)</p>
+      <p class="en-only" style="font-size:.88rem;color:var(--text-light);margin-top:.9rem;">🔗 How to test the IGBT itself, in and out of circuit, is in the <a href="igbt.html"><strong>IGBT lesson</strong></a> (with a printable record sheet)</p>
+    </div>
+  </div>
+
+  <!-- 3. คลินิกช่างวิเคราะห์อาการเสีย -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">คลินิกวิเคราะห์อาการเสีย</span><span class="en-only">Fault-Diagnosis Clinic</span></div>
+    <div class="card">
+      <p class="th-only">เมื่อเจองานซ่อม ให้แยกแยะอาการ แล้วพุ่งเป้าตรวจเช็คตามแนวทางนี้:</p>
+      <p class="en-only">When a repair comes in, separate the symptom, then aim the check at the likely culprit:</p>
+
+      <div class="ind-fault" style="border-left-color:#dc2626;">
+        <span class="ind-fault-title th-only">🔴 อาการที่ 1: "เปิดไม่ติด เสียบไฟเงียบสนิท ฟิวส์ขาด/ดำปี๋/แตก"</span>
+        <span class="ind-fault-title en-only">🔴 Symptom 1: "Won't power on, dead silent, fuse blown/charred/cracked"</span>
+        <p class="th-only" style="margin:0"><strong>สาเหตุหลัก:</strong> วงจรไฟกำลังสูงลัดวงจร (Short Circuit)</p>
+        <p class="en-only" style="margin:0"><strong>Root cause:</strong> the high-power stage has shorted</p>
+        <p class="th-only" style="margin:.4rem 0 0"><strong>สเต็ปซ่อม:</strong> ⚠️ ห้ามใส่ฟิวส์ใหม่ทันที! ให้ถอด <strong>IGBT</strong> และ <strong>ไดโอดบริดจ์</strong> ออกมาวัดนอกบอร์ด 90% ของอาการนี้คือ IGBT ช็อตทะลุก่อน แล้วดึงกระแสจนไดโอดบริดจ์ช็อตตามไฟบ้านจึงลัดวงจร</p>
+        <p class="en-only" style="margin:.4rem 0 0"><strong>Repair steps:</strong> ⚠️ Don't just fit a new fuse! Remove the <strong>IGBT</strong> and <strong>bridge rectifier</strong> and test them off-board. 90% of the time the IGBT shorted through first, pulled excess current, and took the bridge rectifier with it, shorting the mains.</p>
+      </div>
+
+      <div class="ind-fault" style="border-left-color:#f59e0b;">
+        <span class="ind-fault-title th-only">🟠 อาการที่ 2: "เปิดไม่ติด ฟิวส์เมนไม่ขาด (กระจกใส)"</span>
+        <span class="ind-fault-title en-only">🟠 Symptom 2: "Won't power on, main fuse intact (glass still clear)"</span>
+        <p class="th-only" style="margin:0"><strong>สาเหตุหลัก:</strong> สมองกลไม่มีไฟ 5V ไปเลี้ยง (ภาคจ่ายไฟต่ำ Switching เสีย)</p>
+        <p class="en-only" style="margin:0"><strong>Root cause:</strong> the MCU has no 5V supply (switching PSU stage failed)</p>
+        <p class="th-only" style="margin:.4rem 0 0"><strong>สเต็ปซ่อม:</strong> ให้เช็ค <strong>ตัวต้านทานฟิวส์ (R-Fuse 10Ω–22Ω)</strong> ที่จ่ายไฟเข้าไอซีสวิตชิ่ง หาก R ตัวนี้ขาด ให้ฟันธงเลยว่า <strong>ไอซีสวิตชิ่ง (VIPer12A/AP8012) ช็อตระเบิดไปแล้ว</strong> ต้องเปลี่ยนใหม่แพ็คคู่</p>
+        <p class="en-only" style="margin:.4rem 0 0"><strong>Repair steps:</strong> check the <strong>fuse resistor (R-Fuse, 10Ω–22Ω)</strong> feeding the switching IC. If it's open, call it: the <strong>switching IC (VIPer12A/AP8012) has shorted out</strong> — replace both together</p>
+      </div>
+
+      <div class="ind-fault" style="border-left-color:#eab308;">
+        <span class="ind-fault-title th-only">🟡 อาการที่ 3: "เปิดติด สั่งงานได้ พัดลมหมุน… แต่เตาไม่ร้อน (ไม่กินกระแส / ไม่โชว์ Error)"</span>
+        <span class="ind-fault-title en-only">🟡 Symptom 3: "Powers on, fan spins... but it won't heat (no current draw, no Error)"</span>
+        <p class="th-only" style="margin:0"><strong>สาเหตุหลัก:</strong> คำสั่งจาก MCU ไปไม่ถึงขา Gate ของ IGBT</p>
+        <p class="en-only" style="margin:0"><strong>Root cause:</strong> the MCU's command never reaches the IGBT gate</p>
+        <p class="th-only" style="margin:.4rem 0 0"><strong>สเต็ปซ่อม:</strong> เช็คเส้นทางขา Gate ของ IGBT! มักพบว่า <strong>R-Gate (10Ω–47Ω) ไหม้ขาด</strong> หรือ <strong>ซีเนอร์ไดโอด 18V ช็อตทะลุลงกราวด์</strong> ทำให้ไฟคำสั่งถูกดึงทิ้งหมด IGBT จึงไม่ยอมเปิดวาล์ว</p>
+        <p class="en-only" style="margin:.4rem 0 0"><strong>Repair steps:</strong> trace the IGBT gate path. Commonly the <strong>gate resistor (10Ω–47Ω) has burned open</strong>, or the <strong>18V zener has shorted to ground</strong>, bleeding the drive signal away so the IGBT never turns on</p>
+      </div>
+
+      <div class="ind-fault" style="border-left-color:#dc2626;">
+        <span class="ind-fault-title th-only">💥 อาการที่ 4: อาการปราบเซียน "เปลี่ยน IGBT ปุ๊บ เสียบปลั๊กระเบิดตู้มทันที!"</span>
+        <span class="ind-fault-title en-only">💥 Symptom 4: The expert-humbler — "New IGBT in, plug it in, instant bang!"</span>
+        <p class="th-only" style="margin:0"><strong>สาเหตุหลัก:</strong> ช่างเปลี่ยนอะไหล่ไม่ครบวงจร มีฆาตกรซ่อนอยู่</p>
+        <p class="en-only" style="margin:0"><strong>Root cause:</strong> the part swap was incomplete — a hidden culprit remains</p>
+        <p class="th-only" style="margin:.4rem 0 0"><strong>สเต็ปซ่อม:</strong> ก่อนใส่ IGBT ตัวใหม่ ให้เช็ค 4 กฎเหล็ก:</p>
+        <p class="en-only" style="margin:.4rem 0 0"><strong>Repair steps:</strong> before fitting the new IGBT, check these 4 rules:</p>
+        <ul class="content-list th-only" style="margin-top:.3rem">
+          <li>ถอด C-Resonance (0.3 µF) มาวัดค่าความจุ ต้องไม่แห้งหรือลดลง</li>
+          <li>ทรานซิสเตอร์วงจร Gate Driver (8050/8550) ต้องไม่ช็อต</li>
+          <li>⚠️ จุดขี้ชะตา: ต้องเปิดเครื่องวัดไฟที่รูบัดกรีขา Gate บนบอร์ด (ตอนยังไม่ใส่ IGBT) ต้องได้แรงดัน <strong>0V เท่านั้น</strong> ห้ามมีไฟ 18V ค้างเด็ดขาด</li>
+          <li>ต้องทาซิลิโคนระบายความร้อนใหม่ทุกครั้ง</li>
+        </ul>
+        <ul class="content-list en-only" style="margin-top:.3rem">
+          <li>Desolder the C-Resonance (0.3 µF) and measure it — it must not have dried out or dropped in value</li>
+          <li>The Gate Driver transistors (8050/8550) must not be shorted</li>
+          <li>⚠️ The make-or-break check: with the IGBT still out, power up and probe the gate solder pad — it must read <strong>0V exactly</strong>. Any lingering 18V there is fatal to the new part.</li>
+          <li>Always re-apply fresh thermal silicone</li>
+        </ul>
+      </div>
+
+      <div class="ind-fault" style="border-left-color:#2563eb;">
+        <span class="ind-fault-title th-only">🔵 อาการที่ 5: "เปิดติด วางหม้อเหล็กแท้ๆ แต่เตาร้องติ๊ดๆ (โชว์ Error E0, E1 หาหม้อไม่เจอ)"</span>
+        <span class="ind-fault-title en-only">🔵 Symptom 5: "Powers on, a genuine steel pot is on it, but it beeps (Error E0, E1 — no pot detected)"</span>
+        <p class="th-only" style="margin:0"><strong>สาเหตุหลัก:</strong> วงจรตรวจจับรูปคลื่น (Voltage Sync / Pan Detection) ตาบอด</p>
+        <p class="en-only" style="margin:0"><strong>Root cause:</strong> the voltage-sync / pan-detection sensing circuit is "blind"</p>
+        <p class="th-only" style="margin:.4rem 0 0"><strong>สเต็ปซ่อม:</strong> วงจรนี้ใช้ตัวต้านทานค่าสูง (240 kΩ–820 kΩ) ตัวอ้วนๆ หรือชิป SMD 3–4 ตัวต่ออนุกรมกัน ดึงไฟ 310V มาเข้า MCU อาการยอดฮิตคือ R พวกนี้ "ยืดค่า" (ความต้านทานเพิ่มสูงขึ้น) ทำให้ไฟส่งไปไม่ถึง MCU</p>
+        <p class="en-only" style="margin:.4rem 0 0"><strong>Repair steps:</strong> this network is a chunky high-value resistor (240 kΩ–820 kΩ) or 3–4 SMD resistors in series, dividing the 310V rail down for the MCU. The classic failure is those resistors drifting <strong>up</strong> in value, so the signal never reaches the MCU.</p>
+        <p class="th-only" style="margin:.4rem 0 0; font-size:.85rem; color:var(--text-light);"><em>วิชาเซียน: วัด R ค่าสูงคาบอร์ด ถ้าได้ค่า "สูงกว่า" ตัวเลขบนตัวมัน แปลว่าพัง 100% เปลี่ยนได้เลย!</em></p>
+        <p class="en-only" style="margin:.4rem 0 0; font-size:.85rem; color:var(--text-light);"><em>Pro tip: measure the high-value resistor in-circuit — if it reads higher than its printed value, it's dead 100%, replace it.</em></p>
+      </div>
+
+      <div class="ind-fault" style="border-left-color:#16a34a;">
+        <span class="ind-fault-title th-only">🟢 อาการที่ 6: "ใช้งานไปสักพัก เตาตัด โชว์ Error E2, E3, E4, E5 (ปัญหาความร้อน)"</span>
+        <span class="ind-fault-title en-only">🟢 Symptom 6: "Runs fine for a while, then cuts out with Error E2, E3, E4, E5 (heat problems)"</span>
+        <p class="th-only" style="margin:0"><strong>สาเหตุหลัก:</strong> ระบบระบายความร้อน หรือเซ็นเซอร์อุณหภูมิผิดปกติ</p>
+        <p class="en-only" style="margin:0"><strong>Root cause:</strong> the cooling system or a temperature sensor is faulty</p>
+        <p class="th-only" style="margin:.4rem 0 0"><strong>สเต็ปซ่อม:</strong> เช็คเซ็นเซอร์อุณหภูมิ (NTC 100 kΩ) ทั้งตรงกลางคอยล์ และที่ซิงค์ระบายความร้อน ว่าช็อตหรือสายขาดในหรือไม่; เช็คพัดลม 18V หมุนฝืด หมุนช้า หรือมีคราบน้ำมันเกาะหรือไม่</p>
+        <p class="en-only" style="margin:.4rem 0 0"><strong>Repair steps:</strong> check the temperature sensors (NTC 100 kΩ) at the coil center and on the heatsink for shorts or internal breaks; check the 18V fan for a stiff or slow spin, or oil buildup</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ความปลอดภัย -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">กฎเหล็กความปลอดภัยประจำโต๊ะซ่อม</span><span class="en-only">Safety &amp; Testing Rules</span></div>
+    <div class="card">
+      <div class="warn-box" style="border-left-color:#dc2626; background:#fef2f2;">
+        <strong class="th-only" style="color:#b91c1c">🔴 กฎการคายประจุ (Discharge Rule)</strong>
+        <strong class="en-only" style="color:#b91c1c">🔴 The Discharge Rule</strong>
+        <ol style="margin:.5rem 0 0 1.1rem; padding:0;">
+          <li class="th-only">ถอดปลั๊กทุกครั้งก่อนสัมผัสลายปริ้นท์บอร์ด</li><li class="en-only">Always unplug before touching the PCB traces</li>
+          <li class="th-only"><strong>ต้องใช้หลอดไฟไส้ 220V ต่อสายปากคีบ ไปคีบคร่อมตัวเก็บประจุ 5 µF 400V</strong> เพื่อดูดซับคายประจุไฟ 310V ทิ้งอย่างปลอดภัย</li><li class="en-only"><strong>Use a 220V incandescent bulb with alligator-clip leads across the 5 µF 400V capacitor</strong> to safely bleed off the 310V charge</li>
+          <li class="th-only">⚠️ ห้ามใช้ปลายไขควงขีดให้ช็อตดังเปรี๊ยะเด็ดขาด เพราะไฟจะกระชากกลับไปทำลาย MCU จนบอร์ดพังถาวร!</li><li class="en-only">⚠️ Never just short it with a screwdriver tip — the surge can slam back and destroy the MCU permanently!</li>
+        </ol>
+      </div>
+      <div class="warn-box" style="margin-top:1rem;">
+        <strong class="th-only">🟡 กฎปลั๊กไฟอนุกรม (Dim Bulb Tester Rule)</strong>
+        <strong class="en-only">🟡 The Dim Bulb Tester Rule</strong>
+        <ol style="margin:.5rem 0 0 1.1rem; padding:0;">
+          <li class="th-only">หลังเปลี่ยนอะไหล่เสร็จ ห้ามเสียบปลั๊กผนังบ้านตรงๆ ให้เสียบผ่านปลั๊กที่ต่ออนุกรมกับ "หลอดไฟไส้ 100W" เสมอ</li><li class="en-only">After swapping parts, never plug straight into the wall — always go through a plug wired in series with a "100W incandescent bulb"</li>
+          <li class="th-only"><strong>ถ้าบอร์ดปกติ:</strong> เสียบปลั๊กปุ๊บ หลอดไฟ 100W จะสว่างวาบ 1 วินาทีแล้วดับ พร้อมเสียงเตือน "ติ๊ด" (Standby พร้อมใช้งาน)</li><li class="en-only"><strong>If the board is healthy:</strong> the 100W bulb flashes bright for about 1 second then goes dim, with a "beep" (standby, ready to use)</li>
+          <li class="th-only"><strong>ถ้าบอร์ดยังช็อตอยู่:</strong> หลอดไฟ 100W จะสว่างจ้าค้างไว้ ช่วยเซฟไม่ให้อะไหล่และฟิวส์ระเบิดซ้ำ</li><li class="en-only"><strong>If the board is still shorted:</strong> the 100W bulb stays fully bright — this protects the new parts and fuse from blowing again</li>
+          <li class="th-only">⚠️ ข้อควรระวังขั้นเด็ดขาด: ปลั๊กอนุกรมมีไว้เทส "สแตนด์บาย" เท่านั้น! ห้ามเอาหม้อไปวางแล้วกดปุ่มต้มน้ำขณะผ่านปลั๊กอนุกรม เพราะไฟจะตกและเตาจะขึ้น Error ตัดการทำงาน (ถ้าจะเทสต้มน้ำจริง ต้องย้ายไปเสียบปลั๊กผนังบ้านตรงๆ)</li><li class="en-only">⚠️ Critical: the series-plug test is for standby only! Never put a pot on and try to boil water through it — the voltage sags and the stove throws an Error and cuts out. To test actual boiling, plug straight into the wall.</li>
+        </ol>
+      </div>
+      <p class="th-only" style="font-size:.88rem;color:var(--text-light); margin-top:1rem;">🔗 ทบทวนหลักการ IGBT ในบท <a href="igbt.html"><strong>IGBT</strong></a> และทรานซิสเตอร์ทั่วไปในบท <a href="transistor.html"><strong>ทรานซิสเตอร์</strong></a> และการเรียงกระแสในบท <a href="diode.html"><strong>ไดโอด</strong></a></p>
+      <p class="en-only" style="font-size:.88rem;color:var(--text-light); margin-top:1rem;">🔗 Review IGBT basics in the <a href="igbt.html"><strong>IGBT</strong></a> lesson and general transistors in the <a href="transistor.html"><strong>Transistor</strong></a> lesson, and rectification in the <a href="diode.html"><strong>Diode</strong></a> lesson</p>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<footer><strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong><strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong></footer>
+<script>const CURRENT_PAGE='repair-stove';</script>
+<script src="js/nav.js"></script>
+<script src="js/stove-steps.js"></script>
+</body>
+</html>

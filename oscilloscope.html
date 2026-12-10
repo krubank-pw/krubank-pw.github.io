@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="ออสซิลโลสโคป | สื่อการเรียนการสอน" data-title-en="Oscilloscope | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ออสซิลโลสโคป | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.osc-svg-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0 0.5rem;
+}
+.osc-svg-wrap svg {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 2px solid #1a4a2e;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.example-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.example-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  border-top: 4px solid var(--primary);
+}
+.example-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--primary);
+}
+.example-card .formula-box {
+  margin: 0.4rem 0;
+}
+.cmp-table th { background: var(--primary); color: #fff; }
+
+/* Key technique cards */
+.tech-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
+.tech-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.4rem; border-top:4px solid var(--accent); }
+.tech-card h3 { margin:0 0 .6rem; font-size:1rem; color:var(--accent); display:flex; align-items:center; gap:.4rem; }
+/* let list items flow as normal text (override .content-list flex layout) */
+.tech-card .content-list li { display:block; padding:.4rem 0; }
+.tech-card .content-list li::before { margin-right:.5rem; }
+
+/* Interactive scope reading trainer */
+.or-wrap { display:grid; grid-template-columns:1fr 285px; gap:1.25rem; align-items:start; }
+@media (max-width:860px){ .or-wrap{ grid-template-columns:1fr; } }
+.or-screen { width:100%; height:auto; display:block; border-radius:10px; border:2px solid #1a4a2e; box-shadow:0 4px 24px rgba(0,0,0,.4); background:#06160c; }
+.or-panel { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:.9rem 1rem; }
+.or-waves { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.9rem; }
+.or-wave-btn { flex:1; min-width:56px; padding:.45rem .3rem; border:2px solid var(--border); background:var(--bg); border-radius:10px; cursor:pointer; font-family:inherit; font-size:.8rem; font-weight:600; color:var(--text-light); transition:all .18s; }
+.or-wave-btn:hover { border-color:var(--primary); color:var(--primary); }
+.or-wave-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+.or-ctrl { margin-bottom:.8rem; }
+.or-ctrl-row { display:flex; justify-content:space-between; align-items:center; font-size:.84rem; font-weight:600; margin-bottom:.25rem; }
+.or-ctrl-row span { color:var(--primary); font-size:.9rem; }
+.or-ctrl input[type=range] { width:100%; cursor:pointer; accent-color:var(--primary); }
+.or-btns { display:flex; gap:.5rem; margin-top:.4rem; }
+.or-btn { flex:1; padding:.5rem; border:2px solid var(--primary); background:var(--primary); color:#fff; border-radius:9px; cursor:pointer; font-family:inherit; font-size:.82rem; font-weight:700; transition:all .15s; }
+.or-btn.ghost { background:var(--card); color:var(--primary); }
+.or-btn:hover { box-shadow:0 4px 12px rgba(37,99,235,.25); }
+.or-readout { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin-top:1rem; }
+.or-rb { background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:.45rem .6rem; text-align:center; }
+.or-rb.s2 { grid-column:1/-1; text-align:left; }
+.or-rl { font-size:.72rem; color:var(--text-light); margin-bottom:.12rem; }
+.or-rv { font-size:1.02rem; font-weight:700; color:var(--text); }
+.or-rb.hl .or-rv { color:var(--primary); }
+.or-rb .calc { font-size:.78rem; font-weight:600; color:var(--text); }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">📡</div>
+    <div>
+      <h1 class="th-only">ออสซิลโลสโคป (Oscilloscope)</h1>
+      <h1 class="en-only">Oscilloscope</h1>
+      <p class="th-only">วัดรูปคลื่น • อ่านแรงดัน • อ่านความถี่ • Analog vs Digital</p>
+      <p class="en-only">Waveform Measurement • Voltage Reading • Frequency Reading • Analog vs Digital</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ SECTION 1: วัตถุประสงค์ ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">วัตถุประสงค์การเรียนรู้</span>
+      <span class="en-only">Learning Objectives</span>
+    </div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li>บอกโครงสร้างและส่วนประกอบสำคัญของออสซิลโลสโคปได้</li>
+        <li>อธิบายการใช้งานแผงหน้าปัดของออสซิลโลสโคปได้</li>
+        <li>อ่านค่าแรงดัน เวลา และความถี่ของสัญญาณที่วัดจากออสซิลโลสโคปได้</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li>Identify the structure and key components of an oscilloscope</li>
+        <li>Explain the function of the oscilloscope front panel controls</li>
+        <li>Read voltage, time, and frequency values from an oscilloscope display</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 2: ออสซิลโลสโคปคืออะไร ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">ออสซิลโลสโคปคืออะไร</span>
+      <span class="en-only">What Is an Oscilloscope?</span>
+    </div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <p class="th-only">
+            ออสซิลโลสโคป คือ <strong>เครื่องมือวัดทางไฟฟ้า</strong> ที่สามารถวัดรูปคลื่นสัญญาณไฟฟ้าชนิดต่างๆ
+            และแสดงผลในรูปกราฟ <strong>Amplitude</strong> เทียบกับ <strong>Time</strong> บนหน้าจอ
+            วัดได้ตั้งแต่ <strong>1 ถึง 16 ช่องสัญญาณ (Channel)</strong>
+          </p>
+          <p class="en-only">
+            An oscilloscope is an <strong>electrical measuring instrument</strong> that can measure various
+            types of electrical signal waveforms and display them as a graph of <strong>Amplitude</strong>
+            vs <strong>Time</strong> on screen. It can measure from <strong>1 to 16 channels</strong> simultaneously.
+          </p>
+        </div>
+        <div>
+          <div class="info-box th-only">
+            <strong>ชนิดของออสซิลโลสโคป:</strong><br>
+            • <strong>ชนิดตั้งโต๊ะ</strong> — ใช้ในห้องปฏิบัติการ ความแม่นยำสูง<br>
+            • <strong>ชนิดมือถือ (Portable)</strong> — ใช้ในภาคสนาม พกพาสะดวก<br>
+            • <strong>ชนิด USB</strong> — เชื่อมต่อกับคอมพิวเตอร์
+          </div>
+          <div class="info-box en-only">
+            <strong>Types of Oscilloscopes:</strong><br>
+            • <strong>Bench-top</strong> — Lab use, high accuracy<br>
+            • <strong>Handheld (Portable)</strong> — Field use, portable<br>
+            • <strong>USB-based</strong> — Connects to a computer
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 3: โครงสร้างและส่วนประกอบ ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">โครงสร้างและส่วนประกอบ</span>
+      <span class="en-only">Structure and Components</span>
+    </div>
+    <div class="card">
+      <p class="th-only" style="margin-bottom:1rem;">ออสซิลโลสโคปมี <strong>4 ส่วนสำคัญ</strong> ดังนี้</p>
+      <p class="en-only" style="margin-bottom:1rem;">An oscilloscope has <strong>4 major sections</strong> as follows:</p>
+      <table>
+        <thead>
+          <tr>
+            <th><span class="th-only">ส่วน</span><span class="en-only">Part</span></th>
+            <th><span class="th-only">ชื่อ</span><span class="en-only">Name</span></th>
+            <th><span class="th-only">หน้าที่</span><span class="en-only">Function</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A</strong></td>
+            <td><span class="th-only">วงจรขยายสัญญาณแกน Y</span><span class="en-only">Y-axis Amplifier Circuit</span></td>
+            <td><span class="th-only">ขยายสัญญาณที่วัด ปรับ Volts/Division และ Y-Position</span><span class="en-only">Amplifies measured signal; adjusts Volts/Division and Y-Position</span></td>
+          </tr>
+          <tr>
+            <td><strong>B</strong></td>
+            <td><span class="th-only">วงจรแกน X / Time Base</span><span class="en-only">X-axis / Time Base Circuit</span></td>
+            <td><span class="th-only">ปรับ Time/Division และ X-Position ควบคุมแกนเวลา</span><span class="en-only">Adjusts Time/Division and X-Position; controls the time axis</span></td>
+          </tr>
+          <tr>
+            <td><strong>C</strong></td>
+            <td><span class="th-only">ปืนยิงอิเล็กตรอน (Electron Gun)</span><span class="en-only">Electron Gun</span></td>
+            <td><span class="th-only">สร้างและยิงลำอิเล็กตรอนให้หลอด CRT ทำงาน</span><span class="en-only">Generates and fires electron beam to operate the CRT tube</span></td>
+          </tr>
+          <tr>
+            <td><strong>D</strong></td>
+            <td><span class="th-only">หลอดยิงรังสีแคโทด (CRT)</span><span class="en-only">Cathode Ray Tube (CRT)</span></td>
+            <td><span class="th-only">รับลำอิเล็กตรอนและแสดงผลบนจอเคลือบสารฟอสเฟอร์</span><span class="en-only">Receives electron beam and displays output on phosphor-coated screen</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 4: การใช้งาน Tektronix TDS2024 ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">การใช้งาน Tektronix TDS2024</span>
+      <span class="en-only">Using the Tektronix TDS2024</span>
+    </div>
+    <div class="card">
+      <p class="th-only" style="margin-bottom:1rem;">
+        Tektronix TDS2024 เป็น <strong>Digital Storage Oscilloscope (DSO) 4 ช่องสัญญาณ</strong>
+        มีปุ่มและส่วนควบคุมสำคัญดังนี้
+      </p>
+      <p class="en-only" style="margin-bottom:1rem;">
+        The Tektronix TDS2024 is a <strong>4-channel Digital Storage Oscilloscope (DSO)</strong>
+        with the following key controls:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><span class="th-only">ปุ่ม/ส่วนควบคุม</span><span class="en-only">Button / Control</span></th>
+            <th><span class="th-only">หน้าที่</span><span class="en-only">Function</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>POWER</strong></td>
+            <td><span class="th-only">เปิด/ปิดเครื่อง แสดง Grid และค่าเริ่มต้น Volts/Div = 1V, Time/Div = 2mS</span><span class="en-only">Power on/off; displays grid with default Volts/Div = 1V, Time/Div = 2mS</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>VOLT/DIV</strong></td>
+            <td><span class="th-only">ปรับสเกลแรงดัน ย่าน 2mV – 100V/Div</span><span class="en-only">Adjusts voltage scale, range 2mV – 100V/Div</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>POSITION (Y)</strong></td>
+            <td><span class="th-only">ปรับเส้นอ้างอิง GND ขึ้น/ลง</span><span class="en-only">Adjusts GND reference line up/down</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>CH1 MENU</strong></td>
+            <td><span class="th-only">ปุ่มเลือกเมนูช่องสัญญาณ 1 (DSO 4 ช่อง มี 4 ปุ่มลักษณะนี้)</span><span class="en-only">Opens channel 1 menu (4-channel DSO has 4 such buttons)</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>TIME/DIV</strong></td>
+            <td><span class="th-only">ปรับสเกลเวลา ย่าน 2.5nS – 50S/Div</span><span class="en-only">Adjusts time scale, range 2.5nS – 50S/Div</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>POSITION (X)</strong></td>
+            <td><span class="th-only">ปรับเส้นอ้างอิงแกนเวลา ซ้าย/ขวา</span><span class="en-only">Adjusts time-axis reference line left/right</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><strong>RUN / STOP</strong></td>
+            <td><span class="th-only">กดให้สัญญาณหยุดแสดง หรือวิ่งต่อเนื่อง</span><span class="en-only">Toggles between continuous capture and frozen display</span></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><strong>SINGLE</strong></td>
+            <td><span class="th-only">จับภาพสัญญาณเพียงหนึ่งจอแล้วหยุด (Single-shot)</span><span class="en-only">Captures a single screen of signal then stops (Single-shot mode)</span></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><strong>AUTOSET</strong></td>
+            <td><span class="th-only">ปรับ Volt/Div และ Time/Div อัตโนมัติให้เห็นสัญญาณชัดเจน</span><span class="en-only">Automatically adjusts Volt/Div and Time/Div for clear signal display</span></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><strong>Probe Check / Cal</strong></td>
+            <td><span class="th-only">สอบเทียบสายโปรบ ต่อ BNC ที่ CH1 แล้วคีบปลายโปรบที่จุดอ้างอิง</span><span class="en-only">Calibrates probe compensation; connect BNC to CH1 and clip probe tip to reference point</span></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td><strong>TRIGGER</strong></td>
+            <td><span class="th-only">ตั้งจุดกระตุ้นเพื่อทำให้ภาพสัญญาณนิ่ง</span><span class="en-only">Sets trigger level to stabilize the waveform display</span></td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td><span class="th-only"><strong>Probe (สายวัด)</strong></span><span class="en-only"><strong>Probe (Test Lead)</strong></span></td>
+            <td><span class="th-only">BNC plug เชื่อมต่อที่ CH1–CH4 วัดได้พร้อมกัน 4 ช่อง</span><span class="en-only">BNC plug connects to CH1–CH4; measures up to 4 channels simultaneously</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ SECTION: เทคนิคการใช้งานสำคัญ ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">เทคนิคการใช้งานสำคัญ</span>
+      <span class="en-only">Key Usage Techniques</span>
+    </div>
+    <div class="tech-grid">
+
+      <!-- Trigger -->
+      <div class="tech-card">
+        <h3>🎯 <span class="th-only">การทริก (Trigger)</span><span class="en-only">Trigger</span></h3>
+        <p class="th-only" style="font-size:.9rem;margin:0 0 .6rem;">
+          กำหนด "จุดเริ่มวาดภาพ" ของแต่ละรอบให้ตรงกัน ทำให้คลื่นซ้อนทับกันจนภาพ <strong>นิ่ง</strong> ไม่เลื่อนไปมา
+        </p>
+        <p class="en-only" style="font-size:.9rem;margin:0 0 .6rem;">
+          Defines the "start point" of each sweep so cycles overlap and the waveform appears <strong>stable</strong> instead of drifting.
+        </p>
+        <ul class="content-list th-only" style="font-size:.86rem;">
+          <li><strong>Edge Trigger:</strong> เริ่มวาดเมื่อสัญญาณตัดผ่านระดับ <strong>Level</strong> ที่ตั้ง — ขาขึ้น (Rising ↗) หรือขาลง (Falling ↘)</li>
+          <li>ตั้ง Level <strong>ผิด</strong> (สูง/ต่ำกว่ายอดคลื่น) → ภาพวิ่งไม่นิ่ง</li>
+          <li>โหมด: <strong>Auto</strong> (วาดตลอด) • <strong>Normal</strong> (วาดเมื่อมีทริกเท่านั้น) • <strong>Single</strong> (จับครั้งเดียว)</li>
+        </ul>
+        <ul class="content-list en-only" style="font-size:.86rem;">
+          <li><strong>Edge Trigger:</strong> starts when the signal crosses the set <strong>Level</strong> — Rising ↗ or Falling ↘</li>
+          <li>Wrong Level (above/below the peak) → the trace keeps drifting</li>
+          <li>Modes: <strong>Auto</strong> (always draws) • <strong>Normal</strong> (only on trigger) • <strong>Single</strong> (one capture)</li>
+        </ul>
+      </div>
+
+      <!-- Probe x1/x10 -->
+      <div class="tech-card">
+        <h3>🔌 <span class="th-only">สายโปรบ ×1 / ×10</span><span class="en-only">Probe ×1 / ×10</span></h3>
+        <p class="th-only" style="font-size:.9rem;margin:0 0 .6rem;">
+          สาย Probe มีสวิตช์เลือกอัตราลดทอนสัญญาณ
+        </p>
+        <p class="en-only" style="font-size:.9rem;margin:0 0 .6rem;">
+          The probe has a switch to select its attenuation ratio.
+        </p>
+        <ul class="content-list th-only" style="font-size:.86rem;">
+          <li><strong>×1:</strong> ส่งสัญญาณตรงๆ ใช้กับสัญญาณเล็ก แต่ bandwidth ต่ำ และโหลดวงจรมาก</li>
+          <li><strong>×10:</strong> ลดทอน 10 เท่า → วัดแรงดันสูงได้ bandwidth สูง โหลดวงจรน้อย (แนะนำ)</li>
+          <li>⚠ <strong>กับดัก:</strong> ใช้ ×10 ต้องตั้งสโคปเป็น ×10 ด้วย ไม่งั้น<strong>อ่านค่าผิด 10 เท่า</strong></li>
+          <li>ปรับ <strong>Probe Comp</strong> (trimmer) ให้คลื่นสี่เหลี่ยมขอบตรง ไม่โค้ง</li>
+        </ul>
+        <ul class="content-list en-only" style="font-size:.86rem;">
+          <li><strong>×1:</strong> passes the signal directly; for small signals but low bandwidth and heavy circuit loading</li>
+          <li><strong>×10:</strong> attenuates ×10 → measure higher voltage, higher bandwidth, light loading (recommended)</li>
+          <li>⚠ <strong>Trap:</strong> using ×10 requires setting the scope to ×10 too, or readings are <strong>off by 10×</strong></li>
+          <li>Adjust <strong>Probe Comp</strong> (trimmer) so square waves have flat, square edges</li>
+        </ul>
+      </div>
+
+      <!-- Coupling -->
+      <div class="tech-card">
+        <h3>🔀 <span class="th-only">Coupling: AC / DC / GND</span><span class="en-only">Coupling: AC / DC / GND</span></h3>
+        <p class="th-only" style="font-size:.9rem;margin:0 0 .6rem;">
+          เลือกวิธีต่อสัญญาณเข้าวงจรขยายแกน Y
+        </p>
+        <p class="en-only" style="font-size:.9rem;margin:0 0 .6rem;">
+          Selects how the signal is coupled into the Y-axis amplifier.
+        </p>
+        <ul class="content-list th-only" style="font-size:.86rem;">
+          <li><strong>DC:</strong> แสดงทั้งส่วน DC + AC — เห็น offset จริงของสัญญาณ</li>
+          <li><strong>AC:</strong> ตัดส่วน DC ออก เหลือเฉพาะ AC — เหมาะดู <strong>ripple</strong> เล็กๆ บนไฟ DC</li>
+          <li><strong>GND:</strong> ตัดสัญญาณ แสดงเส้น 0V เพื่อหาตำแหน่งอ้างอิงก่อนวัด</li>
+        </ul>
+        <ul class="content-list en-only" style="font-size:.86rem;">
+          <li><strong>DC:</strong> shows DC + AC together — reveals the signal's true offset</li>
+          <li><strong>AC:</strong> blocks DC, shows only AC — ideal for small <strong>ripple</strong> on a DC supply</li>
+          <li><strong>GND:</strong> disconnects input, shows the 0V line to set a reference before measuring</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ SECTION 5: สูตรและการอ่านค่า ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">สูตรและการอ่านค่าจากออสซิลโลสโคป</span>
+      <span class="en-only">Formulas and Reading Values from the Oscilloscope</span>
+    </div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h3 class="th-only" style="margin-top:0;">สูตรคำนวณแรงดัน</h3>
+          <h3 class="en-only" style="margin-top:0;">Voltage Formulas</h3>
+          <div class="formula-box">
+            <div class="formula">V<sub>P</sub> = A × Volts/div</div>
+          </div>
+          <p class="th-only" style="font-size:0.88rem;color:var(--text);opacity:0.75;">A = จำนวน Division จากศูนย์ถึงยอดคลื่น</p>
+          <p class="en-only" style="font-size:0.88rem;color:var(--text);opacity:0.75;">A = number of divisions from center to peak</p>
+          <div class="formula-box">
+            <div class="formula">V<sub>P-P</sub> = 2 × V<sub>P</sub></div>
+          </div>
+          <div class="formula-box">
+            <div class="formula">V<sub>rms</sub> = V<sub>P</sub> / √2 ≈ V<sub>P</sub> × 0.707</div>
+          </div>
+
+          <h3 class="th-only">สูตรคำนวณเวลาและความถี่</h3>
+          <h3 class="en-only">Time and Frequency Formulas</h3>
+          <div class="formula-box">
+            <div class="formula">T = จำนวน Division × Time/div</div>
+          </div>
+          <p class="th-only" style="font-size:0.88rem;color:var(--text);opacity:0.75;">T = คาบเวลา 1 ไซเกิล (Period)</p>
+          <p class="en-only" style="font-size:0.88rem;color:var(--text);opacity:0.75;">T = period of one complete cycle</p>
+          <div class="formula-box">
+            <div class="formula">f = 1 / T</div>
+          </div>
+
+          <h3 class="th-only">สูตร Duty Cycle</h3>
+          <h3 class="en-only">Duty Cycle Formula</h3>
+          <div class="formula-box">
+            <div class="formula">D = (t<sub>on</sub> / T) × 100%</div>
+          </div>
+          <p class="th-only" style="font-size:0.88rem;color:var(--text);opacity:0.75;">t<sub>on</sub> = ช่วงเวลาที่สัญญาณอยู่ระดับสูง (สำคัญกับคลื่นสี่เหลี่ยม/พัลส์)</p>
+          <p class="en-only" style="font-size:0.88rem;color:var(--text);opacity:0.75;">t<sub>on</sub> = time the signal stays high (key for square/pulse waves)</p>
+        </div>
+        <div>
+          <!-- SVG Oscilloscope Screen -->
+          <div class="osc-svg-wrap">
+            <svg viewBox="0 0 440 300" width="440" height="300" xmlns="http://www.w3.org/2000/svg" aria-label="Oscilloscope screen showing sine wave with VP, VPP and period annotations">
+              <defs>
+                <!-- CRT phosphor glow for the trace -->
+                <filter id="osc-glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2.4" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <!-- Screen glass vignette: darker toward the edges -->
+                <radialGradient id="osc-vign" cx="50%" cy="48%" r="72%">
+                  <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#000" stop-opacity="0.45"/>
+                </radialGradient>
+                <!-- Double-headed measurement arrows -->
+                <marker id="osc-mY" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto-start-reverse">
+                  <path d="M1,1 L8,4.5 L1,8 Z" fill="#ffd54f"/>
+                </marker>
+                <marker id="osc-mO" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto-start-reverse">
+                  <path d="M1,1 L8,4.5 L1,8 Z" fill="#ff8a65"/>
+                </marker>
+              </defs>
+
+              <!-- Bezel + screen -->
+              <rect x="0" y="0" width="440" height="300" rx="12" fill="#0c0c0e"/>
+              <rect x="8" y="8" width="424" height="284" rx="6" fill="#06160c"/>
+
+              <!-- Graticule: 10 x 6 divisions, plot area x:20-420 y:30-270 -->
+              <g stroke="#15532f" stroke-width="0.8">
+                <line x1="60"  y1="30" x2="60"  y2="270"/>
+                <line x1="100" y1="30" x2="100" y2="270"/>
+                <line x1="140" y1="30" x2="140" y2="270"/>
+                <line x1="180" y1="30" x2="180" y2="270"/>
+                <line x1="260" y1="30" x2="260" y2="270"/>
+                <line x1="300" y1="30" x2="300" y2="270"/>
+                <line x1="340" y1="30" x2="340" y2="270"/>
+                <line x1="380" y1="30" x2="380" y2="270"/>
+                <line x1="20" y1="70"  x2="420" y2="70"/>
+                <line x1="20" y1="110" x2="420" y2="110"/>
+                <line x1="20" y1="190" x2="420" y2="190"/>
+                <line x1="20" y1="230" x2="420" y2="230"/>
+              </g>
+              <!-- Outer frame + brighter center cross -->
+              <rect x="20" y="30" width="400" height="240" fill="none" stroke="#2e7d50" stroke-width="1.2"/>
+              <line x1="220" y1="30"  x2="220" y2="270" stroke="#2e7d50" stroke-width="1.2"/>
+              <line x1="20"  y1="150" x2="420" y2="150" stroke="#2e7d50" stroke-width="1.2"/>
+              <!-- Minor tick marks on the two center axes -->
+              <g stroke="#3a9463" stroke-width="1">
+                <line x1="28"  y1="146" x2="28"  y2="154"/><line x1="36"  y1="146" x2="36"  y2="154"/><line x1="44"  y1="146" x2="44"  y2="154"/><line x1="52"  y1="146" x2="52"  y2="154"/>
+                <line x1="68"  y1="146" x2="68"  y2="154"/><line x1="76"  y1="146" x2="76"  y2="154"/><line x1="84"  y1="146" x2="84"  y2="154"/><line x1="92"  y1="146" x2="92"  y2="154"/>
+                <line x1="108" y1="146" x2="108" y2="154"/><line x1="116" y1="146" x2="116" y2="154"/><line x1="124" y1="146" x2="124" y2="154"/><line x1="132" y1="146" x2="132" y2="154"/>
+                <line x1="148" y1="146" x2="148" y2="154"/><line x1="156" y1="146" x2="156" y2="154"/><line x1="164" y1="146" x2="164" y2="154"/><line x1="172" y1="146" x2="172" y2="154"/>
+                <line x1="188" y1="146" x2="188" y2="154"/><line x1="196" y1="146" x2="196" y2="154"/><line x1="204" y1="146" x2="204" y2="154"/><line x1="212" y1="146" x2="212" y2="154"/>
+                <line x1="228" y1="146" x2="228" y2="154"/><line x1="236" y1="146" x2="236" y2="154"/><line x1="244" y1="146" x2="244" y2="154"/><line x1="252" y1="146" x2="252" y2="154"/>
+                <line x1="268" y1="146" x2="268" y2="154"/><line x1="276" y1="146" x2="276" y2="154"/><line x1="284" y1="146" x2="284" y2="154"/><line x1="292" y1="146" x2="292" y2="154"/>
+                <line x1="308" y1="146" x2="308" y2="154"/><line x1="316" y1="146" x2="316" y2="154"/><line x1="324" y1="146" x2="324" y2="154"/><line x1="332" y1="146" x2="332" y2="154"/>
+                <line x1="348" y1="146" x2="348" y2="154"/><line x1="356" y1="146" x2="356" y2="154"/><line x1="364" y1="146" x2="364" y2="154"/><line x1="372" y1="146" x2="372" y2="154"/>
+                <line x1="388" y1="146" x2="388" y2="154"/><line x1="396" y1="146" x2="396" y2="154"/><line x1="404" y1="146" x2="404" y2="154"/><line x1="412" y1="146" x2="412" y2="154"/>
+                <line x1="216" y1="38"  x2="224" y2="38"/><line x1="216" y1="46"  x2="224" y2="46"/><line x1="216" y1="54"  x2="224" y2="54"/><line x1="216" y1="62"  x2="224" y2="62"/>
+                <line x1="216" y1="78"  x2="224" y2="78"/><line x1="216" y1="86"  x2="224" y2="86"/><line x1="216" y1="94"  x2="224" y2="94"/><line x1="216" y1="102" x2="224" y2="102"/>
+                <line x1="216" y1="118" x2="224" y2="118"/><line x1="216" y1="126" x2="224" y2="126"/><line x1="216" y1="134" x2="224" y2="134"/><line x1="216" y1="142" x2="224" y2="142"/>
+                <line x1="216" y1="158" x2="224" y2="158"/><line x1="216" y1="166" x2="224" y2="166"/><line x1="216" y1="174" x2="224" y2="174"/><line x1="216" y1="182" x2="224" y2="182"/>
+                <line x1="216" y1="198" x2="224" y2="198"/><line x1="216" y1="206" x2="224" y2="206"/><line x1="216" y1="214" x2="224" y2="214"/><line x1="216" y1="222" x2="224" y2="222"/>
+                <line x1="216" y1="238" x2="224" y2="238"/><line x1="216" y1="246" x2="224" y2="246"/><line x1="216" y1="254" x2="224" y2="254"/><line x1="216" y1="262" x2="224" y2="262"/>
+              </g>
+
+              <!-- Ground reference marker (left edge, center line) -->
+              <path d="M10,150 L20,145 L20,155 Z" fill="#69f0ae"/>
+              <text x="11" y="143" fill="#69f0ae" font-size="9" font-family="monospace">1</text>
+
+              <!-- Sine wave: 2 cycles, period 200px (5 div), amplitude 80px (2 div), center y=150 -->
+              <polyline fill="none" stroke="#00e676" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+                opacity="0.55" filter="url(#osc-glow)"
+                points="20,150 30,125.3 40,103 50,85.3 60,73.9 70,70 80,73.9 90,85.3 100,103 110,125.3 120,150 130,174.7 140,197 150,214.7 160,226.1 170,230 180,226.1 190,214.7 200,197 210,174.7 220,150 230,125.3 240,103 250,85.3 260,73.9 270,70 280,73.9 290,85.3 300,103 310,125.3 320,150 330,174.7 340,197 350,214.7 360,226.1 370,230 380,226.1 390,214.7 400,197 410,174.7 420,150"/>
+              <polyline fill="none" stroke="#b9ffd5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"
+                points="20,150 30,125.3 40,103 50,85.3 60,73.9 70,70 80,73.9 90,85.3 100,103 110,125.3 120,150 130,174.7 140,197 150,214.7 160,226.1 170,230 180,226.1 190,214.7 200,197 210,174.7 220,150 230,125.3 240,103 250,85.3 260,73.9 270,70 280,73.9 290,85.3 300,103 310,125.3 320,150 330,174.7 340,197 350,214.7 360,226.1 370,230 380,226.1 390,214.7 400,197 410,174.7 420,150"/>
+
+              <!-- T (period): top bracket between two peaks (x=70 and x=270) -->
+              <g stroke="#4dd0e1">
+                <line x1="70" y1="68" x2="70" y2="24" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+                <line x1="270" y1="68" x2="270" y2="24" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+                <line x1="70" y1="24" x2="270" y2="24" stroke-width="1.4"/>
+                <line x1="70" y1="20" x2="70" y2="28" stroke-width="1.4"/>
+                <line x1="270" y1="20" x2="270" y2="28" stroke-width="1.4"/>
+              </g>
+              <text x="156" y="19" fill="#4dd0e1" font-size="12" font-weight="700" font-family="monospace">T</text>
+
+              <!-- VP (amplitude): center axis to peak level -->
+              <line x1="70" y1="70" x2="224" y2="70" stroke="#ffd54f" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+              <line x1="220" y1="150" x2="220" y2="70" stroke="#ffd54f" stroke-width="1.6" marker-start="url(#osc-mY)" marker-end="url(#osc-mY)"/>
+              <text x="226" y="114" fill="#ffd54f" font-size="12" font-weight="700" font-family="monospace">VP</text>
+
+              <!-- VPP (peak-to-peak): right side, peak level to trough level -->
+              <line x1="270" y1="70" x2="408" y2="70" stroke="#ff8a65" stroke-width="1" stroke-dasharray="3,3" opacity="0.55"/>
+              <line x1="370" y1="230" x2="408" y2="230" stroke="#ff8a65" stroke-width="1" stroke-dasharray="3,3" opacity="0.55"/>
+              <line x1="404" y1="70" x2="404" y2="230" stroke="#ff8a65" stroke-width="1.6" marker-start="url(#osc-mO)" marker-end="url(#osc-mO)"/>
+              <text x="372" y="64" fill="#ff8a65" font-size="11" font-weight="700" font-family="monospace">VPP</text>
+
+              <!-- Glass vignette overlay (above grid, below text bar) -->
+              <rect x="20" y="30" width="400" height="240" fill="url(#osc-vign)"/>
+
+              <!-- Bottom info bar -->
+              <rect x="20" y="270" width="400" height="22" fill="#000" fill-opacity="0.5"/>
+              <text x="28"  y="285" fill="#00c853" font-size="11" font-family="monospace">Volts/div 10 V</text>
+              <text x="180" y="285" fill="#00c853" font-size="11" font-family="monospace">Time/div 2 ms</text>
+              <text x="330" y="285" fill="#69f0ae" font-size="11" font-family="monospace">CH1 &#8767;</text>
+            </svg>
+          </div>
+          <p style="text-align:center;font-size:0.82rem;opacity:0.7;margin:0.25rem 0 0;">
+            <span class="th-only">ภาพจำลองหน้าจอออสซิลโลสโคป: คลื่นไซน์ Volts/div=10V, Time/div=2mS</span>
+            <span class="en-only">Simulated oscilloscope screen: sine wave, Volts/div=10V, Time/div=2mS</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 6: ตัวอย่าง ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">ตัวอย่างการคำนวณ</span>
+      <span class="en-only">Worked Examples</span>
+    </div>
+    <div class="example-cards">
+
+      <!-- Example 6-1 -->
+      <div class="example-card">
+        <h3 class="th-only">ตัวอย่างที่ 1 — แรงดัน AC</h3>
+        <h3 class="en-only">Example 1 — AC Voltage</h3>
+        <p class="th-only" style="font-size:0.9rem;">
+          Volts/div = 10V, Time/div = 2mS, Peak = 3.4 div
+        </p>
+        <p class="en-only" style="font-size:0.9rem;">
+          Volts/div = 10V, Time/div = 2mS, Peak = 3.4 div
+        </p>
+        <div class="formula-box">
+          <div class="formula">V<sub>P</sub> = 3.4 × 10 = <strong>34 V</strong></div>
+        </div>
+        <div class="formula-box">
+          <div class="formula">V<sub>P-P</sub> = 2 × 34 = <strong>68 V</strong></div>
+        </div>
+        <div class="formula-box">
+          <div class="formula">V<sub>rms</sub> = 34 / √2 ≈ <strong>24.04 V</strong></div>
+        </div>
+      </div>
+
+      <!-- Example 6-2 -->
+      <div class="example-card">
+        <h3 class="th-only">ตัวอย่างที่ 2 — ความถี่</h3>
+        <h3 class="en-only">Example 2 — Frequency</h3>
+        <p class="th-only" style="font-size:0.9rem;">
+          Time/div = 2mS, คลื่น 1 ไซเกิล = 10 div
+        </p>
+        <p class="en-only" style="font-size:0.9rem;">
+          Time/div = 2mS, 1 cycle spans 10 divisions
+        </p>
+        <div class="formula-box">
+          <div class="formula">T = 10 × 2mS = <strong>20 mS</strong></div>
+        </div>
+        <div class="formula-box">
+          <div class="formula">f = 1 / 20mS = <strong>50 Hz</strong></div>
+        </div>
+        <div class="info-box th-only" style="margin-top:0.75rem;">
+          ความถี่ 50 Hz ตรงกับความถี่ไฟบ้านในประเทศไทย
+        </div>
+        <div class="info-box en-only" style="margin-top:0.75rem;">
+          50 Hz matches Thailand's mains frequency
+        </div>
+      </div>
+
+      <!-- Example 6-3 -->
+      <div class="example-card">
+        <h3 class="th-only">ตัวอย่างที่ 3 — แรงดัน DC</h3>
+        <h3 class="en-only">Example 3 — DC Voltage</h3>
+        <p class="th-only" style="font-size:0.9rem;">
+          Volts/div = 5V, เส้นสัญญาณอยู่สูงกว่า GND 2.15 div (DC)
+        </p>
+        <p class="en-only" style="font-size:0.9rem;">
+          Volts/div = 5V, signal line is 2.15 div above GND (DC)
+        </p>
+        <div class="formula-box">
+          <div class="formula">V<sub>DC</sub> = 2.15 × 5 = <strong>13 V (DC)</strong></div>
+        </div>
+        <div class="info-box th-only" style="margin-top:0.75rem;">
+          สัญญาณ DC แสดงเป็นเส้นตรงขนานแกน X ห่างจาก GND
+        </div>
+        <div class="info-box en-only" style="margin-top:0.75rem;">
+          DC signal appears as a horizontal line offset from GND
+        </div>
+      </div>
+
+      <!-- Example 4: Duty Cycle / Pulse Width -->
+      <div class="example-card">
+        <h3 class="th-only">ตัวอย่างที่ 4 — Duty Cycle / ความกว้างพัลส์</h3>
+        <h3 class="en-only">Example 4 — Duty Cycle / Pulse Width</h3>
+        <p class="th-only" style="font-size:0.9rem;">
+          Time/div = 0.5mS, คลื่นสี่เหลี่ยม: ช่วง High = 3 div, คาบเต็ม = 8 div
+        </p>
+        <p class="en-only" style="font-size:0.9rem;">
+          Time/div = 0.5mS, square wave: High = 3 div, full period = 8 div
+        </p>
+        <div class="formula-box">
+          <div class="formula">T = 8 × 0.5mS = <strong>4 mS</strong></div>
+        </div>
+        <div class="formula-box">
+          <div class="formula">t<sub>on</sub> = 3 × 0.5mS = <strong>1.5 mS</strong></div>
+        </div>
+        <div class="formula-box">
+          <div class="formula">D = (1.5 / 4) × 100 = <strong>37.5%</strong></div>
+        </div>
+        <div class="info-box th-only" style="margin-top:0.75rem;">
+          Duty 50% = คลื่นสมมาตร • PWM ใช้ปรับความสว่าง LED และความเร็วมอเตอร์
+        </div>
+        <div class="info-box en-only" style="margin-top:0.75rem;">
+          50% duty = symmetric wave • PWM controls LED brightness and motor speed
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ SECTION: Interactive Scope Reading Trainer ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">⚡ ฝึกอ่านค่าจากจอ (โต้ตอบได้)</span>
+      <span class="en-only">⚡ Interactive Reading Trainer</span>
+    </div>
+    <div class="card" style="padding:1.25rem;">
+      <p class="th-only" style="margin:0 0 1rem;font-size:.92rem;color:var(--text-light);">
+        ปรับ <strong>Volts/div</strong> และ <strong>Time/div</strong> เพื่อจัดคลื่นให้พอดีจอ แล้วสังเกตว่า — แม้สเกลเปลี่ยน
+        แต่ค่าจริง (V<sub>p</sub>, f) <strong>ไม่เปลี่ยน</strong> เพราะ ค่าจริง = จำนวนช่อง × สเกล • กด 🎲 เพื่อสุ่มสัญญาณใหม่
+      </p>
+      <p class="en-only" style="margin:0 0 1rem;font-size:.92rem;color:var(--text-light);">
+        Adjust <strong>Volts/div</strong> and <strong>Time/div</strong> to frame the wave, then notice — even as the scale
+        changes, the real values (V<sub>p</sub>, f) <strong>stay the same</strong>, because value = divisions × scale • press 🎲 for a new signal.
+      </p>
+      <div class="or-wrap">
+        <div>
+          <canvas id="or-canvas" class="or-screen"></canvas>
+        </div>
+        <div>
+          <div class="or-panel">
+            <div style="font-weight:700;font-size:.9rem;margin-bottom:.7rem;color:var(--primary);">
+              <span class="th-only">⚙ ตั้งค่าสโคป</span><span class="en-only">⚙ Scope Settings</span>
+            </div>
+            <div class="or-waves">
+              <button class="or-wave-btn active" data-wave="sine">∿<br><span class="th-only">ไซน์</span><span class="en-only">Sine</span></button>
+              <button class="or-wave-btn" data-wave="square">⊓<br><span class="th-only">สี่เหลี่ยม</span><span class="en-only">Square</span></button>
+              <button class="or-wave-btn" data-wave="triangle">△<br><span class="th-only">สามเหลี่ยม</span><span class="en-only">Triangle</span></button>
+            </div>
+            <div class="or-ctrl">
+              <div class="or-ctrl-row"><label>Volts/div</label><span id="or-vdiv-val">5 V</span></div>
+              <input type="range" id="or-vdiv" min="0" max="7" step="1" value="3">
+            </div>
+            <div class="or-ctrl">
+              <div class="or-ctrl-row"><label>Time/div</label><span id="or-tdiv-val">2 ms</span></div>
+              <input type="range" id="or-tdiv" min="0" max="7" step="1" value="5">
+            </div>
+            <div class="or-btns">
+              <button class="or-btn" id="or-auto">AUTOSET</button>
+              <button class="or-btn ghost" id="or-rand">🎲 <span class="th-only">สุ่ม</span><span class="en-only">New</span></button>
+            </div>
+          </div>
+          <div class="or-readout">
+            <div class="or-rb s2 hl"><div class="or-rl">V<sub>p</sub></div><div class="or-rv" id="or-vp">— V</div><div class="calc" id="or-vp-calc"></div></div>
+            <div class="or-rb"><div class="or-rl">V<sub>P-P</sub></div><div class="or-rv" id="or-vpp">— V</div></div>
+            <div class="or-rb"><div class="or-rl">V<sub>rms</sub></div><div class="or-rv" id="or-vrms">— V</div></div>
+            <div class="or-rb s2 hl"><div class="or-rl"><span class="th-only">คาบ T</span><span class="en-only">Period T</span></div><div class="or-rv" id="or-T">— ms</div><div class="calc" id="or-T-calc"></div></div>
+            <div class="or-rb s2"><div class="or-rl"><span class="th-only">ความถี่ f = 1/T</span><span class="en-only">Frequency f = 1/T</span></div><div class="or-rv" id="or-f">— Hz</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 6-4: วงจร Octopus (Curve Tracer) ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">การประยุกต์ใช้งาน: วงจร Octopus (Curve Tracer)</span>
+      <span class="en-only">Application: The Octopus Circuit (Curve Tracer)</span>
+    </div>
+    <div class="card">
+      <p class="th-only">
+        นอกจากการวัดรูปคลื่นเทียบกับเวลาแล้ว ออสซิลโลสโคปยังใช้งานใน <strong>โหมด X-Y</strong> ได้
+        คือให้แกนนอนแสดงสัญญาณจาก Channel X และแกนตั้งแสดงสัญญาณจาก Channel Y แทนแกนเวลา
+        วงจร <strong>Octopus (Curve Tracer)</strong> อาศัยโหมดนี้วาด
+        <strong>กราฟคุณลักษณะ I-V</strong> ของอุปกรณ์อิเล็กทรอนิกส์ เพื่อตรวจสอบว่าอุปกรณ์ดีหรือเสีย
+      </p>
+      <p class="en-only">
+        Besides plotting waveforms against time, an oscilloscope can also operate in <strong>X-Y mode</strong>,
+        where the horizontal axis shows the Channel X signal and the vertical axis shows the Channel Y signal
+        instead of time. The <strong>Octopus circuit (Curve Tracer)</strong> uses this mode to draw the
+        <strong>I-V characteristic curve</strong> of an electronic component, making it easy to check whether
+        the component is good or faulty.
+      </p>
+
+      <div style="display:flex;justify-content:center;margin:1.5rem 0 0.5rem;">
+        <svg viewBox="0 0 780 440" width="780" style="max-width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);" xmlns="http://www.w3.org/2000/svg" aria-label="Octopus curve tracer circuit diagram">
+          <defs>
+            <pattern id="oct-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20,0 L0,0 0,20" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+            </pattern>
+            <marker id="oct-arr" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 Z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <rect width="780" height="440" fill="url(#oct-grid)" rx="10"/>
+
+          <!-- Title -->
+          <text x="390" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" class="th-only">วงจร Octopus — วาดกราฟ I-V ด้วยออสซิลโลสโคปโหมด X-Y</text>
+          <text x="390" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" class="en-only">Octopus Circuit — Drawing I-V Curves in X-Y Mode</text>
+
+          <!-- AC source -->
+          <circle cx="80" cy="230" r="26" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <path d="M62,230 Q71,212 80,230 Q89,248 98,230" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <text x="80" y="322" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">220Vac</text>
+          <text x="80" y="336" text-anchor="middle" font-size="10" fill="#64748b">50/60Hz</text>
+          <text x="80" y="350" text-anchor="middle" font-size="10" fill="#64748b" class="th-only">ไฟบ้าน</text>
+          <text x="80" y="350" text-anchor="middle" font-size="10" fill="#64748b" class="en-only">Mains</text>
+
+          <!-- Wires: source to primary -->
+          <path d="M80,204 L80,160 L170,160 M80,256 L80,290 L170,290" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+          <!-- Transformer -->
+          <path d="M170,160 A13,13 0 0 0 170,186 A13,13 0 0 0 170,212 A13,13 0 0 0 170,238 A13,13 0 0 0 170,264 A13,13 0 0 0 170,290" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <path d="M206,160 A13,13 0 0 1 206,186 A13,13 0 0 1 206,212 A13,13 0 0 1 206,238 A13,13 0 0 1 206,264 A13,13 0 0 1 206,290" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <line x1="185" y1="150" x2="185" y2="300" stroke="#1e293b" stroke-width="1.5"/>
+          <line x1="191" y1="150" x2="191" y2="300" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="188" y="330" text-anchor="middle" font-size="10" fill="#64748b" class="th-only">หม้อแปลงแยกขดลวด</text>
+          <text x="188" y="330" text-anchor="middle" font-size="10" fill="#64748b" class="en-only">Isolation transformer</text>
+          <text x="240" y="152" font-size="11" font-weight="600" fill="#1e293b">12Vac</text>
+
+          <!-- Top rail: secondary to node A -->
+          <line x1="206" y1="160" x2="470" y2="160" stroke="#1e293b" stroke-width="2"/>
+          <!-- Bottom rail with R1 -->
+          <line x1="206" y1="290" x2="270" y2="290" stroke="#1e293b" stroke-width="2"/>
+          <polyline points="270,290 277,290 283,277 295,303 307,277 319,303 331,277 343,303 355,277 363,290 374,290" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+          <line x1="374" y1="290" x2="470" y2="290" stroke="#1e293b" stroke-width="2"/>
+          <text x="322" y="256" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">R1 = 1kΩ</text>
+          <text x="322" y="269" text-anchor="middle" font-size="9" fill="#b45309" class="th-only">(ตัวต้านทานจำกัดกระแส)</text>
+          <text x="322" y="269" text-anchor="middle" font-size="9" fill="#b45309" class="en-only">(current-limiting resistor)</text>
+
+          <!-- DUT: diode -->
+          <line x1="470" y1="160" x2="470" y2="203" stroke="#1e293b" stroke-width="2"/>
+          <polygon points="459,203 481,203 470,224" fill="#dc2626"/>
+          <line x1="459" y1="224" x2="481" y2="224" stroke="#dc2626" stroke-width="2.5"/>
+          <line x1="470" y1="224" x2="470" y2="290" stroke="#1e293b" stroke-width="2"/>
+          <text x="486" y="200" font-size="12" font-weight="700" fill="#dc2626">DUT</text>
+          <text x="486" y="216" font-size="10" fill="#64748b" class="th-only">อุปกรณ์ที่ทดสอบ</text>
+          <text x="486" y="230" font-size="10" fill="#64748b" class="th-only">(เช่น ไดโอด, LED ฯลฯ)</text>
+          <text x="486" y="216" font-size="10" fill="#64748b" class="en-only">Device Under Test</text>
+          <text x="486" y="230" font-size="10" fill="#64748b" class="en-only">(e.g., diode, LED)</text>
+
+          <!-- Ground at node G -->
+          <line x1="470" y1="290" x2="470" y2="308" stroke="#1e293b" stroke-width="2"/>
+          <line x1="458" y1="308" x2="482" y2="308" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="463" y1="314" x2="477" y2="314" stroke="#1e293b" stroke-width="2"/>
+          <line x1="468" y1="320" x2="472" y2="320" stroke="#1e293b" stroke-width="2"/>
+          <text x="488" y="312" font-size="10" fill="#64748b" class="th-only">GND (จุดร่วม)</text>
+          <text x="488" y="325" font-size="9" fill="#64748b" class="th-only">ร่วมกับ GND ของสโคป</text>
+          <text x="488" y="312" font-size="10" fill="#64748b" class="en-only">GND (common)</text>
+          <text x="488" y="325" font-size="9" fill="#64748b" class="en-only">shared with scope GND</text>
+
+          <!-- Probe Channel X (blue): node A to box -->
+          <line x1="470" y1="160" x2="640" y2="160" stroke="#2563eb" stroke-width="2"/>
+          <text x="600" y="152" font-size="13" font-weight="700" fill="#2563eb">+</text>
+          <!-- Probe Channel Y (green): node B to box -->
+          <polyline points="252,290 252,385 640,385" fill="none" stroke="#10b981" stroke-width="2"/>
+          <text x="236" y="284" font-size="13" font-weight="700" fill="#059669">+</text>
+          <text x="420" y="284" font-size="13" font-weight="700" fill="#059669">−</text>
+
+          <!-- Node dots -->
+          <circle cx="470" cy="160" r="4" fill="#1e293b"/>
+          <circle cx="252" cy="290" r="4" fill="#1e293b"/>
+          <circle cx="470" cy="290" r="4" fill="#1e293b"/>
+
+          <!-- Channel X box -->
+          <rect x="640" y="126" width="130" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="705" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Channel X</text>
+          <text x="705" y="159" text-anchor="middle" font-size="9.5" fill="#1e40af" class="th-only">วัดแรงดันคร่อม DUT</text>
+          <text x="705" y="159" text-anchor="middle" font-size="9.5" fill="#1e40af" class="en-only">Measures V across DUT</text>
+          <text x="705" y="177" text-anchor="middle" font-size="10" fill="#1e40af" font-family="monospace">Vx = V<tspan baseline-shift="sub" font-size="7">DUT</tspan></text>
+
+          <!-- Channel Y box -->
+          <rect x="640" y="358" width="130" height="62" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="705" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Channel Y</text>
+          <text x="705" y="391" text-anchor="middle" font-size="9.5" fill="#047857" class="th-only">วัดแรงดันคร่อม R1</text>
+          <text x="705" y="391" text-anchor="middle" font-size="9.5" fill="#047857" class="en-only">Measures V across R1</text>
+          <text x="705" y="409" text-anchor="middle" font-size="10" fill="#047857" font-family="monospace">I = V<tspan baseline-shift="sub" font-size="7">R1</tspan> / R1</text>
+
+          <!-- Arrows from boxes to screen -->
+          <line x1="705" y1="191" x2="705" y2="199" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#oct-arr)"/>
+          <line x1="705" y1="355" x2="705" y2="347" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#oct-arr)"/>
+
+          <!-- Mini X-Y screen: diode I-V curve -->
+          <rect x="614" y="202" width="156" height="140" rx="6" fill="#0d1f0f" stroke="#1a4a2e" stroke-width="2"/>
+          <text x="620" y="216" font-size="9" fill="#69f0ae" class="th-only">โหมด X-Y</text>
+          <text x="620" y="216" font-size="9" fill="#69f0ae" class="en-only">X-Y mode</text>
+          <g stroke="#1a4a2e" stroke-width="0.7">
+            <line x1="640" y1="206" x2="640" y2="338"/>
+            <line x1="666" y1="206" x2="666" y2="338"/>
+            <line x1="718" y1="206" x2="718" y2="338"/>
+            <line x1="744" y1="206" x2="744" y2="338"/>
+            <line x1="618" y1="230" x2="766" y2="230"/>
+            <line x1="618" y1="244" x2="766" y2="244"/>
+            <line x1="618" y1="300" x2="766" y2="300"/>
+            <line x1="618" y1="314" x2="766" y2="314"/>
+          </g>
+          <line x1="618" y1="272" x2="766" y2="272" stroke="#2a6a3e" stroke-width="1.2"/>
+          <line x1="692" y1="206" x2="692" y2="338" stroke="#2a6a3e" stroke-width="1.2"/>
+          <path d="M622,272 L704,272 C712,272 714,262 717,248 C720,232 722,218 724,212" fill="none" stroke="#00e676" stroke-width="2.2"/>
+          <text x="758" y="266" font-size="9" fill="#69f0ae" font-family="monospace">+V</text>
+          <text x="697" y="216" font-size="9" fill="#69f0ae" font-family="monospace">+I</text>
+          <text x="692" y="334" text-anchor="middle" font-size="9" fill="#69f0ae" class="th-only">กราฟ I-V ของไดโอด</text>
+          <text x="692" y="334" text-anchor="middle" font-size="9" fill="#69f0ae" class="en-only">Diode I-V curve</text>
+        </svg>
+      </div>
+      <p style="text-align:center;font-size:0.82rem;opacity:0.7;margin:0.25rem 0 1.25rem;">
+        <span class="th-only">แผนผังวงจร Octopus: หม้อแปลงลดแรงดันเป็น 12Vac — Channel X (น้ำเงิน) วัดแรงดันคร่อม DUT, Channel Y (เขียว) วัดแรงดันคร่อม R₁ ซึ่งแทนกระแส → จอแสดงกราฟ I-V</span>
+        <span class="en-only">Octopus circuit diagram: transformer steps down to 12Vac — Channel X (blue) measures voltage across the DUT, Channel Y (green) measures voltage across R₁ representing current → the screen plots the I-V curve</span>
+      </p>
+
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <div>
+          <h3 class="th-only" style="margin-top:0;">หลักการทำงาน</h3>
+          <h3 class="en-only" style="margin-top:0;">How It Works</h3>
+          <p class="th-only" style="font-size:0.92rem;">
+            <strong>แนวคิดหลัก:</strong> ให้จุดแสงบนจอ "วิ่งตาม" อุปกรณ์ที่ทดสอบ —
+            เลื่อน<strong>ซ้าย-ขวาตามแรงดัน</strong> และ<strong>ขึ้น-ลงตามกระแส</strong>
+            พร้อมกัน จุดแสงจึงวาดกราฟ I-V ออกมาให้เอง
+          </p>
+          <p class="en-only" style="font-size:0.92rem;">
+            <strong>Key idea:</strong> make the dot on screen "follow" the component under test —
+            moving <strong>left-right with voltage</strong> and <strong>up-down with current</strong>
+            at the same time, so the dot draws the I-V curve by itself.
+          </p>
+          <ul class="content-list th-only">
+            <li><span><strong>ลองหลายแรงดันอัตโนมัติ:</strong> ไฟ 12Vac แกว่งจากบวกไปลบสลับกัน 50 ครั้งต่อวินาที เท่ากับ "ทดลองจ่ายแรงดันหลายๆ ค่า" ให้อุปกรณ์โดยไม่ต้องหมุนปรับเอง</span></li>
+            <li><span><strong>ซ้าย-ขวา = แรงดัน:</strong> Channel X วัดแรงดันคร่อมอุปกรณ์โดยตรง — แรงดันยิ่งมาก จุดยิ่งเลื่อนไปทางขวา</span></li>
+            <li><span><strong>ขึ้น-ลง = กระแส:</strong> สโคปวัดกระแสตรงๆ ไม่ได้ จึงใช้เคล็ดลับ ให้กระแสไหลผ่าน R₁ = 1kΩ แล้ววัดแรงดันคร่อม R₁ แทน — กระแสยิ่งมาก แรงดันคร่อม R₁ ยิ่งมาก จุดยิ่งเลื่อนขึ้นสูง (I = V<sub>R1</sub> ÷ 1kΩ)</span></li>
+            <li><span><strong>เห็นเป็นเส้นนิ่ง:</strong> จุดแสงวิ่งวาดซ้ำเร็วมาก (50 รอบ/วินาที) ตาเราจึงเห็นเป็นเส้นโค้งนิ่งๆ — รูปร่างของเส้นบอกได้ทันทีว่าอุปกรณ์เป็นชนิดไหน ดีหรือเสีย</span></li>
+          </ul>
+          <ul class="content-list en-only">
+            <li><span><strong>Try many voltages automatically:</strong> the 12Vac swings from positive to negative 50 times per second — like testing the component at many different voltages without turning any knob</span></li>
+            <li><span><strong>Left-right = voltage:</strong> Channel X measures the voltage across the component directly — higher voltage pushes the dot further right</span></li>
+            <li><span><strong>Up-down = current:</strong> a scope cannot measure current directly, so we use a trick: let the current flow through R₁ = 1kΩ and measure the voltage across R₁ instead — more current means more voltage across R₁, pushing the dot higher (I = V<sub>R1</sub> ÷ 1kΩ)</span></li>
+            <li><span><strong>A steady curve appears:</strong> the dot retraces the path very fast (50 times per second), so your eye sees a steady curve — its shape instantly tells you what the component is and whether it is good or faulty</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="info-box th-only" style="margin-top:0;">
+            <strong>วิธีอ่านกราฟ I-V:</strong><br>
+            แกน X (นอน) = แรงดัน (V) — ขวาคือบวก ซ้ายคือลบ<br>
+            แกน Y (ตั้ง) = กระแส (I) — บนคือบวก ล่างคือลบ<br>
+            รูปร่างของเส้นกราฟบอกชนิดและสภาพของอุปกรณ์ได้ทันที
+          </div>
+          <div class="info-box en-only" style="margin-top:0;">
+            <strong>How to read the I-V curve:</strong><br>
+            X-axis (horizontal) = Voltage (V) — right is positive, left is negative<br>
+            Y-axis (vertical) = Current (I) — up is positive, down is negative<br>
+            The curve shape immediately reveals the component type and condition
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Interactive I-V Curve Simulator ===== -->
+      <h3 class="th-only" style="margin:1.75rem 0 0.5rem;">🔬 ทดลองเสมือน: I-V Curve Simulator</h3>
+      <h3 class="en-only" style="margin:1.75rem 0 0.5rem;">🔬 Virtual Lab: I-V Curve Simulator</h3>
+      <p class="th-only" style="font-size:0.92rem;margin-top:0;">
+        เลือกอุปกรณ์ที่นำมาทดสอบ แล้วดูลำแสงวาดกราฟ I-V สดบนจอ เหมือนต่อวงจร Octopus กับออสซิลโลสโคปจริง
+        (คำนวณจากแหล่งจ่าย 12Vac อนุกรมกับ R₁ = 1kΩ ตามวงจรด้านบน)
+      </p>
+      <p class="en-only" style="font-size:0.92rem;margin-top:0;">
+        Select a component and watch the beam trace its I-V curve live, just like a real Octopus circuit
+        (computed from a 12Vac source in series with R₁ = 1kΩ, per the circuit above).
+      </p>
+      <div style="max-width:500px;margin:0 auto;">
+        <label for="iv-select" style="font-weight:600;font-size:0.9rem;display:block;margin-bottom:0.4rem;">
+          <span class="th-only">อุปกรณ์ที่ทดสอบ (DUT):</span>
+          <span class="en-only">Device Under Test (DUT):</span>
+        </label>
+        <select id="iv-select" style="width:100%;margin-bottom:0.9rem;">
+          <option value="open">วงจรเปิด (Open Circuit)</option>
+          <option value="short">ลัดวงจร (Short Circuit)</option>
+          <option value="r1k">ตัวต้านทาน 1kΩ (Resistor — Linear)</option>
+          <option value="r100k">ตัวต้านทาน 100kΩ (High Resistance)</option>
+          <option value="cap">ตัวเก็บประจุดี (Capacitor — Phase Shift 90°)</option>
+          <option value="capbad">ตัวเก็บประจุเสื่อม (High ESR/Leakage)</option>
+          <option value="ind">ขดลวดเหนี่ยวนำ (Inductor — Phase Shift)</option>
+          <option value="diode" selected>ไดโอดปกติ (Diode — Rectification)</option>
+          <option value="dleak">ไดโอดรั่ว (Diode — Reverse Leakage)</option>
+          <option value="zener">ซีเนอร์ไดโอด (Zener — Breakdown 5V)</option>
+          <option value="bjt">ขา B-E ทรานซิสเตอร์ (Transistor B-E Junction)</option>
+        </select>
+        <div style="border:2px solid #1a4a2e;border-radius:8px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.4);">
+          <div style="position:relative;">
+            <svg viewBox="0 0 440 352" style="display:block;width:100%;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="440" height="352" fill="#0d1f0f"/>
+              <g stroke="#1a4a2e" stroke-width="0.8">
+                <line x1="44" y1="0" x2="44" y2="352"/><line x1="88" y1="0" x2="88" y2="352"/>
+                <line x1="132" y1="0" x2="132" y2="352"/><line x1="176" y1="0" x2="176" y2="352"/>
+                <line x1="264" y1="0" x2="264" y2="352"/><line x1="308" y1="0" x2="308" y2="352"/>
+                <line x1="352" y1="0" x2="352" y2="352"/><line x1="396" y1="0" x2="396" y2="352"/>
+                <line x1="0" y1="44" x2="440" y2="44"/><line x1="0" y1="88" x2="440" y2="88"/>
+                <line x1="0" y1="132" x2="440" y2="132"/><line x1="0" y1="220" x2="440" y2="220"/>
+                <line x1="0" y1="264" x2="440" y2="264"/><line x1="0" y1="308" x2="440" y2="308"/>
+              </g>
+              <line x1="220" y1="0" x2="220" y2="352" stroke="#2a6a3e" stroke-width="1.2"/>
+              <line x1="0" y1="176" x2="440" y2="176" stroke="#2a6a3e" stroke-width="1.2"/>
+              <text x="408" y="170" font-size="10" fill="#4a9a5a" font-family="monospace">CH1: V</text>
+              <text x="6" y="344" font-size="10" fill="#4a9a5a" font-family="monospace">CH2: I</text>
+            </svg>
+            <canvas id="iv-canvas" width="880" height="704" style="position:absolute;top:0;left:0;width:100%;height:100%;"></canvas>
+          </div>
+          <div style="background:#061208;color:#00c853;font-family:monospace;font-size:0.76rem;padding:0.4rem 0.75rem;display:flex;gap:1.25rem;flex-wrap:wrap;">
+            <span id="iv-ch1">CH1 (X): — V/div</span>
+            <span id="iv-ch2">CH2 (Y): — mA/div</span>
+            <span style="margin-left:auto;color:#69f0ae;">MODE: X-Y</span>
+          </div>
+        </div>
+        <div class="info-box" style="margin-top:0.9rem;">
+          <strong><span class="th-only">สถานะอุปกรณ์:</span><span class="en-only">Component status:</span></strong>
+          <span id="iv-name" style="font-weight:600;"></span><br>
+          <span id="iv-desc" style="font-size:0.9rem;"></span>
+        </div>
+      </div>
+
+      <script src="js/oscilloscope.js"></script>
+
+      <div class="warn-box th-only">
+        <strong>⚠️ ความปลอดภัย:</strong> วงจรนี้ต่อกับไฟบ้าน 220V โดยตรงทางด้าน Primary ของหม้อแปลง
+        ต้องใช้หม้อแปลงแบบแยกขดลวด (Isolation) ตรวจสอบฉนวนสายไฟให้เรียบร้อย
+        และให้ครูผู้สอนควบคุมดูแลทุกครั้งที่ทดลอง
+      </div>
+      <div class="warn-box en-only">
+        <strong>⚠️ Safety:</strong> The primary side of this circuit connects directly to 220V mains.
+        Always use a transformer with isolated windings, check that all wiring insulation is intact,
+        and perform this experiment only under instructor supervision.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 7: Analog vs Digital ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">Analog vs Digital Storage Oscilloscope (DSO)</span>
+      <span class="en-only">Analog vs Digital Storage Oscilloscope (DSO)</span>
+    </div>
+    <div class="card">
+      <div class="grid-2" style="margin-bottom:1.25rem;">
+        <div class="info-box" style="margin:0;">
+          <strong class="th-only">📺 Analog (CRT) = "วาดสด"</strong>
+          <strong class="en-only">📺 Analog (CRT) = "live drawing"</strong><br>
+          <span class="th-only">
+            ลำอิเล็กตรอนวาดสัญญาณลงจอ<strong>ทันที</strong> เหมือนปากกาเขียนบนกระดาษ —
+            เห็นสัญญาณสดๆ แต่<strong>หยุดภาพไว้ดูไม่ได้</strong> สัญญาณผ่านแล้วผ่านเลย
+          </span>
+          <span class="en-only">
+            The electron beam draws the signal on screen <strong>instantly</strong>, like a pen on paper —
+            you see it live, but <strong>you cannot freeze the picture</strong>; once it passes, it is gone.
+          </span>
+        </div>
+        <div class="info-box" style="margin:0;">
+          <strong class="th-only">💾 Digital (DSO) = "ถ่ายวิดีโอไว้ก่อน"</strong>
+          <strong class="en-only">💾 Digital (DSO) = "record first"</strong><br>
+          <span class="th-only">
+            แปลงสัญญาณเป็น<strong>ตัวเลข</strong>เก็บไว้ก่อน แล้วค่อยแสดงบนจอ เหมือนถ่ายวิดีโอ —
+            จึง<strong>หยุดดู ย้อนดู และให้เครื่องวัดค่าให้อัตโนมัติ</strong>ได้
+          </span>
+          <span class="en-only">
+            Converts the signal into <strong>numbers</strong> and stores it before displaying, like recording a video —
+            so you can <strong>pause, replay, and let the scope measure values automatically</strong>.
+          </span>
+        </div>
+      </div>
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th><span class="th-only">เปรียบเทียบ</span><span class="en-only">Compare</span></th>
+            <th>Analog (CRT)</th>
+            <th>Digital (DSO)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="th-only">จอภาพ</span><span class="en-only">Screen</span></td>
+            <td><span class="th-only">หลอดภาพ CRT</span><span class="en-only">CRT tube</span></td>
+            <td><span class="th-only">จอ LCD</span><span class="en-only">LCD display</span></td>
+          </tr>
+          <tr>
+            <td><span class="th-only">หยุดภาพ / บันทึก</span><span class="en-only">Freeze / Save</span></td>
+            <td><span class="th-only">❌ ไม่ได้</span><span class="en-only">❌ No</span></td>
+            <td><span class="th-only">✅ ได้ — กด RUN/STOP และเก็บเป็นไฟล์ได้</span><span class="en-only">✅ Yes — press RUN/STOP and save to file</span></td>
+          </tr>
+          <tr>
+            <td><span class="th-only">วัดค่าอัตโนมัติ (Vpp, f, RMS)</span><span class="en-only">Auto measure (Vpp, f, RMS)</span></td>
+            <td><span class="th-only">❌ ต้องนับช่องคำนวณเอง</span><span class="en-only">❌ Count divisions manually</span></td>
+            <td><span class="th-only">✅ กดปุ่มเดียว เครื่องคำนวณให้</span><span class="en-only">✅ One button, scope calculates</span></td>
+          </tr>
+          <tr>
+            <td><span class="th-only">ราคา</span><span class="en-only">Price</span></td>
+            <td><span class="th-only">ถูกกว่า</span><span class="en-only">Cheaper</span></td>
+            <td><span class="th-only">แพงกว่า แต่คุ้มค่ากว่า</span><span class="en-only">More expensive but more capable</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="th-only" style="font-size:0.92rem;margin-bottom:0;">
+        <strong>สรุป:</strong> ปัจจุบันห้องปฏิบัติการใช้ <strong>DSO เป็นหลัก</strong> (เช่น Tektronix TDS2024)
+        ส่วนแบบ Analog/CRT เรียนไว้เพื่อเข้าใจหลักการกำเนิดภาพบนจอ
+      </p>
+      <p class="en-only" style="font-size:0.92rem;margin-bottom:0;">
+        <strong>Summary:</strong> Modern labs mainly use <strong>DSOs</strong> (such as the Tektronix TDS2024),
+        while the Analog/CRT type is studied to understand how the image is formed on screen.
+      </p>
+    </div>
+  </div>
+
+
+</div>
+
+</main>
+
+<footer>
+  <strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong>
+  <strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong>
+</footer>
+<script>const CURRENT_PAGE='oscilloscope';</script>
+<script src="js/nav.js"></script>
+<script src="js/osc-reader.js"></script>
+</body>
+</html>

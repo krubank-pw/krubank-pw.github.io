@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="แบบทดสอบ | สื่อการเรียนการสอน" data-title-en="Quiz | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบ | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">📝</div>
+    <div>
+      <h1 class="th-only">แบบทดสอบ</h1>
+      <h1 class="en-only">Quiz</h1>
+      <p class="th-only">132 ข้อ • 19 หมวด • เลือกหมวด • บันทึกคะแนนสูงสุด</p>
+      <p class="en-only">132 questions • 19 categories • Choose category • Best score saved</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div id="quiz-cat-selector">
+    <p style="color:var(--text-light);margin-bottom:1rem;" class="th-only">เลือกหมวดที่ต้องการทดสอบ แล้วกด "เริ่มทำแบบทดสอบ"</p>
+    <p style="color:var(--text-light);margin-bottom:1rem;" class="en-only">Select categories, then press "Start Quiz"</p>
+    <div class="quiz-cat-grid" id="quiz-cat-grid"></div>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+      <button class="btn" id="start-quiz-btn">▶ <span class="th-only">เริ่มทำแบบทดสอบ</span><span class="en-only">Start Quiz</span></button>
+      <button class="btn" id="toggle-all-btn" style="background:#6b7280;"><span class="th-only">เลือกทุกหมวด</span><span class="en-only">Select All</span></button>
+      <span id="quiz-selected-info" style="color:var(--text-light);font-size:0.9rem;"></span>
+    </div>
+  </div>
+
+  <div class="quiz-score-bar" id="quiz-score-bar" style="display:none;">
+    <div class="quiz-score-item"><div class="sq-num" id="sq-current">0</div><div class="sq-label"><span class="th-only">ข้อปัจจุบัน</span><span class="en-only">Current</span></div></div>
+    <div style="width:1px;background:var(--border);height:36px;"></div>
+    <div class="quiz-score-item"><div class="sq-num" id="sq-correct" style="color:#10b981;">0</div><div class="sq-label"><span class="th-only">ถูก</span><span class="en-only">Correct</span></div></div>
+    <div class="quiz-score-item"><div class="sq-num" id="sq-wrong" style="color:#ef4444;">0</div><div class="sq-label"><span class="th-only">ผิด</span><span class="en-only">Wrong</span></div></div>
+    <div class="quiz-score-item"><div class="sq-num" id="sq-total">0</div><div class="sq-label"><span class="th-only">ทั้งหมด</span><span class="en-only">Total</span></div></div>
+    <div class="quiz-score-best" id="sq-best" style="display:none;"></div>
+    <button class="btn back-to-quiz-menu" style="background:#6b7280;margin-left:auto;">← <span class="th-only">เมนู</span><span class="en-only">Menu</span></button>
+  </div>
+
+  <div class="quiz-box" id="quiz-box" style="display:none;">
+    <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-prog-fill" style="width:0%"></div></div>
+    <div class="quiz-qnum" id="quiz-qnum"></div>
+    <div class="quiz-question" id="quiz-question"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div id="quiz-explain" style="display:none;"></div>
+    <div class="quiz-nav" id="quiz-nav"></div>
+  </div>
+
+  <div class="quiz-box quiz-finish" id="quiz-finish" style="display:none;">
+    <div class="big-score" id="qf-score"></div>
+    <div class="score-label" id="qf-label"></div>
+    <div class="score-msg" id="qf-msg"></div>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn" id="retry-quiz-btn">🔄 <span class="th-only">ทำซ้ำ</span><span class="en-only">Retry</span></button>
+      <button class="btn btn-green back-to-quiz-menu">📋 <span class="th-only">เลือกหมวดใหม่</span><span class="en-only">Change Category</span></button>
+    </div>
+    <div class="quiz-review" id="qf-review"></div>
+  </div>
+
+</div>
+
+</main>
+
+<footer>
+  <strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong>
+  <strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong>
+</footer>
+<script>const CURRENT_PAGE='quiz';</script>
+<script src="js/nav.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

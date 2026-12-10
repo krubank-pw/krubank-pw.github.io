@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="ทดลองบนเบรดบอร์ด | สื่อการเรียนการสอน" data-title-en="Breadboard Lab | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทดลองบนเบรดบอร์ด | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ── layout ── */
+.bb-wrap { display:grid; grid-template-columns: 1fr 280px; gap:1.25rem; align-items:start; }
+@media (max-width: 920px) { .bb-wrap { grid-template-columns:1fr; } }
+
+/* ── palette / toolbar ── */
+.bb-toolbar { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.9rem; }
+.bb-tool {
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.5rem .8rem; border-radius:10px; cursor:pointer;
+  background:var(--card); border:2px solid var(--border); color:var(--text);
+  font-family:inherit; font-size:.9rem; font-weight:600; transition:all .15s ease;
+}
+.bb-tool:hover { border-color:var(--primary); transform:translateY(-1px); }
+.bb-tool.active { background:var(--primary); border-color:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(37,99,235,.3); }
+.bb-tool.danger.active { background:#ef4444; border-color:#ef4444; box-shadow:0 4px 12px rgba(239,68,68,.3); }
+.bb-tool .ti { font-size:1.05rem; }
+.bb-sep { width:1px; align-self:stretch; background:var(--border); margin:0 .2rem; }
+
+/* ── component dropdown ── */
+.bb-dropdown { position:relative; display:inline-block; }
+.bb-dd-trigger { gap:.45rem; }
+.bb-dd-caret { font-size:.7rem; opacity:.8; }
+.bb-dd-menu { position:absolute; top:calc(100% + 6px); left:0; z-index:30; display:none; flex-direction:column; gap:.15rem;
+  min-width:200px; max-height:min(64vh,440px); overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.4rem; box-shadow:0 10px 28px rgba(0,0,0,.18); }
+.bb-dd-menu.open { display:flex; }
+#bb-example-menu { min-width:min(360px,86vw); }
+#bb-example-menu .bb-dd-item { align-items:flex-start; line-height:1.35; font-weight:500; white-space:normal; }
+#bb-example-menu .bb-dd-item .ti { font-size:.8rem; font-weight:700; color:var(--text-light); flex:0 0 1.5rem; margin-top:.1rem; }
+#bb-example-menu .bb-dd-item.active .ti { color:#fff; }
+.bb-dd-item { display:flex; align-items:center; gap:.6rem; width:100%; text-align:left;
+  padding:.5rem .6rem; border:none; background:none; border-radius:8px; cursor:pointer;
+  font-family:inherit; font-size:.9rem; font-weight:600; color:var(--text); }
+.bb-dd-item:hover { background:var(--bg); }
+.bb-dd-item.active { background:var(--primary); color:#fff; }
+.bb-dd-item .ti { font-size:1.05rem; width:1.5rem; text-align:center; }
+
+/* ── contextual value controls ── */
+.bb-valctrl { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:.7rem .9rem; margin-bottom:.8rem; min-height:1.2rem; }
+.bb-valrow { display:none; align-items:center; gap:.7rem; flex-wrap:wrap; font-size:.875rem; font-weight:600; }
+.bb-valrow.show { display:flex; }
+.bb-valrow label { color:var(--text-light); }
+.bb-valrow select, .bb-valrow input[type=range] { font-family:inherit; }
+.bb-valrow select { padding:.3rem .5rem; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; }
+.bb-valrow input[type=range] { accent-color:var(--primary); vertical-align:middle; }
+.bb-valrow .val { min-width:56px; color:var(--primary); font-weight:700; }
+
+/* ── hint line ── */
+.bb-hint { font-size:.85rem; color:var(--text-light); margin-bottom:.6rem; min-height:1.1em; }
+.bb-hint b { color:var(--primary); }
+
+/* ── breadboard svg ── */
+.bb-scroll { overflow-x:auto; border-radius:14px; }
+.bb-fileops { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:.85rem; padding-bottom:.85rem; border-bottom:1px dashed var(--border); }
+.bb-svg { width:100%; min-width:680px; height:auto; display:block; user-select:none; }
+.bb-board { fill:#eef2f7; stroke:#cbd5e1; stroke-width:1.5; }
+[data-theme="dark"] .bb-board { fill:#283341; stroke:#3b465a; }
+.bb-channel { fill:#dde4ec; }
+[data-theme="dark"] .bb-channel { fill:#1f2733; }
+.bb-hole { fill:#aeb9c6; cursor:pointer; transition:fill .12s ease; }
+.bb-hole:hover { fill:var(--primary); }
+[data-theme="dark"] .bb-hole { fill:#5a6678; }
+.bb-hole.used { fill:#7c8794; }
+.bb-rail-red { stroke:#ef4444; stroke-width:2; opacity:.55; }
+.bb-rail-blue { stroke:#3b82f6; stroke-width:2; opacity:.55; }
+.bb-lbl { font-family:'Anuphan',sans-serif; font-size:11px; fill:var(--text-light); text-anchor:middle; dominant-baseline:middle; }
+.bb-lbl-rail { font-size:13px; font-weight:800; }
+.bb-pin-hl { fill:none; stroke:#f59e0b; stroke-width:3; }
+.bb-comp-lead { stroke:#475569; stroke-width:3; stroke-linecap:round; fill:none; }
+[data-theme="dark"] .bb-comp-lead { stroke:#94a3b8; }
+.bb-comp-hit { cursor:grab; touch-action:none; }
+.bb-comp-hit:active { cursor:grabbing; }
+.bb-elec { fill:#fde68a; }
+
+/* ── readout ── */
+.bb-panel-title { font-weight:700; font-size:.9rem; color:var(--primary); margin-bottom:.5rem; }
+.bb-readout { font-size:.82rem; }
+.bb-rtbl { width:100%; border-collapse:collapse; }
+.bb-rtbl th, .bb-rtbl td { padding:.3rem .4rem; border-bottom:1px solid var(--border); text-align:left; }
+.bb-rtbl th { color:var(--text-light); font-weight:600; font-size:.74rem; }
+.bb-rtbl .v { text-align:right; font-weight:700; white-space:nowrap; }
+.bb-rtbl .nm { font-weight:600; }
+.bb-empty { color:var(--text-light); font-style:italic; padding:.4rem 0; }
+.bb-warn { margin-top:.7rem; }
+.bb-warn .w { background:rgba(239,68,68,.08); color:#dc2626; border-radius:8px; padding:.4rem .6rem; font-size:.8rem; margin-bottom:.35rem; }
+.bb-warn .ok { background:rgba(16,185,129,.1); color:#059669; border-radius:8px; padding:.4rem .6rem; font-size:.8rem; }
+.bb-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:.3rem; vertical-align:middle; }
+
+/* ── environment panel ── */
+.bb-env label { display:block; font-size:.82rem; font-weight:600; margin:.55rem 0 .15rem; }
+.bb-env input[type=range] { width:100%; accent-color:var(--primary); cursor:pointer; }
+.bb-env .ev { float:right; color:var(--primary); font-weight:700; }
+/* rotary VR knob (volume-style) */
+.bb-knob-wrap { display:flex; justify-content:center; padding:.4rem 0 .2rem; }
+.bb-knob { position:relative; width:84px; height:84px; cursor:grab; touch-action:none; -webkit-user-select:none; user-select:none; border-radius:50%; outline:none; }
+.bb-knob:active, .bb-knob.dragging { cursor:grabbing; }
+.bb-knob svg { width:100%; height:100%; display:block; overflow:visible; }
+.bb-knob-track { stroke:var(--border); }
+.bb-knob-fill  { stroke:var(--primary); transition:stroke .12s ease; }
+.bb-knob-disc  { fill:var(--card); stroke:var(--border); stroke-width:1.5; }
+.bb-knob-notch { stroke:var(--primary); stroke-width:4; stroke-linecap:round; }
+.bb-knob:hover .bb-knob-disc { stroke:var(--primary); }
+.bb-knob:focus-visible { box-shadow:0 0 0 3px rgba(37,99,235,.35); }
+.bb-knob-hint { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-size:.62rem; font-weight:700; letter-spacing:.04em; color:var(--text-light); pointer-events:none; text-transform:uppercase; }
+/* ── save / load modal ── */
+.bb-modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.55); display:flex; align-items:center; justify-content:center; z-index:1000; padding:1rem; }
+.bb-modal-backdrop[hidden] { display:none; }
+.bb-modal { background:var(--card); color:var(--text); border-radius:14px; width:min(440px,100%); max-height:80vh; display:flex; flex-direction:column; box-shadow:0 20px 50px rgba(0,0,0,.3); }
+.bb-modal-head { display:flex; align-items:center; justify-content:space-between; padding:.9rem 1.1rem; border-bottom:1px solid var(--border); font-weight:700; }
+.bb-modal-x { background:none; border:none; font-size:1.1rem; cursor:pointer; color:var(--text-light); line-height:1; padding:.2rem .35rem; border-radius:6px; }
+.bb-modal-x:hover { color:var(--primary); background:var(--bg); }
+.bb-modal-body { padding:1rem 1.1rem; overflow-y:auto; }
+.bb-save-row { display:flex; gap:.5rem; margin-bottom:1rem; }
+.bb-save-row input { flex:1; min-width:0; padding:.5rem .65rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-family:inherit; font-size:.9rem; }
+.bb-save-row input:focus { outline:none; border-color:var(--primary); }
+.bb-saves-list { display:flex; flex-direction:column; gap:.5rem; }
+.bb-save-item { display:flex; align-items:center; gap:.5rem; padding:.55rem .7rem; border:1px solid var(--border); border-radius:9px; background:var(--bg); }
+.bb-save-item .nm { flex:1; min-width:0; }
+.bb-save-item .nm b { display:block; font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bb-save-item .nm small { color:var(--text-light); font-size:.72rem; }
+.bb-save-item button { font-family:inherit; font-size:.78rem; font-weight:600; padding:.32rem .6rem; border-radius:7px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; white-space:nowrap; }
+.bb-save-item button:hover { border-color:var(--primary); }
+.bb-save-item button.danger:hover { border-color:#ef4444; color:#ef4444; }
+.bb-saves-empty { color:var(--text-light); font-size:.85rem; text-align:center; padding:1.2rem 0; }
+
+/* ── selected-component editor ── */
+.bb-editor { background:var(--card); border:2px solid #f59e0b; border-radius:10px; padding:.7rem .8rem; margin-bottom:1rem; box-shadow:0 4px 14px rgba(245,158,11,.18); }
+.bb-ed-title { font-weight:700; font-size:.85rem; color:#b45309; margin-bottom:.55rem; }
+.bb-ed-row { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; font-size:.82rem; margin-bottom:.55rem; }
+.bb-ed-row:last-of-type { margin-bottom:0; }
+.bb-ed-row label { font-weight:600; color:var(--text-light); }
+.bb-ed-row select { padding:.28rem .45rem; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-family:inherit; cursor:pointer; }
+.bb-ed-row input[type=range] { accent-color:var(--primary); cursor:pointer; flex:1; min-width:90px; }
+.bb-ed-row .ev { color:var(--primary); font-weight:700; min-width:42px; }
+.bb-ed-actions { display:flex; gap:.4rem; flex-wrap:wrap; }
+.bb-ed-btn { font-family:inherit; font-size:.78rem; font-weight:600; padding:.34rem .6rem; border-radius:7px; border:1px solid var(--border); background:var(--bg); color:var(--text); cursor:pointer; transition:border-color .12s ease; }
+.bb-ed-btn:hover { border-color:var(--primary); }
+.bb-ed-btn.danger { color:#dc2626; border-color:#fca5a5; }
+
+/* ── multimeter ── */
+.bb-meter-modes { display:inline-flex; gap:.25rem; }
+.bb-mm { padding:.28rem .55rem; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-family:inherit; font-weight:700; font-size:.82rem; cursor:pointer; transition:all .12s ease; }
+.bb-mm:hover { border-color:#7c3aed; }
+.bb-mm.active { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+.bb-tool[data-tool="meter"].active { background:#7c3aed; border-color:#7c3aed; box-shadow:0 4px 12px rgba(124,58,237,.3); }
+.bb-lcd { font-family:'Courier New',monospace; font-weight:700; font-size:1rem; background:#0f172a; color:#34d399; padding:.4rem .7rem; border-radius:8px; min-width:140px; text-align:right; letter-spacing:.5px; box-shadow:inset 0 1px 5px rgba(0,0,0,.55); }
+.bb-lcd .u { font-size:.7em; opacity:.85; }
+.bb-lcd.muted { color:#94a3b8; font-size:.82rem; text-align:left; font-weight:600; }
+
+/* ── transient graph panel ── */
+.bb-graph-wrap { background:#0f172a; border-radius:8px; padding:.3rem; }
+[data-theme="dark"] .bb-graph-wrap { background:#0b1220; }
+#bb-graph-svg { width:100%; height:130px; display:block; }
+.bb-graph-info { font-size:.78rem; margin:.5rem 0; color:var(--text); min-height:1.1em; }
+.bb-graph-info b { color:var(--primary); }
+.bb-graph-info .tau { color:#f59e0b; font-weight:700; }
+.bb-tr-ctrl { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; font-size:.8rem; }
+.bb-tr-lbl { color:var(--text-light); font-weight:600; }
+.bb-tr-speeds { display:inline-flex; gap:.2rem; }
+.bb-sp { padding:.28rem .5rem; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; font-family:inherit; font-size:.85rem; }
+.bb-sp:hover { border-color:var(--primary); }
+.bb-sp.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">🔧</div>
+    <div>
+      <h1 class="th-only">ทดลองบนเบรดบอร์ด (Breadboard Lab)</h1>
+      <h1 class="en-only">Breadboard Lab</h1>
+      <p class="th-only">เลือกอุปกรณ์แล้ววางลงบนเบรดบอร์ดเอง • ระบบคำนวณวงจรจริงด้วย Nodal Analysis • LED ติดเมื่อต่อถูก</p>
+      <p class="en-only">Pick components and place them yourself • Real nodal-analysis solver • LEDs light up when wired correctly</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="section">
+  <div class="section-title">
+    <span class="th-only">🔧 เบรดบอร์ดจำลอง (โต้ตอบได้)</span>
+    <span class="en-only">🔧 Interactive Breadboard</span>
+  </div>
+
+  <div class="card" style="padding:1.25rem;">
+    <!-- circuit file actions -->
+    <div class="bb-fileops">
+      <button class="bb-tool" id="bb-storage"><span class="ti">💾</span><span class="th-only">บันทึก/โหลด</span><span class="en-only">Save / Load</span></button>
+      <button class="bb-tool" id="bb-share"><span class="ti">🔗</span><span class="th-only">แชร์ลิงก์</span><span class="en-only">Share link</span></button>
+    </div>
+    <!-- toolbar -->
+    <div class="bb-toolbar" id="bb-toolbar">
+      <div class="bb-dropdown" id="bb-comp-dropdown">
+        <button class="bb-tool bb-dd-trigger" id="bb-comp-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="ti">➕</span>
+          <span class="bb-dd-label"><span class="th-only">เพิ่มอุปกรณ์</span><span class="en-only">Add component</span></span>
+          <span class="bb-dd-caret">▾</span>
+        </button>
+        <div class="bb-dd-menu" id="bb-comp-menu" role="menu">
+          <button class="bb-dd-item" data-tool="battery" role="menuitem"><span class="ti">🔋</span><span class="th-only">แบตเตอรี่</span><span class="en-only">Battery</span></button>
+          <button class="bb-dd-item" data-tool="ac" role="menuitem"><span class="ti">∿</span><span class="th-only">แหล่งจ่าย AC</span><span class="en-only">AC source</span></button>
+          <button class="bb-dd-item" data-tool="resistor" role="menuitem"><span class="ti">▭</span><span class="th-only">ตัวต้านทาน</span><span class="en-only">Resistor</span></button>
+          <button class="bb-dd-item" data-tool="diode" role="menuitem"><span class="ti">▷|</span><span class="th-only">ไดโอด / LED</span><span class="en-only">Diode / LED</span></button>
+          <button class="bb-dd-item" data-tool="wire" role="menuitem"><span class="ti">〜</span><span class="th-only">สายจัมเปอร์</span><span class="en-only">Jumper</span></button>
+          <button class="bb-dd-item" data-tool="switch" role="menuitem"><span class="ti">⎍</span><span class="th-only">สวิตช์</span><span class="en-only">Switch</span></button>
+          <button class="bb-dd-item" data-tool="button" role="menuitem"><span class="ti">⏺</span><span class="th-only">ปุ่มกด</span><span class="en-only">Pushbutton</span></button>
+          <button class="bb-dd-item" data-tool="lamp" role="menuitem"><span class="ti">💡</span><span class="th-only">หลอดไส้</span><span class="en-only">Incandescent lamp</span></button>
+          <button class="bb-dd-item" data-tool="cap" role="menuitem"><span class="ti">‖</span><span class="th-only">ตัวเก็บประจุ</span><span class="en-only">Capacitor</span></button>
+          <button class="bb-dd-item" data-tool="ind" role="menuitem"><span class="ti">◠◠</span><span class="th-only">ตัวเหนี่ยวนำ</span><span class="en-only">Inductor</span></button>
+          <button class="bb-dd-item" data-tool="transistor" role="menuitem"><span class="ti">Q</span><span class="th-only">ทรานซิสเตอร์</span><span class="en-only">Transistor</span></button>
+          <button class="bb-dd-item" data-tool="scr" role="menuitem"><span class="ti">🔺</span><span class="th-only">SCR / ไทรแอก</span><span class="en-only">SCR / TRIAC</span></button>
+          <button class="bb-dd-item" data-tool="pot" role="menuitem"><span class="ti">⊿</span><span class="th-only">โพเทนชิโอมิเตอร์</span><span class="en-only">Potentiometer</span></button>
+          <button class="bb-dd-item" data-tool="opto" role="menuitem"><span class="ti">⧉</span><span class="th-only">ออปโตคัปเปลอร์</span><span class="en-only">Optocoupler</span></button>
+          <button class="bb-dd-item" data-tool="relay" role="menuitem"><span class="ti">🧲</span><span class="th-only">รีเลย์</span><span class="en-only">Relay</span></button>
+        </div>
+      </div>
+      <button class="bb-tool" data-tool="meter"><span class="ti">📟</span><span class="th-only">มัลติมิเตอร์</span><span class="en-only">Multimeter</span></button>
+      <span class="bb-sep"></span>
+      <button class="bb-tool danger" data-tool="delete"><span class="ti">🗑</span><span class="th-only">ลบ</span><span class="en-only">Delete</span></button>
+      <div class="bb-dropdown" id="bb-example-dropdown">
+        <button class="bb-tool bb-dd-trigger" id="bb-example-trigger" type="button" aria-haspopup="true" aria-expanded="false" title="เลือกวงจรตัวอย่าง / Pick an example circuit">
+          <span class="ti">📋</span>
+          <span class="bb-dd-label"><span class="th-only">ตัวอย่าง</span><span class="en-only">Examples</span></span>
+          <span class="bb-dd-caret">▾</span>
+        </button>
+        <div class="bb-dd-menu" id="bb-example-menu" role="menu"></div>
+      </div>
+      <button class="bb-tool" id="bb-clear"><span class="ti">♻</span><span class="th-only">ล้างทั้งหมด</span><span class="en-only">Clear all</span></button>
+    </div>
+
+    <!-- contextual value controls -->
+    <div class="bb-valctrl" id="bb-valctrl">
+      <div class="bb-valrow" id="bb-val-battery">
+        <label><span class="th-only">แรงดันแบตเตอรี่</span><span class="en-only">Battery voltage</span></label>
+        <input type="range" id="bb-batt-v" min="1" max="30" step="1" value="9">
+        <span class="val" id="bb-batt-v-out">9 V</span>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">วางขั้ว + ก่อน แล้วตามด้วยขั้ว −</span>
+          <span class="en-only">Place + terminal first, then −</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-ac">
+        <label><span class="th-only">แอมพลิจูด Vp</span><span class="en-only">Amplitude Vp</span></label>
+        <input type="range" id="bb-ac-vp" min="1" max="30" step="1" value="5">
+        <span class="val" id="bb-ac-vp-out">5 V</span>
+        <label><span class="th-only">ความถี่</span><span class="en-only">Freq</span></label>
+        <select id="bb-ac-freq">
+          <option value="0.5">0.5 Hz</option>
+          <option value="1" selected>1 Hz</option>
+          <option value="2">2 Hz</option>
+          <option value="5">5 Hz</option>
+          <option value="10">10 Hz</option>
+          <option value="50">50 Hz</option>
+          <option value="60">60 Hz</option>
+        </select>
+        <label><span class="th-only">ออฟเซ็ต</span><span class="en-only">Offset</span></label>
+        <input type="range" id="bb-ac-offset" min="-30" max="30" step="1" value="0">
+        <span class="val" id="bb-ac-offset-out">0 V</span>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">ไฟสลับรูปไซน์ — วางขั้ว + ก่อน · ดูคลื่นในแผง Transient</span>
+          <span class="en-only">Sine AC — place + terminal first · watch the Transient panel</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-resistor">
+        <label><span class="th-only">ชนิด</span><span class="en-only">Type</span></label>
+        <select id="bb-res-type">
+          <option value="resistor"><span class="th-only">ตัวต้านทานคงที่</span> Fixed R</option>
+          <option value="vr">VR <span class="th-only">(ปรับค่า)</span></option>
+          <option value="ntc">NTC <span class="th-only">(เทอร์มิสเตอร์ −)</span></option>
+          <option value="ptc">PTC <span class="th-only">(เทอร์มิสเตอร์ +)</span></option>
+          <option value="ldr">LDR <span class="th-only">(ไวแสง)</span></option>
+          <option value="vdr">VDR <span class="th-only">(ไวแรงดัน)</span></option>
+        </select>
+        <label id="bb-res-val-lbl"><span class="th-only">ค่า R</span><span class="en-only">R value</span></label>
+        <select id="bb-res-val">
+          <option value="100">100 Ω</option>
+          <option value="220">220 Ω</option>
+          <option value="330" selected>330 Ω</option>
+          <option value="470">470 Ω</option>
+          <option value="1000">1 kΩ</option>
+          <option value="2200">2.2 kΩ</option>
+          <option value="4700">4.7 kΩ</option>
+          <option value="10000">10 kΩ</option>
+        </select>
+        <span id="bb-res-vc-wrap" style="display:none;">
+          <label><span class="th-only">แรงดันแคลมป์ Vc</span><span class="en-only">Clamp Vc</span></label>
+          <select id="bb-res-vc">
+            <option value="4">4 V</option>
+            <option value="6" selected>6 V</option>
+            <option value="9">9 V</option>
+            <option value="12">12 V</option>
+          </select>
+        </span>
+        <span id="bb-res-hint" style="color:var(--text-light);font-weight:400;"></span>
+      </div>
+      <div class="bb-valrow" id="bb-val-diode">
+        <label><span class="th-only">ชนิด</span><span class="en-only">Type</span></label>
+        <select id="bb-diode-type">
+          <option value="silicon"><span class="th-only">ไดโอดซิลิคอน</span> Silicon (Vf 0.7V)</option>
+          <option value="germanium"><span class="th-only">เจอร์เมเนียม</span> Germanium (Vf 0.3V)</option>
+          <option value="schottky"><span class="th-only">ชอตต์กี</span> Schottky (Vf 0.25V)</option>
+          <option value="zener"><span class="th-only">ซีเนอร์</span> Zener</option>
+          <option value="tvs"><span class="th-only">ทีวีเอส (กันไฟกระชาก)</span> TVS</option>
+          <option value="led"><span class="th-only">LED</span> LED</option>
+        </select>
+        <span id="bb-diode-led-wrap" style="display:none;">
+          <label><span class="th-only">สี</span><span class="en-only">Color</span></label>
+          <select id="bb-led-color">
+            <option value="red">🔴 <span class="th-only">แดง</span> Red (Vf 1.8V)</option>
+            <option value="yellow">🟡 <span class="th-only">เหลือง</span> Yellow (Vf 2.0V)</option>
+            <option value="green">🟢 <span class="th-only">เขียว</span> Green (Vf 2.1V)</option>
+            <option value="blue">🔵 <span class="th-only">น้ำเงิน</span> Blue (Vf 3.0V)</option>
+            <option value="white">⚪ <span class="th-only">ขาว</span> White (Vf 3.2V)</option>
+          </select>
+        </span>
+        <span id="bb-diode-vz-wrap" style="display:none;">
+          <label id="bb-diode-vz-label">Vz</label>
+          <select id="bb-diode-vz">
+            <option value="3.3">3.3 V</option>
+            <option value="4.7">4.7 V</option>
+            <option value="5.1" selected>5.1 V</option>
+            <option value="6.2">6.2 V</option>
+            <option value="9.1">9.1 V</option>
+            <option value="12">12 V</option>
+          </select>
+        </span>
+        <span id="bb-diode-hint" style="color:var(--text-light);font-weight:400;"></span>
+      </div>
+      <div class="bb-valrow" id="bb-val-wire">
+        <label><span class="th-only">สี</span><span class="en-only">Color</span></label>
+        <select id="bb-wire-color">
+          <option value="green">🟢 <span class="th-only">เขียว</span> Green</option>
+          <option value="red">🔴 <span class="th-only">แดง</span> Red</option>
+          <option value="black">⚫ <span class="th-only">ดำ</span> Black</option>
+          <option value="blue">🔵 <span class="th-only">น้ำเงิน</span> Blue</option>
+          <option value="yellow">🟡 <span class="th-only">เหลือง</span> Yellow</option>
+          <option value="orange">🟠 <span class="th-only">ส้ม</span> Orange</option>
+          <option value="white">⚪ <span class="th-only">ขาว</span> White</option>
+        </select>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">สายจัมเปอร์ต่อ 2 จุดให้เป็นโนดเดียวกัน (0 Ω) — สีไม่มีผลทางไฟฟ้า</span>
+          <span class="en-only">A jumper joins two points into one node (0 Ω) — colour is cosmetic</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-switch">
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">วางสวิตช์ (เริ่มที่ปิด) — คลิกที่สวิตช์เพื่อเปิด/ปิดวงจร</span>
+          <span class="en-only">Place a switch (starts closed) — click it to open/close the circuit</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-button">
+        <label><span class="th-only">สี</span><span class="en-only">Colour</span></label>
+        <select id="bb-btn-color">
+          <option value="green">🟢 <span class="th-only">เขียว</span> Green</option>
+          <option value="red" selected>🔴 <span class="th-only">แดง</span> Red</option>
+          <option value="blue">🔵 <span class="th-only">น้ำเงิน</span> Blue</option>
+        </select>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">วางปุ่มกด (แบบ NO — ปกติเปิด) — <b>กดค้าง</b>ที่ปุ่มบนบอร์ดแล้ววงจรต่อ ปล่อยแล้วตัดทันที</span>
+          <span class="en-only">Place a pushbutton (momentary NO) — <b>press and hold</b> it on the board to close the circuit; it opens the moment you let go</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-lamp">
+        <label><span class="th-only">พิกัด</span><span class="en-only">Rating</span></label>
+        <select id="bb-lamp-spec">
+          <option value="0">3 V · 0.3 W (30 Ω)</option>
+          <option value="1" selected>6 V · 0.6 W (60 Ω)</option>
+          <option value="2">12 V · 1.2 W (120 Ω)</option>
+          <option value="3">24 V · 2.4 W (240 Ω)</option>
+        </select>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">โหลดความต้านทาน (R = V²/P) — ไส้หลอดมีความหน่วงทางความร้อน จึงสว่างตามกำลังไฟฟ้า<b>เฉลี่ย</b> เหมาะกับทดสอบวงจรหรี่ไฟ (ไทรแอก/ไดแอก)</span>
+          <span class="en-only">Resistive load (R = V²/P) — the filament's thermal lag means brightness follows the <b>average</b> power, which is what makes a TRIAC/DIAC dimmer readable</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-cap">
+        <label><span class="th-only">ค่า C</span><span class="en-only">Capacitance</span></label>
+        <select id="bb-cap-val"></select>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">เก็บประจุ — บล็อก DC, ค่อยๆ ชาร์จผ่าน R (ดูกราฟ)</span>
+          <span class="en-only">Stores charge — blocks DC, charges through R (watch the graph)</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-ind">
+        <label><span class="th-only">ค่า L</span><span class="en-only">Inductance</span></label>
+        <select id="bb-ind-val"></select>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">ต้านการเปลี่ยนกระแส — กระแสค่อยๆ เพิ่ม (ดูกราฟ)</span>
+          <span class="en-only">Opposes current change — current ramps up (watch the graph)</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-transistor">
+        <label><span class="th-only">ชนิด</span><span class="en-only">Type</span></label>
+        <select id="bb-trans-type">
+          <option value="npn">NPN · 2N2222</option>
+          <option value="pnp">PNP · 2N2907</option>
+          <option value="nmos">N-MOSFET · 2N7000</option>
+          <option value="pmos">P-MOSFET</option>
+        </select>
+        <span id="bb-trans-beta-wrap">
+          <label>β</label>
+          <select id="bb-trans-beta">
+            <option value="50">50</option>
+            <option value="100" selected>100</option>
+            <option value="200">200</option>
+            <option value="300">300</option>
+          </select>
+        </span>
+        <span id="bb-trans-vth-wrap" style="display:none;">
+          <label>Vth</label>
+          <select id="bb-trans-vth">
+            <option value="1">1 V</option>
+            <option value="2" selected>2 V</option>
+            <option value="3">3 V</option>
+            <option value="4">4 V</option>
+          </select>
+        </span>
+        <span id="bb-trans-hint" style="color:var(--text-light);font-weight:400;"></span>
+      </div>
+      <div class="bb-valrow" id="bb-val-scr">
+        <label><span class="th-only">ชนิด</span><span class="en-only">Type</span></label>
+        <select id="bb-scr-type">
+          <option value="scr">SCR · BT151</option>
+          <option value="triac">TRIAC · BT136</option>
+          <option value="diac">DIAC · DB3</option>
+        </select>
+        <span id="bb-scr-vbo-wrap" style="display:none;">
+          <label title="แรงดันเบรกโอเวอร์ / breakover voltage">V<sub>BO</sub></label>
+          <select id="bb-scr-vbo">
+            <option value="8">8 V</option>
+            <option value="12">12 V</option>
+            <option value="20">20 V</option>
+            <option value="28">28 V</option>
+            <option value="32" selected>32 V</option>
+          </select>
+        </span>
+        <span id="bb-scr-gate-wrap">
+        <label title="กระแสเกตที่ใช้จุดชนวน / gate trigger current">I<sub>GT</sub></label>
+        <select id="bb-scr-igt">
+          <option value="0.0002">0.2 mA</option>
+          <option value="0.001" selected>1 mA</option>
+          <option value="0.005">5 mA</option>
+          <option value="0.015">15 mA</option>
+        </select>
+        <label title="กระแสต่ำสุดที่ยังนำกระแสอยู่ได้ / holding current">I<sub>H</sub></label>
+        <select id="bb-scr-ih">
+          <option value="0.001">1 mA</option>
+          <option value="0.005" selected>5 mA</option>
+          <option value="0.01">10 mA</option>
+          <option value="0.02">20 mA</option>
+        </select>
+        </span>
+        <span id="bb-scr-hint" style="color:var(--text-light);font-weight:400;"></span>
+      </div>
+      <div class="bb-valrow" id="bb-val-pot">
+        <label><span class="th-only">ค่ารวม</span><span class="en-only">Total R</span></label>
+        <select id="bb-pot-val">
+          <option value="1000">1 kΩ</option>
+          <option value="5000">5 kΩ</option>
+          <option value="10000" selected>10 kΩ</option>
+          <option value="50000">50 kΩ</option>
+          <option value="100000">100 kΩ</option>
+          <option value="500000">500 kΩ</option>
+          <option value="1000000">1 MΩ</option>
+        </select>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">3 ขา: ปลาย–ปลาย–ตัวปัด → วงจรแบ่งแรงดัน · ตัวปัดคุมด้วยลูกบิด VR</span>
+          <span class="en-only">3 pins: end–end–wiper → voltage divider · wiper set by the VR knob</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-opto">
+        <label>CTR</label>
+        <select id="bb-opto-ctr">
+          <option value="50">50%</option>
+          <option value="100" selected>100%</option>
+          <option value="200">200%</option>
+          <option value="300">300%</option>
+        </select>
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">4 ขา: A–K (LED ฝั่งเข้า) → แสง → C–E (โฟโตทรานซิสเตอร์) · I<sub>C</sub> = CTR × I<sub>F</sub> · สองฝั่งแยกกันทางไฟฟ้า</span>
+          <span class="en-only">4 pins: A–K (input LED) → light → C–E (phototransistor) · I<sub>C</sub> = CTR × I<sub>F</sub> · both sides electrically isolated</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-relay">
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">5 ขา: คอยล์ + / − → COM / NO / NC · จ่ายไฟคอยล์ถึง ~3V คอยล์ดูด → COM ต่อ NO (ปกติต่อ NC) · SPDT</span>
+          <span class="en-only">5 pins: coil + / − → COM / NO / NC · energize the coil (~3V) and COM switches to NO (rests on NC) · SPDT</span>
+        </span>
+      </div>
+      <div class="bb-valrow" id="bb-val-meter">
+        <label><span class="th-only">โหมด</span><span class="en-only">Mode</span></label>
+        <span class="bb-meter-modes" id="bb-meter-modes">
+          <button type="button" class="bb-mm" data-mm="v" title="DC Voltage">V</button>
+          <button type="button" class="bb-mm" data-mm="i" title="DC Current">I</button>
+          <button type="button" class="bb-mm" data-mm="r" title="Resistance">Ω</button>
+          <button type="button" class="bb-mm" data-mm="d" title="Diode test">▷|</button>
+          <button type="button" class="bb-mm" data-mm="cont" title="Continuity">🔊</button>
+        </span>
+        <span class="bb-lcd muted" id="bb-meter-read">— V</span>
+        <span id="bb-meter-tip" style="color:var(--text-light);font-weight:400;font-size:.8rem;"></span>
+      </div>
+      <div class="bb-valrow show" id="bb-val-none">
+        <span style="color:var(--text-light);font-weight:400;">
+          <span class="th-only">👆 เลือกอุปกรณ์จากแถบด้านบน แล้วคลิกรูบนเบรดบอร์ด 2 จุดเพื่อวาง • คลิกอุปกรณ์ที่วางแล้วเพื่อแก้ไข</span>
+          <span class="en-only">👆 Pick a component above, then click two holes to place it • click a placed part to edit it</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="bb-hint" id="bb-hint"></div>
+
+    <div class="bb-wrap">
+      <div class="bb-scroll">
+        <svg class="bb-svg" id="bb-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div>
+        <div id="bb-editor" class="bb-editor" style="display:none;"></div>
+        <div class="card" style="padding:1rem;background:var(--bg);margin-bottom:1rem;">
+          <div class="bb-panel-title">
+            <span class="th-only">🌍 สภาพแวดล้อม</span><span class="en-only">🌍 Environment</span>
+          </div>
+          <div style="font-size:.78rem;color:var(--text-light);margin-bottom:.3rem;">
+            <span class="th-only">ปรับแล้วดูค่า R ของเซนเซอร์ (NTC/PTC/LDR/VR) เปลี่ยน</span>
+            <span class="en-only">Adjust to see sensor R (NTC/PTC/LDR/VR) change</span>
+          </div>
+          <div class="bb-env">
+            <label>🌡 <span class="th-only">อุณหภูมิ</span><span class="en-only">Temperature</span> <span class="ev" id="bb-temp-out">25 °C</span></label>
+            <input type="range" id="bb-temp" min="-10" max="120" step="1" value="25">
+            <label>☀️ <span class="th-only">ความสว่าง</span><span class="en-only">Light level</span> <span class="ev" id="bb-light-out">50 %</span></label>
+            <input type="range" id="bb-light" min="0" max="100" step="1" value="50">
+            <label>🎛 <span class="th-only">ตำแหน่ง VR</span><span class="en-only">VR position</span> <span class="ev" id="bb-vrpos-out">50 %</span></label>
+            <div class="bb-knob-wrap">
+              <div class="bb-knob" id="bb-vrknob" tabindex="0" role="slider"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="VR position">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path class="bb-knob-track" id="bb-knob-track" fill="none" stroke-width="8" stroke-linecap="round"/>
+                  <path class="bb-knob-fill"  id="bb-knob-fill"  fill="none" stroke-width="8" stroke-linecap="round"/>
+                  <circle class="bb-knob-disc" cx="50" cy="50" r="29"/>
+                  <line class="bb-knob-notch" id="bb-knob-notch" x1="50" y1="50" x2="50" y2="26"/>
+                </svg>
+                <span class="bb-knob-hint">
+                  <span class="th-only">หมุน</span><span class="en-only">turn</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:1rem;background:var(--bg);">
+          <div class="bb-panel-title">
+            <span class="th-only">📊 ผลการวัด</span><span class="en-only">📊 Measurements</span>
+          </div>
+          <div class="bb-readout" id="bb-readout"></div>
+          <div class="bb-warn" id="bb-warn"></div>
+        </div>
+        <div class="card bb-transient" id="bb-transient" style="padding:1rem;background:var(--bg);margin-top:1rem;display:none;">
+          <div class="bb-panel-title">
+            <span class="th-only">⏱ กราฟตามเวลา (Transient)</span><span class="en-only">⏱ Transient graph</span>
+          </div>
+          <div class="bb-graph-wrap"><svg id="bb-graph-svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div class="bb-graph-info" id="bb-graph-info"></div>
+          <div class="bb-tr-ctrl">
+            <span class="bb-tr-lbl"><span class="th-only">ความเร็ว</span><span class="en-only">Speed</span></span>
+            <span class="bb-tr-speeds" id="bb-tr-speeds">
+              <button type="button" class="bb-sp" data-sp="0" title="Slow">🐢</button>
+              <button type="button" class="bb-sp" data-sp="1" title="Normal">▶</button>
+              <button type="button" class="bb-sp" data-sp="2" title="Fast">⏩</button>
+            </span>
+            <button type="button" class="bb-ed-btn" id="bb-tr-restart">⏱ <span class="th-only">เริ่มใหม่</span><span class="en-only">Restart</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- how it works -->
+  <div class="card" style="padding:1.25rem;margin-top:1.25rem;">
+    <div class="bb-panel-title">
+      <span class="th-only">🧠 เบรดบอร์ดต่อกันอย่างไร?</span><span class="en-only">🧠 How a breadboard connects</span>
+    </div>
+    <ul class="content-list th-only">
+      <li><strong>คอลัมน์กลาง:</strong> รู 5 รูในแนวตั้งคอลัมน์เดียวกัน (a-e หรือ f-j) <strong>ต่อถึงกัน</strong> — วางขาอุปกรณ์ในคอลัมน์เดียวกันเพื่อเชื่อมต่อ</li>
+      <li><strong>ร่องกลาง</strong> แยกครึ่งบน (a-e) กับครึ่งล่าง (f-j) ออกจากกัน</li>
+      <li><strong>ราง + / −</strong> (บนสุด/ล่างสุด) วิ่งยาวตลอดแนว ใช้จ่ายไฟ (power rail)</li>
+      <li><strong>LED มีขั้ว:</strong> ขายาว = + (anode), ขาสั้น = − (cathode) — ต่อกลับขั้วจะไม่ติด</li>
+      <li>ต้องมี <strong>แบตเตอรี่</strong> และวงจร <strong>ครบลูป</strong> กระแสจึงจะไหล</li>
+    </ul>
+    <ul class="content-list en-only">
+      <li><strong>Column:</strong> the 5 vertical holes of one column (a-e or f-j) are <strong>connected</strong> — put component legs in the same column to join them</li>
+      <li>The <strong>center channel</strong> separates the top half (a-e) from the bottom half (f-j)</li>
+      <li>The <strong>+ / − rails</strong> (top &amp; bottom) run the full length — used to distribute power</li>
+      <li><strong>LEDs are polarized:</strong> long leg = + (anode), short leg = − (cathode) — reversed, it won't light</li>
+      <li>You need a <strong>battery</strong> and a <strong>complete loop</strong> for current to flow</li>
+    </ul>
+  </div>
+</div>
+</div><!-- /container -->
+
+</main>
+
+<footer>
+  <strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong>
+  <strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong>
+</footer>
+<!-- save / load modal -->
+<div class="bb-modal-backdrop" id="bb-storage-modal" hidden>
+  <div class="bb-modal" role="dialog" aria-modal="true" aria-labelledby="bb-modal-title">
+    <div class="bb-modal-head">
+      <span id="bb-modal-title"><span class="th-only">💾 บันทึก / โหลดวงจร</span><span class="en-only">💾 Save / Load circuit</span></span>
+      <button class="bb-modal-x" id="bb-modal-close" aria-label="Close">✕</button>
+    </div>
+    <div class="bb-modal-body">
+      <div class="bb-save-row">
+        <input type="text" id="bb-save-name" maxlength="40" placeholder="ตั้งชื่อวงจร… / Circuit name…">
+        <button class="bb-tool" id="bb-save-btn"><span class="ti">💾</span><span class="th-only">บันทึก</span><span class="en-only">Save</span></button>
+      </div>
+      <div class="bb-saves-list" id="bb-saves-list"></div>
+    </div>
+  </div>
+</div>
+<script>const CURRENT_PAGE='breadboard';</script>
+<script src="js/nav.js"></script>
+<script src="js/breadboard.js"></script>
+</body>
+</html>

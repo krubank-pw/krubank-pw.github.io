@@ -1,0 +1,550 @@
+﻿<!DOCTYPE html>
+<html lang="th" data-title-th="ตัวต้านทาน | สื่อการเรียนการสอน" data-title-en="Resistor | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตัวต้านทาน | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.res-img { display:block; width:100%; height:150px; margin-bottom:.85rem; border-radius:10px; background:#fff; border:1px solid var(--border); overflow:hidden; }
+.res-img img { display:block; width:100%; height:100%; object-fit:contain; padding:8px; }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">🎨</div>
+    <div>
+      <h1 class="th-only">ตัวต้านทาน (Resistor)</h1>
+      <h1 class="en-only">Resistor</h1>
+      <p class="th-only">รหัสสี 4 แถบ / 5 แถบ • EIA96 • วงจรอนุกรม/ขนาน</p>
+      <p class="en-only">4-band / 5-band color code • EIA96 • Series/Parallel circuits</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">วัตถุประสงค์การเรียนรู้</span><span class="en-only">Learning Objectives</span></div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li>บอกหน้าที่และชนิดของตัวต้านทานได้</li>
+        <li>อ่านค่าความต้านทานจากรหัสสี 4 แถบ และ 5 แถบ ได้</li>
+        <li>บอกค่าความคลาดเคลื่อน (Tolerance) จากแถบสีได้</li>
+        <li>คำนวณค่าความต้านทานรวมแบบอนุกรมและขนานได้</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li>State the function and types of resistors</li>
+        <li>Read resistance values from 4-band and 5-band color codes</li>
+        <li>Determine tolerance from the color bands</li>
+        <li>Calculate total resistance in series and parallel circuits</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">หน้าที่และชนิดของตัวต้านทาน</span><span class="en-only">Function &amp; Types of Resistors</span></div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <ul class="content-list th-only">
+            <li>จำกัดปริมาณกระแสไฟฟ้าในวงจร</li>
+            <li>แบ่งแรงดันไฟฟ้า (Voltage Divider)</li>
+            <li>ปรับค่าสัญญาณในวงจร</li>
+            <li>หน่วย: โอห์ม (Ω)</li>
+          </ul>
+          <ul class="content-list en-only">
+            <li>Limit the amount of current in a circuit</li>
+            <li>Divide voltage (Voltage Divider)</li>
+            <li>Adjust signal levels in a circuit</li>
+            <li>Unit: Ohm (Ω)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">ชนิดของตัวต้านทานโดยละเอียด</span><span class="en-only">Resistor Types in Detail</span></div>
+    <div class="grid-2">
+
+      <div class="card">
+        <div class="res-img"><img src="img/res-fixed.jpg" alt="Fixed metal-film resistor" loading="lazy"></div>
+        <h3 class="th-only">🔧 Fixed Resistor — ค่าคงที่</h3>
+        <h3 class="en-only">🔧 Fixed Resistor</h3>
+        <p class="th-only">ชนิดที่พบมากที่สุด ค่าความต้านทาน<strong>ไม่เปลี่ยนแปลง</strong>ตามสภาพแวดล้อมใดๆ</p>
+        <p class="en-only">Most common type. Resistance value <strong>does not change</strong> with any external condition.</p>
+        <div class="info-box" style="margin-top:.75rem">
+          <span class="th-only">
+            <strong>การเปลี่ยนแปลง:</strong> ไม่มี — ค่าคงที่ตลอดอายุการใช้งาน<br>
+            <strong>ใช้งาน:</strong> จำกัดกระแส LED, voltage divider, pull-up/pull-down ใน Arduino
+          </span>
+          <span class="en-only">
+            <strong>Behavior:</strong> None — fixed value throughout its lifetime<br>
+            <strong>Used in:</strong> LED current limiting, voltage dividers, pull-up/pull-down resistors
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="res-img"><img src="img/res-variable.jpg" alt="Rotary potentiometer B10K" loading="lazy"></div>
+        <h3 class="th-only">🎛 Potentiometer — แบ่งแรงดัน (3 ขา)</h3>
+        <h3 class="en-only">🎛 Potentiometer — Voltage Divider (3-terminal)</h3>
+        <p class="th-only">ต่อ <strong>3 ขา</strong> (ปลาย 2 ข้าง + ตัวปัด/wiper) หมุนแกนเพื่อ<strong>แบ่งแรงดัน</strong> — เอา output ที่ขากลางเป็น "แรงดัน" ที่ปรับได้</p>
+        <p class="en-only">Uses <strong>3 terminals</strong> (two ends + a wiper). Rotating the shaft <strong>divides the voltage</strong> — the wiper outputs an adjustable voltage.</p>
+        <div class="info-box" style="margin-top:.75rem">
+          <span class="th-only">
+            <strong>การเปลี่ยนแปลง:</strong> เลื่อนตัวปัด → อัตราส่วนแรงดันที่ขากลางเปลี่ยน (0 → Vin)<br>
+            <strong>ใช้งาน:</strong> ปุ่มปรับเสียง (volume), ปรับความสว่าง, ตั้งค่า bias วงจรขยาย
+          </span>
+          <span class="en-only">
+            <strong>Behavior:</strong> Move the wiper → the voltage ratio at the middle pin changes (0 → Vin)<br>
+            <strong>Used in:</strong> Volume knobs, brightness control, amplifier bias adjustment
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="res-img"><img src="img/res-rheostat.jpg" alt="Wirewound rheostat" loading="lazy"></div>
+        <h3 class="th-only">🔩 Rheostat — ปรับกระแส (2 ขา)</h3>
+        <h3 class="en-only">🔩 Rheostat — Current Control (2-terminal)</h3>
+        <p class="th-only">ต่อ <strong>2 ขา</strong> (ปลาย 1 ข้าง + ตัวปัด) ทำหน้าที่เป็น<strong>ความต้านทานปรับได้</strong> — ใช้ปรับ "กระแส" ในวงจร</p>
+        <p class="en-only">Uses <strong>2 terminals</strong> (one end + the wiper). Acts as an <strong>adjustable resistance</strong> to control the <strong>current</strong> in a circuit.</p>
+        <div class="info-box" style="margin-top:.75rem">
+          <span class="th-only">
+            <strong>เกร็ด:</strong> โพเทนชิโอมิเตอร์ต่อแค่ 2 ขา ก็เป็นรีโอสแตตได้ทันที — แบบกำลังสูงมักเป็นขดลวด<br>
+            <strong>ใช้งาน:</strong> หรี่ไฟ, ปรับความเร็วมอเตอร์/พัดลม, จำกัดกระแส
+          </span>
+          <span class="en-only">
+            <strong>Note:</strong> A potentiometer wired with just 2 terminals becomes a rheostat — high-power ones are wirewound<br>
+            <strong>Used in:</strong> Light dimming, motor/fan speed control, current limiting
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="res-img"><img src="img/res-trimmer.jpg" alt="Trimmer / preset potentiometer" loading="lazy"></div>
+        <h3 class="th-only">🔧 Trimmer / Preset — ปรับตั้งครั้งเดียว</h3>
+        <h3 class="en-only">🔧 Trimmer / Preset — Set-and-forget</h3>
+        <p class="th-only">VR ขนาด<strong>จิ๋วบนแผ่นวงจร</strong> ปรับด้วยไขควงเล็ก ตั้งค่าครั้งเดียวตอน calibrate แล้วไม่แตะอีก</p>
+        <p class="en-only">A <strong>tiny board-mounted</strong> variable resistor, adjusted with a small screwdriver — set once during calibration, then left alone.</p>
+        <div class="info-box" style="margin-top:.75rem">
+          <span class="th-only">
+            <strong>อ่านค่า:</strong> พิมพ์รหัส 3 หลัก เช่น <strong>103 = 10kΩ</strong>, 502 = 5kΩ<br>
+            <strong>ใช้งาน:</strong> ปรับ contrast จอ LCD, ตั้ง offset/bias, คาลิเบรตเซ็นเซอร์
+          </span>
+          <span class="en-only">
+            <strong>Marking:</strong> 3-digit code, e.g. <strong>103 = 10kΩ</strong>, 502 = 5kΩ<br>
+            <strong>Used in:</strong> LCD contrast, offset/bias trimming, sensor calibration
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="res-img"><img src="img/res-ntc.jpg" alt="NTC thermistor 5D-15" loading="lazy"></div>
+        <h3>🌡 Thermistor — NTC</h3>
+        <p class="th-only"><strong>NTC</strong> = Negative Temperature Coefficient<br>อุณหภูมิสูงขึ้น → R <strong>ลดลง</strong></p>
+        <p class="en-only"><strong>NTC</strong> = Negative Temperature Coefficient<br>Temperature rises → R <strong>decreases</strong></p>
+        <div class="info-box" style="margin-top:.75rem">
+          <span class="th-only">
+            <strong>ตัวอย่าง:</strong> 25°C = 10kΩ → 50°C ≈ 3kΩ → 100°C ≈ 0.5kΩ<br>
+            <strong>ใช้งาน:</strong> เซ็นเซอร์วัดอุณหภูมิ (DS18B20, NTC 10k), ป้องกัน inrush current ในแหล่งจ่ายไฟ
+          </span>
+          <span class="en-only">
+            <strong>Example:</strong> 25°C = 10kΩ → 50°C ≈ 3kΩ → 100°C ≈ 0.5kΩ<br>
+            <strong>Used in:</strong> Temperature sensors, inrush current protection in power supplies
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="res-img"><img src="img/res-ptc.jpg" alt="PTC thermistor" loading="lazy"></div>
+        <h3>🌡 Thermistor — PTC</h3>
+        <p class="th-only"><strong>PTC</strong> = Positive Temperature Coefficient<br>อุณหภูมิสูงขึ้น → R <strong>เพิ่มขึ้น</strong></p>
+        <p class="en-only"><strong>PTC</strong> = Positive Temperature Coefficient<br>Temperature rises → R <strong>increases</strong></p>
+        <div class="info-box" style="margin-top:.75rem">
+          <span class="th-only">
+            <strong>หลักการ:</strong> เมื่อร้อนเกิน threshold → R พุ่งสูงมาก → กระแสไหลน้อยลงเอง → วงจรเย็นลง → R กลับมาปกติ<br>
+            <strong>ใช้งาน:</strong> ฟิวส์รีเซตได้อัตโนมัติ (Polyfuse), ป้องกันวงจรร้อนเกิน
+          </span>
+          <span class="en-only">
+            <strong>Principle:</strong> When overheated → R spikes → current drops → circuit cools → R returns to normal<br>
+            <strong>Used in:</strong> Self-resetting fuses (Polyfuse), overcurrent protection
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="res-img"><img src="img/res-ldr.jpg" alt="Light dependent resistor (LDR)" loading="lazy"></div>
+        <h3>☀️ LDR (Light Dependent Resistor)</h3>
+        <p class="th-only">แสงมาก → R <strong>ลดลง</strong> &nbsp;|&nbsp; แสงน้อย / มืด → R <strong>เพิ่มขึ้น</strong></p>
+        <p class="en-only">Bright light → R <strong>decreases</strong> &nbsp;|&nbsp; Darkness → R <strong>increases</strong></p>
+        <div class="info-box" style="margin-top:.75rem">
+          <span class="th-only">
+            <strong>ตัวอย่าง:</strong> กลางแจ้ง ≈ 1kΩ → ในร่ม ≈ 10kΩ → มืดสนิท ≈ 1MΩ<br>
+            <strong>ใช้งาน:</strong> ไฟถนนอัตโนมัติ (เปิดเมื่อมืด), เซ็นเซอร์แสงใน Arduino, กล้องถ่ายรูป
+          </span>
+          <span class="en-only">
+            <strong>Example:</strong> Sunlight ≈ 1kΩ → Indoors ≈ 10kΩ → Complete darkness ≈ 1MΩ<br>
+            <strong>Used in:</strong> Automatic street lights, Arduino light sensors, camera exposure meters
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="res-img"><img src="img/res-varistor.jpg" alt="Varistor (MOV) 20D310K" loading="lazy"></div>
+        <h3>⚡ Varistor (VDR)</h3>
+        <p class="th-only"><strong>VDR</strong> = Voltage Dependent Resistor<br>ปกติ R สูงมาก → แรงดันเกิน threshold → R <strong>ลดฮวบ</strong> ดูดซับพลังงาน</p>
+        <p class="en-only"><strong>VDR</strong> = Voltage Dependent Resistor<br>Normally very high R → voltage exceeds threshold → R <strong>drops sharply</strong>, absorbing energy</p>
+        <div class="info-box" style="margin-top:.75rem">
+          <span class="th-only">
+            <strong>ตัวอย่าง:</strong> ปกติ R ≈ ∞ → แรงดันเกิน 270V (surge) → R ลดต่ำ → ดูดซับพลังงาน surge แทน<br>
+            <strong>ใช้งาน:</strong> ป้องกัน voltage spike จากฟ้าผ่าหรือสวิตช์ตัด, ใน surge protector และ power supply
+          </span>
+          <span class="en-only">
+            <strong>Example:</strong> Normal R ≈ ∞ → surge exceeds 270V → R drops → absorbs surge energy instead of the circuit<br>
+            <strong>Used in:</strong> Lightning/switch transient protection, surge protectors, power supply input stages
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">รหัสสี 4 แถบ (4-Band Color Code)</span><span class="en-only">4-Band Color Code</span></div>
+    <div class="card">
+      <table>
+        <tr>
+          <th><span class="th-only">สี</span><span class="en-only">Color</span></th>
+          <th><span class="th-only">แถบ 1 (เลขหน้า)</span><span class="en-only">Band 1 (1st digit)</span></th>
+          <th><span class="th-only">แถบ 2 (เลขหลัง)</span><span class="en-only">Band 2 (2nd digit)</span></th>
+          <th><span class="th-only">แถบ 3 (ตัวคูณ)</span><span class="en-only">Band 3 (Multiplier)</span></th>
+          <th><span class="th-only">แถบ 4 (ค่าผิดพลาด)</span><span class="en-only">Band 4 (Tolerance)</span></th>
+        </tr>
+        <tr><td><span class="color-strip" style="background:#111;"></span><span class="th-only">ดำ</span><span class="en-only">Black</span></td><td>0</td><td>0</td><td>×1</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#8B4513;"></span><span class="th-only">น้ำตาล</span><span class="en-only">Brown</span></td><td>1</td><td>1</td><td>×10</td><td>±1%</td></tr>
+        <tr><td><span class="color-strip" style="background:#f00;"></span><span class="th-only">แดง</span><span class="en-only">Red</span></td><td>2</td><td>2</td><td>×100</td><td>±2%</td></tr>
+        <tr><td><span class="color-strip" style="background:#ff7700;"></span><span class="th-only">ส้ม</span><span class="en-only">Orange</span></td><td>3</td><td>3</td><td>×1,000</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#ff0;border:1px solid #ccc;"></span><span class="th-only">เหลือง</span><span class="en-only">Yellow</span></td><td>4</td><td>4</td><td>×10,000</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#0a0;"></span><span class="th-only">เขียว</span><span class="en-only">Green</span></td><td>5</td><td>5</td><td>×100,000</td><td>±0.5%</td></tr>
+        <tr><td><span class="color-strip" style="background:#00f;"></span><span class="th-only">น้ำเงิน</span><span class="en-only">Blue</span></td><td>6</td><td>6</td><td>×1,000,000</td><td>±0.25%</td></tr>
+        <tr><td><span class="color-strip" style="background:#8b008b;"></span><span class="th-only">ม่วง</span><span class="en-only">Violet</span></td><td>7</td><td>7</td><td>—</td><td>±0.1%</td></tr>
+        <tr><td><span class="color-strip" style="background:#888;"></span><span class="th-only">เทา</span><span class="en-only">Gray</span></td><td>8</td><td>8</td><td>—</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#fff;border:1px solid #999;"></span><span class="th-only">ขาว</span><span class="en-only">White</span></td><td>9</td><td>9</td><td>—</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#d4af37;"></span><span class="th-only">ทอง</span><span class="en-only">Gold</span></td><td>—</td><td>—</td><td>×0.1</td><td>±5%</td></tr>
+        <tr><td><span class="color-strip" style="background:#aaa;"></span><span class="th-only">เงิน</span><span class="en-only">Silver</span></td><td>—</td><td>—</td><td>×0.01</td><td>±10%</td></tr>
+      </table>
+      <div class="info-box" style="margin-top:1rem;">
+        <span class="th-only"><strong>วิธีอ่าน 4 แถบ:</strong> ค่า = (แถบ1 × 10 + แถบ2) × ตัวคูณ ± ค่าผิดพลาด<br>
+        ตัวอย่าง: น้ำตาล-ดำ-แดง-ทอง = (1×10+0)×100 = 1,000 Ω = 1 kΩ ±5%</span>
+        <span class="en-only"><strong>How to read 4-band:</strong> Value = (Band1 × 10 + Band2) × Multiplier ± Tolerance<br>
+        Example: Brown-Black-Red-Gold = (1×10+0)×100 = 1,000 Ω = 1 kΩ ±5%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">รหัสสี 5 แถบ (5-Band Color Code)</span><span class="en-only">5-Band Color Code</span></div>
+    <div class="card">
+      <p class="th-only">แถบที่ 1-3 = ตัวเลข 3 หลัก, แถบที่ 4 = ตัวคูณ, แถบที่ 5 = ค่าผิดพลาด (นิยมใช้กับตัวต้านทานความเที่ยงสูง ±1% และ ±2%)</p>
+      <p class="en-only">Bands 1–3 = 3 significant digits, Band 4 = multiplier, Band 5 = tolerance (used with precision resistors ±1% and ±2%)</p>
+      <table>
+        <tr>
+          <th><span class="th-only">สี</span><span class="en-only">Color</span></th>
+          <th><span class="th-only">แถบ 1 (เลขที่ 1)</span><span class="en-only">Band 1 (1st digit)</span></th>
+          <th><span class="th-only">แถบ 2 (เลขที่ 2)</span><span class="en-only">Band 2 (2nd digit)</span></th>
+          <th><span class="th-only">แถบ 3 (เลขที่ 3)</span><span class="en-only">Band 3 (3rd digit)</span></th>
+          <th><span class="th-only">แถบ 4 (ตัวคูณ)</span><span class="en-only">Band 4 (Multiplier)</span></th>
+          <th><span class="th-only">แถบ 5 (ค่าผิดพลาด)</span><span class="en-only">Band 5 (Tolerance)</span></th>
+        </tr>
+        <tr><td><span class="color-strip" style="background:#111;"></span><span class="th-only">ดำ</span><span class="en-only">Black</span></td><td>0</td><td>0</td><td>0</td><td>×1</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#8B4513;"></span><span class="th-only">น้ำตาล</span><span class="en-only">Brown</span></td><td>1</td><td>1</td><td>1</td><td>×10</td><td>±1%</td></tr>
+        <tr><td><span class="color-strip" style="background:#f00;"></span><span class="th-only">แดง</span><span class="en-only">Red</span></td><td>2</td><td>2</td><td>2</td><td>×100</td><td>±2%</td></tr>
+        <tr><td><span class="color-strip" style="background:#ff7700;"></span><span class="th-only">ส้ม</span><span class="en-only">Orange</span></td><td>3</td><td>3</td><td>3</td><td>×1,000</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#ff0;border:1px solid #ccc;"></span><span class="th-only">เหลือง</span><span class="en-only">Yellow</span></td><td>4</td><td>4</td><td>4</td><td>×10,000</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#0a0;"></span><span class="th-only">เขียว</span><span class="en-only">Green</span></td><td>5</td><td>5</td><td>5</td><td>×100,000</td><td>±0.5%</td></tr>
+        <tr><td><span class="color-strip" style="background:#00f;"></span><span class="th-only">น้ำเงิน</span><span class="en-only">Blue</span></td><td>6</td><td>6</td><td>6</td><td>×1,000,000</td><td>±0.25%</td></tr>
+        <tr><td><span class="color-strip" style="background:#8b008b;"></span><span class="th-only">ม่วง</span><span class="en-only">Violet</span></td><td>7</td><td>7</td><td>7</td><td>—</td><td>±0.1%</td></tr>
+        <tr><td><span class="color-strip" style="background:#888;"></span><span class="th-only">เทา</span><span class="en-only">Gray</span></td><td>8</td><td>8</td><td>8</td><td>—</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#fff;border:1px solid #999;"></span><span class="th-only">ขาว</span><span class="en-only">White</span></td><td>9</td><td>9</td><td>9</td><td>—</td><td>—</td></tr>
+        <tr><td><span class="color-strip" style="background:#d4af37;"></span><span class="th-only">ทอง</span><span class="en-only">Gold</span></td><td>—</td><td>—</td><td>—</td><td>×0.1</td><td>±5%</td></tr>
+        <tr><td><span class="color-strip" style="background:#aaa;"></span><span class="th-only">เงิน</span><span class="en-only">Silver</span></td><td>—</td><td>—</td><td>—</td><td>×0.01</td><td>±10%</td></tr>
+      </table>
+      <div class="info-box" style="margin-top:1rem;">
+        <span class="th-only"><strong>วิธีอ่าน 5 แถบ:</strong> ค่า = (แถบ1×100 + แถบ2×10 + แถบ3) × ตัวคูณ ± ค่าผิดพลาด<br>
+        ตัวอย่าง: แดง-แดง-แดง-น้ำตาล-น้ำตาล = (222)×10 = 2,220 Ω = 2.22 kΩ ±1%</span>
+        <span class="en-only"><strong>How to read 5-band:</strong> Value = (Band1×100 + Band2×10 + Band3) × Multiplier ± Tolerance<br>
+        Example: Red-Red-Red-Brown-Brown = (222)×10 = 2,220 Ω = 2.22 kΩ ±1%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">วงจรตัวต้านทาน</span><span class="en-only">Resistor Circuits</span></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="th-only">วงจรอนุกรม (Series)</h3>
+        <h3 class="en-only">Series Circuit</h3>
+        <div class="formula-box"><div class="formula">R<sub>T</sub> = R₁ + R₂ + R₃ + ...</div></div>
+        <ul class="content-list th-only" style="margin-top:0.75rem;">
+          <li>กระแสเท่ากันทุกตัว: I<sub>T</sub> = I₁ = I₂ = I₃</li>
+          <li>แรงดันรวม: E<sub>T</sub> = E₁ + E₂ + E₃</li>
+          <li>ความต้านทานรวมมากกว่าทุกตัว</li>
+        </ul>
+        <ul class="content-list en-only" style="margin-top:0.75rem;">
+          <li>Current is equal in all: I<sub>T</sub> = I₁ = I₂ = I₃</li>
+          <li>Total voltage: E<sub>T</sub> = E₁ + E₂ + E₃</li>
+          <li>Total resistance is greater than any single resistor</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="th-only">วงจรขนาน (Parallel)</h3>
+        <h3 class="en-only">Parallel Circuit</h3>
+        <div class="formula-box"><div class="formula">1/R<sub>T</sub> = 1/R₁ + 1/R₂ + 1/R₃ + ...</div></div>
+        <ul class="content-list th-only" style="margin-top:0.75rem;">
+          <li>แรงดันเท่ากันทุกตัว: E<sub>T</sub> = E₁ = E₂ = E₃</li>
+          <li>กระแสรวม: I<sub>T</sub> = I₁ + I₂ + I₃</li>
+          <li>ความต้านทานรวมน้อยกว่าทุกตัว</li>
+        </ul>
+        <ul class="content-list en-only" style="margin-top:0.75rem;">
+          <li>Voltage is equal across all: E<sub>T</sub> = E₁ = E₂ = E₃</li>
+          <li>Total current: I<sub>T</sub> = I₁ + I₂ + I₃</li>
+          <li>Total resistance is less than any single resistor</li>
+        </ul>
+        <div class="info-box" style="margin-top:0.75rem;">
+          <span class="th-only">สูตรพิเศษ 2 ตัว: R<sub>T</sub> = (R₁ × R₂) / (R₁ + R₂)</span>
+          <span class="en-only">2-resistor shortcut: R<sub>T</sub> = (R₁ × R₂) / (R₁ + R₂)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">วงจรแบ่งแรงดัน (Voltage Divider)</span><span class="en-only">Voltage Divider</span></div>
+    <div class="card">
+      <div class="grid-2" style="align-items:center;gap:2rem">
+        <div style="text-align:center">
+          <svg viewBox="0 0 160 220" width="160" height="220" style="max-width:100%">
+            <!-- Vin label -->
+            <text x="80" y="18" text-anchor="middle" font-size="13" fill="var(--primary)" font-weight="bold">V<tspan font-size="10" dy="2">in</tspan></text>
+            <!-- Top wire -->
+            <line x1="80" y1="22" x2="80" y2="40" stroke="var(--text)" stroke-width="2"/>
+            <!-- R1 box -->
+            <rect x="55" y="40" width="50" height="36" rx="4" fill="none" stroke="var(--text)" stroke-width="2"/>
+            <text x="80" y="63" text-anchor="middle" font-size="13" fill="var(--text)">R₁</text>
+            <!-- Middle wire + Vout tap -->
+            <line x1="80" y1="76" x2="80" y2="104" stroke="var(--text)" stroke-width="2"/>
+            <circle cx="80" cy="104" r="4" fill="var(--primary)"/>
+            <line x1="80" y1="104" x2="130" y2="104" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <text x="135" y="108" font-size="12" fill="var(--primary)" font-weight="bold">V<tspan font-size="9" dy="2">out</tspan></text>
+            <!-- R2 box -->
+            <line x1="80" y1="104" x2="80" y2="120" stroke="var(--text)" stroke-width="2"/>
+            <rect x="55" y="120" width="50" height="36" rx="4" fill="none" stroke="var(--text)" stroke-width="2"/>
+            <text x="80" y="143" text-anchor="middle" font-size="13" fill="var(--text)">R₂</text>
+            <!-- Bottom wire to GND -->
+            <line x1="80" y1="156" x2="80" y2="178" stroke="var(--text)" stroke-width="2"/>
+            <!-- GND symbol -->
+            <line x1="58" y1="178" x2="102" y2="178" stroke="var(--text)" stroke-width="2.5"/>
+            <line x1="65" y1="185" x2="95" y2="185" stroke="var(--text)" stroke-width="2"/>
+            <line x1="72" y1="192" x2="88" y2="192" stroke="var(--text)" stroke-width="1.5"/>
+            <text x="80" y="210" text-anchor="middle" font-size="11" fill="var(--text-light)">GND</text>
+          </svg>
+        </div>
+        <div>
+          <div class="formula-box">
+            <div class="formula" style="font-size:1.1rem">
+              V<sub>out</sub> = V<sub>in</sub> × R₂ / (R₁ + R₂)
+            </div>
+          </div>
+          <ul class="content-list th-only" style="margin-top:1rem">
+            <li>R₁ และ R₂ ต่ออนุกรมกัน กระแสเดียวกันไหลผ่านทั้งคู่</li>
+            <li>V<sub>out</sub> วัดคร่อม R₂ เท่านั้น</li>
+            <li>ยิ่ง R₂ มาก → V<sub>out</sub> ยิ่งสูง</li>
+          </ul>
+          <ul class="content-list en-only" style="margin-top:1rem">
+            <li>R₁ and R₂ are in series — same current flows through both</li>
+            <li>V<sub>out</sub> is measured across R₂ only</li>
+            <li>Larger R₂ → higher V<sub>out</sub></li>
+          </ul>
+          <div class="info-box" style="margin-top:1rem">
+            <span class="th-only">
+              <strong>ตัวอย่าง:</strong> V<sub>in</sub> = 5 V, R₁ = 10 kΩ, R₂ = 10 kΩ<br>
+              V<sub>out</sub> = 5 × 10/(10+10) = <strong>2.5 V</strong>
+            </span>
+            <span class="en-only">
+              <strong>Example:</strong> V<sub>in</sub> = 5 V, R₁ = 10 kΩ, R₂ = 10 kΩ<br>
+              V<sub>out</sub> = 5 × 10/(10+10) = <strong>2.5 V</strong>
+            </span>
+          </div>
+          <div style="margin-top:1rem">
+            <p class="th-only" style="font-weight:600;margin-bottom:.5rem;">ใช้ทำอะไร?</p>
+            <p class="en-only" style="font-weight:600;margin-bottom:.5rem;">Common uses</p>
+            <ul class="content-list th-only">
+              <li>ลดแรงดัน เช่น 5V → 2.5V ก่อนป้อนเข้า input ของไมโครคอนโทรลเลอร์</li>
+              <li>อ่านค่าเซ็นเซอร์แบบ resistive เช่น LDR (แสง), NTC (อุณหภูมิ)</li>
+              <li>สร้างจุดอ้างอิงแรงดัน (Reference voltage) ในวงจรขยาย</li>
+            </ul>
+            <ul class="content-list en-only">
+              <li>Step down voltage, e.g. 5V → 2.5V before a microcontroller input</li>
+              <li>Read resistive sensors such as LDR (light) or NTC thermistor (temperature)</li>
+              <li>Set a reference voltage in amplifier circuits</li>
+            </ul>
+          </div>
+          <div class="warn-box th-only" style="margin-top:1rem">
+            <strong>ข้อจำกัด:</strong><br>
+            • ใช้ได้ดีเฉพาะกับโหลดที่มี impedance สูง (กินกระแสน้อย) เท่านั้น<br>
+            • ถ้าโหลดดูดกระแสมาก V<sub>out</sub> จะต่ำกว่าที่คำนวณ เรียกว่า <strong>Loading Effect</strong><br>
+            • ถ้าต้องการจ่ายกระแสให้โหลดได้มาก ควรใช้ <strong>LDO Voltage Regulator</strong> แทน
+          </div>
+          <div class="warn-box en-only" style="margin-top:1rem">
+            <strong>Limitations:</strong><br>
+            • Works well only with high-impedance loads (low current draw)<br>
+            • A heavy load pulls V<sub>out</sub> below the calculated value — called <strong>Loading Effect</strong><br>
+            • For loads that need more current, use an <strong>LDO Voltage Regulator</strong> instead
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">กำลังไฟฟ้าสูงสุด (Power Rating)</span><span class="en-only">Power Rating</span></div>
+    <div class="card">
+      <p class="th-only">ตัวต้านทานแต่ละตัวมีกำลังสูงสุดที่รับได้ ถ้ากำลังที่เกิดขึ้นจริงเกินค่านี้ ตัวต้านทานจะร้อนและไหม้</p>
+      <p class="en-only">Each resistor has a maximum power rating. Exceeding it causes overheating and burnout.</p>
+      <div class="formula-box" style="margin-top:1rem">
+        <div class="formula">P = I² × R &nbsp;=&nbsp; V² / R &nbsp;=&nbsp; V × I</div>
+      </div>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="th-only">กำลังสูงสุด</span><span class="en-only">Rating</span></th>
+              <th><span class="th-only">ขนาดตัวถัง</span><span class="en-only">Package Size</span></th>
+              <th><span class="th-only">การใช้งานทั่วไป</span><span class="en-only">Typical Use</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1/8 W</strong></td>
+              <td><span class="th-only">เล็กมาก</span><span class="en-only">Very small</span></td>
+              <td><span class="th-only">วงจรสัญญาณ, logic level</span><span class="en-only">Signal circuits, logic level</span></td>
+            </tr>
+            <tr>
+              <td><strong>1/4 W</strong></td>
+              <td><span class="th-only">เล็ก (พบบ่อยที่สุด)</span><span class="en-only">Small (most common)</span></td>
+              <td><span class="th-only">ทั่วไป, Arduino, breadboard</span><span class="en-only">General use, Arduino, breadboard</span></td>
+            </tr>
+            <tr>
+              <td><strong>1/2 W</strong></td>
+              <td><span class="th-only">กลาง</span><span class="en-only">Medium</span></td>
+              <td><span class="th-only">วงจรกระแสปานกลาง</span><span class="en-only">Medium-current circuits</span></td>
+            </tr>
+            <tr>
+              <td><strong>1 W</strong></td>
+              <td><span class="th-only">ใหญ่</span><span class="en-only">Large</span></td>
+              <td><span class="th-only">วงจรกำลัง, LED driver</span><span class="en-only">Power circuits, LED driver</span></td>
+            </tr>
+            <tr>
+              <td><strong>2 W+</strong></td>
+              <td><span class="th-only">ใหญ่มาก / Wirewound</span><span class="en-only">Very large / Wirewound</span></td>
+              <td><span class="th-only">วงจรกำลังสูง, power supply</span><span class="en-only">High-power circuits, power supply</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box" style="margin-top:1rem">
+        <span class="th-only">
+          <strong>กฎปลอดภัย:</strong> เลือก Rating ≥ 2 × P<sub>คำนวณ</sub> เสมอ<br>
+          ตัวอย่าง: I = 20 mA, R = 330 Ω → P = (0.02)² × 330 = <strong>0.132 W</strong> → ใช้ 1/2 W ขึ้นไป
+        </span>
+        <span class="en-only">
+          <strong>Safety rule:</strong> Always choose Rating ≥ 2 × P<sub>calculated</sub><br>
+          Example: I = 20 mA, R = 330 Ω → P = (0.02)² × 330 = <strong>0.132 W</strong> → use ½ W or higher
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">ค่ามาตรฐาน E12 / E24</span><span class="en-only">E12 / E24 Standard Values</span></div>
+    <div class="card">
+      <p class="th-only">ตัวต้านทานที่ขายในท้องตลาดไม่ได้มีค่าเลขกลมๆ เพราะถูกกำหนดโดยมาตรฐาน <strong>EIA E-series</strong> ที่แบ่งค่าในแต่ละทศวรรษ (decade) ให้มีระยะห่างใกล้เคียงกันในสเกล log</p>
+      <p class="en-only">Resistors don't come in round numbers — they follow the <strong>EIA E-series</strong> standard, which spaces values evenly on a logarithmic scale within each decade.</p>
+      <div class="grid-2" style="margin-top:1rem;gap:1rem">
+        <div>
+          <h3 style="color:var(--primary);margin-bottom:.75rem">E12 <span style="font-size:.85rem;font-weight:400;color:var(--text-light)"><span class="th-only">(12 ค่าต่อทศวรรษ, ±10%)</span><span class="en-only">(12 values/decade, ±10%)</span></span></h3>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.0</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.2</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.5</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.8</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">2.2</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">2.7</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">3.3</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">3.9</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">4.7</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">5.6</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">6.8</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">8.2</span>
+          </div>
+          <p class="th-only" style="font-size:.82rem;color:var(--text-light);margin-top:.6rem">คูณด้วย 10<sup>n</sup> ได้ทุกช่วง เช่น 1.0 Ω, 10 Ω, 100 Ω, 1 kΩ, 10 kΩ ...</p>
+          <p class="en-only" style="font-size:.82rem;color:var(--text-light);margin-top:.6rem">Multiply by 10<sup>n</sup> for every decade: 1.0 Ω, 10 Ω, 100 Ω, 1 kΩ, 10 kΩ ...</p>
+        </div>
+        <div>
+          <h3 style="color:var(--primary);margin-bottom:.75rem">E24 <span style="font-size:.85rem;font-weight:400;color:var(--text-light)"><span class="th-only">(24 ค่าต่อทศวรรษ, ±5%)</span><span class="en-only">(24 values/decade, ±5%)</span></span></h3>
+          <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.0</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.1</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.2</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.3</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.5</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.6</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">1.8</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">2.0</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">2.2</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">2.4</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">2.7</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">3.0</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">3.3</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">3.6</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">3.9</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">4.3</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">4.7</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">5.1</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">5.6</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">6.2</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">6.8</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">7.5</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">8.2</span>
+            <span style="background:var(--bg);border:1px solid var(--border);border-radius:.35rem;padding:.2rem .55rem;font-family:monospace;font-size:.9rem">9.1</span>
+          </div>
+          <p class="th-only" style="font-size:.82rem;color:var(--text-light);margin-top:.6rem">ค่าละเอียดกว่า E12 เหมาะกับงานที่ต้องการความแม่นยำสูงขึ้น</p>
+          <p class="en-only" style="font-size:.82rem;color:var(--text-light);margin-top:.6rem">Finer steps than E12 — used when greater precision is needed.</p>
+        </div>
+      </div>
+      <div class="info-box" style="margin-top:1rem">
+        <span class="th-only"><strong>ทำไมไม่มี 300 Ω?</strong> เพราะ 300 ไม่อยู่ในชุด E series — ค่าที่ใกล้ที่สุดคือ <strong>330 Ω</strong> (E12/E24) ซึ่งเป็นเหตุผลที่ใช้ 330 Ω ต่อ LED แทน 300 Ω</span>
+        <span class="en-only"><strong>Why no 300 Ω?</strong> Because 300 is not in the E-series — the nearest standard value is <strong>330 Ω</strong> (E12/E24), which is why 330 Ω is used for LED current limiting instead of 300 Ω.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<footer><strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong><strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong></footer>
+<script>const CURRENT_PAGE='resistor';</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

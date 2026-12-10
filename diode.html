@@ -1,0 +1,1060 @@
+﻿<!DOCTYPE html>
+<html lang="th" data-title-th="ไดโอด | สื่อการเรียนการสอน" data-title-en="Diode | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ไดโอด | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.dtype-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin-top:1rem; }
+.dtype { border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:var(--radius); background:var(--card); padding:.9rem 1rem; }
+.dtype h4 { margin:0 0 .15rem; font-size:1.02rem; display:flex; align-items:center; gap:.4rem; }
+.dtype .dt-sub { font-size:.78rem; color:var(--text-light); margin-bottom:.55rem; }
+.dtype .dt-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.55rem; }
+.dtype .dt-tag { font-size:.72rem; font-weight:600; padding:.12rem .5rem; border-radius:99px; background:var(--bg); border:1px solid var(--border); color:var(--text); }
+.dtype p { margin:.35rem 0; font-size:.86rem; line-height:1.55; }
+.dtype .dt-use { font-size:.82rem; color:var(--text-light); border-top:1px dashed var(--border); padding-top:.45rem; margin-top:.55rem; }
+/* image slot — placeholder until a real photo is dropped in */
+.dtype .dt-img { display:flex; align-items:center; justify-content:center; width:100%; height:120px; margin-bottom:.7rem; border-radius:10px; background:#fff; border:1px solid var(--border); overflow:hidden; }
+.dtype .dt-img img { display:block; width:100%; height:100%; object-fit:contain; padding:6px; }
+.dtype .dt-img.empty { border-style:dashed; border-color:var(--border); background:var(--bg); color:var(--text-light); text-align:center; font-size:.8rem; line-height:1.4; }
+.dtype-c1 { border-left-color:#2563eb; } .dtype-c2 { border-left-color:#ef4444; }
+.dtype-c3 { border-left-color:#f59e0b; } .dtype-c4 { border-left-color:#10b981; }
+.dtype-c5 { border-left-color:#8b5cf6; } .dtype-c6 { border-left-color:#06b6d4; }
+.dtype-c7 { border-left-color:#f97316; } .dtype-c8 { border-left-color:#e11d48; }
+
+/* Interactive rectifier lab */
+.rl-wrap { display:grid; grid-template-columns:1fr 285px; gap:1.25rem; align-items:start; }
+@media (max-width:860px){ .rl-wrap{ grid-template-columns:1fr; } }
+.rl-diagram { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:.5rem .75rem; margin-bottom:.7rem; }
+.rl-diagram svg { display:block; margin:0 auto; max-width:340px; width:100%; height:auto; }
+.rl-screen { width:100%; height:auto; display:block; border-radius:12px; background:#0b1220; border:1px solid var(--border); }
+.rl-panel { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:.9rem 1rem; }
+.rl-ctrl { margin-bottom:.9rem; }
+.rl-ctrl-row { display:flex; justify-content:space-between; align-items:center; font-size:.84rem; font-weight:600; margin-bottom:.25rem; }
+.rl-ctrl-row span { color:var(--primary); font-size:.9rem; }
+.rl-ctrl input[type=range] { width:100%; cursor:pointer; accent-color:var(--primary); }
+.rl-ctrl select { width:100%; padding:.42rem .5rem; font-size:.84rem; font-weight:600; font-family:inherit; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:8px; cursor:pointer; }
+.rl-seg { display:flex; gap:.4rem; }
+.rl-seg button { flex:1; padding:.4rem .3rem; font-size:.82rem; font-weight:600; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:8px; cursor:pointer; font-family:inherit; }
+.rl-seg button.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+.rl-badge { text-align:center; font-weight:800; font-size:.94rem; padding:.5rem; border-radius:10px; margin:1rem 0 .6rem; color:#fff; background:var(--primary); }
+.rl-readout { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; }
+.rl-rb { background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:.45rem .6rem; text-align:center; }
+.rl-rlab { font-size:.72rem; color:var(--text-light); margin-bottom:.12rem; }
+.rl-rval { font-size:1rem; font-weight:700; color:var(--text); }
+.rl-legend { display:flex; flex-wrap:wrap; gap:.8rem 1rem; justify-content:center; margin-top:.6rem; font-size:.8rem; color:var(--text-light); }
+.rl-legend span { display:inline-flex; align-items:center; gap:.35rem; }
+.rl-legend i { width:18px; height:3px; border-radius:2px; display:inline-block; }
+.rl-speedrow { display:flex; justify-content:flex-end; margin-bottom:.4rem; }
+.rl-speedrow .rl-seg button { flex:0 0 auto; padding:.28rem .6rem; font-size:.78rem; }
+.rl-math { margin-top:.7rem; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:.6rem .8rem; font-size:.84rem; }
+.rl-math-title { font-weight:700; color:var(--primary); margin-bottom:.35rem; font-size:.82rem; }
+.rl-math-line { font-family:ui-monospace,Consolas,monospace; padding:.12rem 0; color:var(--text); overflow-x:auto; white-space:nowrap; }
+.rl-math-line b { color:var(--primary); }
+.rl-math-line span { color:var(--text-light); font-size:.78rem; }
+.rl-math-warn { color:#dc2626; font-weight:600; }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">💡</div>
+    <div>
+      <h1 class="th-only">ไดโอด (Diode)</h1>
+      <h1 class="en-only">Diode</h1>
+      <p class="th-only">PN Junction • LED • Zener Diode • การอ่านขั้ว Anode/Cathode</p>
+      <p class="en-only">PN Junction • LED • Zener Diode • Anode/Cathode polarity</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">วัตถุประสงค์การเรียนรู้</span><span class="en-only">Learning Objectives</span></div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li>อธิบายโครงสร้าง PN Junction และการนำกระแสทางเดียวของไดโอดได้</li>
+        <li>บอกความแตกต่างระหว่างไบแอสตรง (Forward) และไบแอสกลับ (Reverse) ได้</li>
+        <li>อ่านกราฟคุณลักษณะ I-V และบอกแรงดันตก V<sub>f</sub> ได้</li>
+        <li>บอกชนิดของไดโอด (Rectifier / LED / Zener / Schottky) และการใช้งานได้</li>
+        <li>อ่านขั้ว Anode/Cathode และตรวจสอบไดโอดด้วยมัลติมิเตอร์ได้</li>
+        <li>อธิบายวงจรเรียงกระแสครึ่งคลื่นและเต็มคลื่นได้</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li>Explain the PN junction structure and a diode's one-way conduction</li>
+        <li>Distinguish forward bias from reverse bias</li>
+        <li>Read the I-V characteristic curve and identify the forward voltage V<sub>f</sub></li>
+        <li>Identify diode types (Rectifier / LED / Zener / Schottky) and their uses</li>
+        <li>Read Anode/Cathode polarity and test a diode with a multimeter</li>
+        <li>Explain half-wave and full-wave rectifier circuits</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">ไดโอดคืออะไร</span><span class="en-only">What is a Diode?</span></div>
+    <div class="card">
+      <p class="th-only">ไดโอดเป็นอุปกรณ์สารกึ่งตัวนำที่ยอมให้กระแสไฟฟ้าไหลผ่านได้ทางเดียว ประกอบด้วยสารกึ่งตัวนำชนิด P และชนิด N ต่อกัน เรียกว่า <strong>PN Junction</strong></p>
+      <p class="en-only">A diode is a semiconductor device that allows current to flow in only one direction. It is made by joining P-type and N-type semiconductors, forming a <strong>PN Junction</strong>.</p>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="th-only">ขั้ว</span><span class="en-only">Terminal</span></th>
+              <th><span class="th-only">สัญลักษณ์</span><span class="en-only">Symbol</span></th>
+              <th><span class="th-only">คำอธิบาย</span><span class="en-only">Description</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anode (A)</strong></td>
+              <td>+</td>
+              <td><span class="th-only">ขั้วบวก — กระแสไหลเข้า</span><span class="en-only">Positive terminal — current flows in</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cathode (K)</strong></td>
+              <td>−</td>
+              <td><span class="th-only">ขั้วลบ — กระแสไหลออก</span><span class="en-only">Negative terminal — current flows out</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">สัญลักษณ์และการต่อวงจร</span><span class="en-only">Symbol &amp; Circuit Connection</span></div>
+    <div class="card" style="text-align:center">
+      <svg viewBox="0 0 300 120" width="300" height="120" style="max-width:100%">
+        <!-- Anode wire -->
+        <line x1="30" y1="60" x2="100" y2="60" stroke="var(--text)" stroke-width="2.5"/>
+        <!-- Triangle (diode body) -->
+        <polygon points="100,30 100,90 160,60" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"/>
+        <!-- Cathode bar -->
+        <line x1="160" y1="30" x2="160" y2="90" stroke="var(--text)" stroke-width="3"/>
+        <!-- Cathode wire -->
+        <line x1="160" y1="60" x2="240" y2="60" stroke="var(--text)" stroke-width="2.5"/>
+        <!-- Labels -->
+        <text x="55" y="50" text-anchor="middle" font-size="13" fill="var(--text-light)">A</text>
+        <text x="210" y="50" text-anchor="middle" font-size="13" fill="var(--text-light)">K</text>
+        <text x="55" y="80" text-anchor="middle" font-size="11" fill="var(--text-light)">Anode</text>
+        <text x="210" y="80" text-anchor="middle" font-size="11" fill="var(--text-light)">Cathode</text>
+        <!-- Current direction arrow -->
+        <text x="150" y="110" text-anchor="middle" font-size="11" fill="var(--primary)">
+          <tspan class="th-only">← กระแสไหล →</tspan>
+        </text>
+        <text x="150" y="110" text-anchor="middle" font-size="11" fill="var(--primary)">
+          <tspan class="en-only">← current flows →</tspan>
+        </text>
+      </svg>
+      <p style="margin-top:.5rem;font-size:.85rem;color:var(--text-light)">
+        <span class="th-only">กระแสไหลจาก Anode → Cathode (Forward Bias)</span>
+        <span class="en-only">Current flows from Anode → Cathode (Forward Bias)</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">การไบแอส (Biasing)</span><span class="en-only">Biasing</span></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="color:var(--primary)"><span class="th-only">Forward Bias (ไบแอสตรง)</span><span class="en-only">Forward Bias</span></h3>
+        <p class="th-only">ต่อ Anode กับขั้วบวก, Cathode กับขั้วลบ → ไดโอดนำไฟฟ้า กระแสไหลผ่านได้ แรงดันตก (V<sub>f</sub>) ประมาณ 0.6–0.7 V สำหรับไดโอดซิลิกอน</p>
+        <p class="en-only">Connect Anode to +, Cathode to − → diode conducts. Forward voltage drop (V<sub>f</sub>) ≈ 0.6–0.7 V for silicon diodes.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:#ef4444"><span class="th-only">Reverse Bias (ไบแอสกลับ)</span><span class="en-only">Reverse Bias</span></h3>
+        <p class="th-only">ต่อ Anode กับขั้วลบ, Cathode กับขั้วบวก → ไดโอดไม่นำไฟฟ้า กระแสไม่ไหล (ยกเว้นกระแสรั่วเล็กน้อย)</p>
+        <p class="en-only">Connect Anode to −, Cathode to + → diode blocks current (only a tiny leakage current flows).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">กราฟคุณลักษณะ I-V (I-V Characteristic)</span><span class="en-only">I-V Characteristic Curve</span></div>
+    <div class="card" style="text-align:center">
+      <p class="th-only" style="text-align:left;margin-bottom:1rem">กราฟแสดงความสัมพันธ์ระหว่างแรงดัน (V) และกระแส (I) ของไดโอด แบ่งเป็น 3 ช่วงหลัก</p>
+      <p class="en-only" style="text-align:left;margin-bottom:1rem">The I-V curve shows the relationship between voltage (V) and current (I) across three key regions.</p>
+      <svg viewBox="0 0 420 300" width="420" height="300" style="max-width:100%;overflow:visible">
+        <!-- Grid lines -->
+        <line x1="160" y1="20" x2="160" y2="260" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="60" y1="160" x2="400" y2="160" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- Axes -->
+        <line x1="160" y1="260" x2="160" y2="15" stroke="var(--text)" stroke-width="2"/>
+        <line x1="55" y1="160" x2="405" y2="160" stroke="var(--text)" stroke-width="2"/>
+        <!-- Axis arrows -->
+        <polygon points="160,10 155,22 165,22" fill="var(--text)"/>
+        <polygon points="410,160 398,155 398,165" fill="var(--text)"/>
+        <!-- Axis labels -->
+        <text x="415" y="165" font-size="13" fill="var(--text)" font-weight="bold">V</text>
+        <text x="165" y="10" font-size="13" fill="var(--text)" font-weight="bold">I</text>
+        <!-- Origin label -->
+        <text x="148" y="174" font-size="11" fill="var(--text-light)">0</text>
+        <!-- Forward region: exponential curve from (160,160) rising steeply -->
+        <path d="M160,160 C185,158 215,150 230,130 C245,110 255,80 265,50 C270,35 274,24 276,20"
+              fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+        <!-- Knee point marker -->
+        <circle cx="230" cy="130" r="4" fill="var(--primary)"/>
+        <!-- Reverse leakage: nearly flat small negative current -->
+        <path d="M160,160 C140,161 100,162 70,163"
+              fill="none" stroke="#f97316" stroke-width="2.5"/>
+        <!-- Breakdown region: steep drop at breakdown voltage -->
+        <path d="M70,163 C68,163 66,170 65,185 C64,200 63,230 62,255"
+              fill="none" stroke="#ef4444" stroke-width="2.5"/>
+        <!-- Breakdown voltage marker -->
+        <circle cx="65" cy="185" r="4" fill="#ef4444"/>
+        <!-- V_f label -->
+        <line x1="230" y1="130" x2="230" y2="160" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="218" y="175" font-size="11" fill="var(--primary)">V<tspan font-size="9" dy="2">f</tspan></text>
+        <!-- V_BR label -->
+        <line x1="65" y1="163" x2="65" y2="160" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="30" y="175" font-size="11" fill="#ef4444">V<tspan font-size="9" dy="2">BR</tspan></text>
+        <!-- Region labels TH -->
+        <text x="282" y="60" font-size="11" fill="var(--primary)" class="th-only">Forward</text>
+        <text x="282" y="73" font-size="11" fill="var(--primary)" class="th-only">Region</text>
+        <text x="90" y="148" font-size="11" fill="#f97316" class="th-only">กระแสรั่ว</text>
+        <text x="15" y="240" font-size="11" fill="#ef4444" class="th-only">Breakdown</text>
+        <!-- Region labels EN -->
+        <text x="282" y="60" font-size="11" fill="var(--primary)" class="en-only">Forward</text>
+        <text x="282" y="73" font-size="11" fill="var(--primary)" class="en-only">Region</text>
+        <text x="82" y="148" font-size="11" fill="#f97316" class="en-only">Leakage</text>
+        <text x="15" y="240" font-size="11" fill="#ef4444" class="en-only">Breakdown</text>
+      </svg>
+      <div class="grid-3" style="margin-top:1.25rem;text-align:left;gap:.75rem">
+        <div style="background:var(--bg);border-radius:.5rem;padding:.75rem;border-left:3px solid var(--primary)">
+          <strong style="color:var(--primary)" class="th-only">Forward Region</strong>
+          <strong style="color:var(--primary)" class="en-only">Forward Region</strong>
+          <p class="th-only" style="font-size:.85rem;margin-top:.35rem">เมื่อ V &gt; V<sub>f</sub> (~0.7 V) กระแสไหลพุ่งขึ้นอย่างรวดเร็ว ไดโอดนำไฟฟ้า</p>
+          <p class="en-only" style="font-size:.85rem;margin-top:.35rem">When V &gt; V<sub>f</sub> (~0.7 V), current rises sharply — diode conducts.</p>
+        </div>
+        <div style="background:var(--bg);border-radius:.5rem;padding:.75rem;border-left:3px solid #f97316">
+          <strong style="color:#f97316" class="th-only">Reverse Region</strong>
+          <strong style="color:#f97316" class="en-only">Reverse Region</strong>
+          <p class="th-only" style="font-size:.85rem;margin-top:.35rem">กระแสรั่ว (I<sub>R</sub>) น้อยมาก ระดับ µA ไดโอดแทบไม่นำไฟฟ้า</p>
+          <p class="en-only" style="font-size:.85rem;margin-top:.35rem">Very small leakage current (µA level) — diode barely conducts.</p>
+        </div>
+        <div style="background:var(--bg);border-radius:.5rem;padding:.75rem;border-left:3px solid #ef4444">
+          <strong style="color:#ef4444">Breakdown</strong>
+          <p class="th-only" style="font-size:.85rem;margin-top:.35rem">เมื่อ Reverse Voltage เกิน V<sub>BR</sub> กระแสทะลักกลับ (ทำลายไดโอดทั่วไป แต่ Zener ออกแบบมาใช้ตรงนี้)</p>
+          <p class="en-only" style="font-size:.85rem;margin-top:.35rem">When reverse voltage exceeds V<sub>BR</sub>, current surges back. Destroys normal diodes — but Zener diodes are designed for this region.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">คุณสมบัติและชนิด</span><span class="en-only">Properties &amp; Types</span></div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <ul class="content-list th-only">
+            <li>ยอมให้กระแสไหล<strong>ทางเดียว</strong> (Forward) และกั้นทางกลับ (Reverse)</li>
+            <li>มีแรงดันตกคร่อมขณะนำกระแส (V<sub>f</sub>) — ซิลิคอน ~0.7 V, ชอตต์กี ~0.3 V</li>
+            <li>มีขั้ว: <strong>Anode (+)</strong> และ <strong>Cathode (−)</strong> — ต่อกลับขั้วจะไม่ทำงาน</li>
+            <li>ใช้แปลงไฟ (Rectify), ป้องกันกลับขั้ว, ควบคุมแรงดัน, แสดงผล</li>
+          </ul>
+          <ul class="content-list en-only">
+            <li>Allows current in <strong>one direction</strong> (forward), blocks the reverse</li>
+            <li>Has a forward voltage drop (V<sub>f</sub>) — silicon ~0.7 V, Schottky ~0.3 V</li>
+            <li>Polarized: <strong>Anode (+)</strong> and <strong>Cathode (−)</strong> — reversed = no conduction</li>
+            <li>Used for rectifying, reverse-polarity protection, voltage regulation, indication</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <span class="th-only"><strong>💡 จุดสังเกตสำคัญ</strong><br>
+          เลือกไดโอดให้ดู 3 อย่าง:<br>
+          ① <strong>กระแสสูงสุด</strong> (I<sub>F</sub>) ต้องมากกว่ากระแสในวงจร<br>
+          ② <strong>แรงดันทนกลับ</strong> (V<sub>R</sub> / PIV) ต้องสูงกว่าแรงดันที่กั้น<br>
+          ③ <strong>แรงดันตก V<sub>f</sub></strong> — ยิ่งต่ำยิ่งสูญเสียน้อย</span>
+          <span class="en-only"><strong>💡 Key things to check</strong><br>
+          Pick a diode by 3 ratings:<br>
+          ① <strong>Max current</strong> (I<sub>F</sub>) must exceed the circuit current<br>
+          ② <strong>Reverse voltage</strong> (V<sub>R</sub> / PIV) must exceed the blocked voltage<br>
+          ③ <strong>Forward drop V<sub>f</sub></strong> — lower means less loss</span>
+        </div>
+      </div>
+
+      <!-- per-type cards (img/dio-*.jpg) -->
+      <div class="dtype-grid">
+
+        <div class="dtype dtype-c1">
+          <div class="dt-img"><img src="img/dio-rectifier.jpg" alt="Rectifier diode 1N400x" loading="lazy"></div>
+          <h4>⚡ <span class="th-only">ไดโอดเรียงกระแส</span><span class="en-only">Rectifier</span></h4>
+          <div class="dt-sub">1N4001 – 1N4007</div>
+          <div class="dt-tags">
+            <span class="dt-tag">V<sub>f</sub> ~0.7 V</span>
+            <span class="dt-tag"><span class="th-only">ความถี่ต่ำ</span><span class="en-only">Low freq</span></span>
+          </div>
+          <p class="th-only">ไดโอดซิลิคอนสำหรับ <strong>แปลงไฟ AC → DC</strong> ทนกระแส/แรงดันสูง แต่ตอบสนองช้า เหมาะกับความถี่ต่ำ (50–60 Hz) — เบอร์ยอดนิยมคือซีรีส์ 1N400x</p>
+          <p class="en-only">Silicon diode for <strong>AC → DC rectification</strong>, with high current/voltage ratings but slow switching — best at low frequency (50–60 Hz). The 1N400x series is the classic choice.</p>
+          <div class="dt-use"><span class="th-only">🔧 ใช้: แหล่งจ่ายไฟ, ป้องกันต่อกลับขั้ว</span><span class="en-only">🔧 Use: power supplies, reverse-polarity protection</span></div>
+        </div>
+
+        <div class="dtype dtype-c2">
+          <div class="dt-img"><img src="img/dio-led.jpg" alt="Red LED 5mm" loading="lazy"></div>
+          <h4>💡 <span class="th-only">แอลอีดี</span><span class="en-only">LED</span></h4>
+          <div class="dt-sub">Light Emitting Diode</div>
+          <div class="dt-tags">
+            <span class="dt-tag">V<sub>f</sub> 1.8–3.3 V</span>
+            <span class="dt-tag">I<sub>f</sub> ~10–20 mA</span>
+          </div>
+          <p class="th-only"><strong>เปล่งแสง</strong>เมื่อมีกระแสไหลทาง forward — แรงดันตกขึ้นกับสี (แดงต่ำ, น้ำเงิน/ขาวสูง) <strong>ต้องต่อตัวต้านทานอนุกรมเสมอ</strong> เพื่อจำกัดกระแส</p>
+          <p class="en-only"><strong>Emits light</strong> when forward current flows — V<sub>f</sub> depends on color (red low, blue/white high). <strong>Always needs a series resistor</strong> to limit current.</p>
+          <div class="dt-use"><span class="th-only">🔧 ใช้: ไฟแสดงสถานะ, จอแสดงผล, ไฟส่องสว่าง</span><span class="en-only">🔧 Use: indicators, displays, lighting</span></div>
+        </div>
+
+        <div class="dtype dtype-c3">
+          <div class="dt-img"><img src="img/dio-zener.jpg" alt="Zener diode (glass body)" loading="lazy"></div>
+          <h4>🛡️ <span class="th-only">ซีเนอร์</span><span class="en-only">Zener</span></h4>
+          <div class="dt-sub">Zener Diode</div>
+          <div class="dt-tags">
+            <span class="dt-tag"><span class="th-only">ทำงาน reverse</span><span class="en-only">Reverse bias</span></span>
+            <span class="dt-tag">V<sub>z</sub> คงที่</span>
+          </div>
+          <p class="th-only">ออกแบบให้ทำงานใน <strong>reverse bias</strong> ที่แรงดันพังทลายคงที่ (V<sub>z</sub>) จึงใช้ <strong>อ้างอิง/ควบคุมแรงดัน</strong> ให้คงที่ได้ (เช่น 5.1 V, 12 V)</p>
+          <p class="en-only">Designed to operate in <strong>reverse bias</strong> at a fixed breakdown voltage (V<sub>z</sub>), so it provides a <strong>stable voltage reference/regulation</strong> (e.g. 5.1 V, 12 V).</p>
+          <div class="dt-use"><span class="th-only">🔧 ใช้: เรกูเลตแรงดัน, อ้างอิงแรงดัน, ป้องกันแรงดันเกิน</span><span class="en-only">🔧 Use: voltage regulation/reference, over-voltage clamp</span></div>
+        </div>
+
+        <div class="dtype dtype-c4">
+          <div class="dt-img"><img src="img/dio-schottky.jpg" alt="Schottky diode 1N5819" loading="lazy"></div>
+          <h4>⚡ <span class="th-only">ชอตต์กี</span><span class="en-only">Schottky</span></h4>
+          <div class="dt-sub">1N5817 – 1N5819</div>
+          <div class="dt-tags">
+            <span class="dt-tag">V<sub>f</sub> ~0.2–0.3 V</span>
+            <span class="dt-tag"><span class="th-only">เร็วมาก</span><span class="en-only">Very fast</span></span>
+          </div>
+          <p class="th-only"><strong>แรงดันตกต่ำ</strong>และ <strong>สวิตช์เร็วมาก</strong> สูญเสียพลังงานน้อย เหมาะกับความถี่สูง — ข้อด้อยคือกระแสรั่วกลับ (leakage) สูงกว่าไดโอดทั่วไป</p>
+          <p class="en-only"><strong>Low forward drop</strong> and <strong>very fast switching</strong> with low losses, ideal for high frequency — downside is higher reverse leakage than a normal diode.</p>
+          <div class="dt-use"><span class="th-only">🔧 ใช้: สวิตชิ่งเพาเวอร์, วงจรความถี่สูง, โซลาร์</span><span class="en-only">🔧 Use: switching supplies, high-frequency, solar</span></div>
+        </div>
+
+        <div class="dtype dtype-c7">
+          <div class="dt-img"><img src="img/dio-fastrecovery.jpg" alt="Fast / ultra-fast recovery diode" loading="lazy"></div>
+          <h4>⏱️ <span class="th-only">ฟาสต์/อัลตราฟาสต์ รีคัฟเวอรี</span><span class="en-only">Fast / Ultra-Fast Recovery</span></h4>
+          <div class="dt-sub">FR10x · UF400x · MUR / HER</div>
+          <div class="dt-tags">
+            <span class="dt-tag">t<sub>rr</sub> <span class="th-only">สั้น</span><span class="en-only">short</span></span>
+            <span class="dt-tag"><span class="th-only">ความถี่สูง</span><span class="en-only">High freq</span></span>
+          </div>
+          <p class="th-only">ไดโอดทั่วไป (1N400x) พอกระแสสลับทิศ จะ <strong>"ปิดไม่ทัน"</strong> — มีช่วงสั้นๆ ที่กระแสยังไหลย้อนกลับได้ เรียกว่า <strong>เวลาคืนตัว (t<sub>rr</sub>)</strong> ตัวนี้ถูกออกแบบให้ปิดเร็วกว่ามาก (เร็วกว่าเป็นร้อยเท่า) จึงใช้กับวงจรที่สวิตช์เร็วๆ ได้โดยไม่ร้อนและไม่สูญเสียพลังงาน</p>
+          <p class="en-only">When the current reverses, an ordinary diode (1N400x) <strong>can't "turn off" instantly</strong> — for a brief moment current still leaks backwards. That delay is the <strong>recovery time (t<sub>rr</sub>)</strong>. This diode turns off far faster (hundreds of times faster), so it handles fast-switching circuits without heating up or wasting power.</p>
+          <div class="dt-use"><span class="th-only">🔧 ใช้: แหล่งจ่ายสวิตชิ่ง (SMPS), flyback, อินเวอร์เตอร์, freewheeling/snubber</span><span class="en-only">🔧 Use: switching supplies (SMPS), flyback, inverters, freewheeling/snubber</span></div>
+        </div>
+
+        <div class="dtype dtype-c8">
+          <div class="dt-img"><img src="img/dio-tvs.jpg" alt="TVS diode (P6KE/1.5KE axial)" loading="lazy"></div>
+          <h4>💥 <span class="th-only">ทีวีเอส (กันไฟกระชาก)</span><span class="en-only">TVS (Transient Suppressor)</span></h4>
+          <div class="dt-sub">TVS — P6KE · 1.5KE · SMAJ/SMBJ</div>
+          <div class="dt-tags">
+            <span class="dt-tag"><span class="th-only">ตอบสนองระดับ ps</span><span class="en-only">ps response</span></span>
+            <span class="dt-tag">Uni / Bi-directional</span>
+          </div>
+          <p class="th-only">ไดโอด<strong>ป้องกันแรงดันเกินชั่วขณะ</strong> (Transient Voltage Suppressor) — สภาวะปกติไม่นำกระแส แต่เมื่อมี<strong>ไฟกระชาก/สไปก์</strong>เกินแรงดันพังทลาย จะนำกระแสทันที (เร็วระดับพิโกวินาที) เพื่อ<strong>หนีบ (clamp)</strong> แรงดันไว้ไม่ให้ถึงวงจร — หลักการคล้ายซีเนอร์ แต่ออกแบบให้รับพลังงานพัลส์สูงมากช่วงสั้นๆ (หลักร้อย–พันวัตต์) มีทั้งแบบทิศเดียว (uni) และสองทิศ (bi) สำหรับสาย AC/สายสัญญาณ</p>
+          <p class="en-only">A <strong>Transient Voltage Suppressor</strong> — normally off, but when a <strong>surge/spike</strong> exceeds its breakdown voltage it conducts within picoseconds to <strong>clamp</strong> the voltage away from your circuit. Works like a Zener, but is built to absorb very high pulse power in short bursts (hundreds to thousands of watts). Comes uni-directional and bi-directional (for AC/signal lines).</p>
+          <div class="dt-use"><span class="th-only">🔧 ใช้: กันฟ้าผ่า/ESD ที่พอร์ต USB·LAN·สายสัญญาณ, กัน load dump ในรถยนต์, คร่อมไฟเลี้ยง</span><span class="en-only">🔧 Use: lightning/ESD protection on USB·LAN·signal ports, automotive load dump, across supply rails</span></div>
+        </div>
+
+        <div class="dtype dtype-c5">
+          <div class="dt-img"><img src="img/dio-photodiode.jpg" alt="Photodiode" loading="lazy"></div>
+          <h4>📷 <span class="th-only">โฟโตไดโอด</span><span class="en-only">Photodiode</span></h4>
+          <div class="dt-sub">Photodiode</div>
+          <div class="dt-tags">
+            <span class="dt-tag"><span class="th-only">ไวต่อแสง</span><span class="en-only">Light sensitive</span></span>
+            <span class="dt-tag"><span class="th-only">ทำงาน reverse</span><span class="en-only">Reverse bias</span></span>
+          </div>
+          <p class="th-only"><strong>แปลงแสงเป็นกระแส</strong> — เมื่อมีแสงตกกระทบจะมีกระแสรั่วกลับเพิ่มตามความเข้มแสง ทำงานใน reverse bias ใช้เป็นเซ็นเซอร์</p>
+          <p class="en-only"><strong>Converts light into current</strong> — incident light increases the reverse current in proportion to intensity. Operates in reverse bias as a sensor.</p>
+          <div class="dt-use"><span class="th-only">🔧 ใช้: เซ็นเซอร์แสง, รีโมต IR, วัดแสง</span><span class="en-only">🔧 Use: light sensors, IR remotes, light metering</span></div>
+        </div>
+
+        <div class="dtype dtype-c6">
+          <div class="dt-img"><img src="img/dio-bridge.jpg" alt="Bridge rectifier (KBP)" loading="lazy"></div>
+          <h4>🔲 <span class="th-only">บริดจ์เรกติไฟเออร์</span><span class="en-only">Bridge Rectifier</span></h4>
+          <div class="dt-sub">Bridge Rectifier (KBP, KBU…)</div>
+          <div class="dt-tags">
+            <span class="dt-tag"><span class="th-only">ไดโอด 4 ตัว</span><span class="en-only">4 diodes</span></span>
+            <span class="dt-tag">Full-Wave</span>
+          </div>
+          <p class="th-only">รวมไดโอด <strong>4 ตัวต่อเป็นบริดจ์</strong> ในตัวถังเดียว (ขา ~/~ และ +/−) ทำ <strong>เรียงกระแสเต็มคลื่น</strong> ได้ทันที สะดวกกว่าต่อไดโอดเอง</p>
+          <p class="en-only"><strong>Four diodes in a bridge</strong> inside one package (~/~ and +/− pins) for <strong>full-wave rectification</strong> in a single part — handier than wiring diodes yourself.</p>
+          <div class="dt-use"><span class="th-only">🔧 ใช้: ภาคเรียงกระแสในแหล่งจ่ายไฟ AC→DC</span><span class="en-only">🔧 Use: AC→DC rectifier stage in power supplies</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">เลือกอะไรดี: Si ธรรมดา / Schottky / Ultra-Fast?</span><span class="en-only">Which Diode: Standard Si, Schottky or Ultra-Fast?</span></div>
+    <div class="card">
+      <p class="th-only">ดูแค่ 2 อย่าง: <strong>ความถี่ของงาน</strong> กับ <strong>แรงดันของงาน</strong> — แล้วคำตอบมีแค่ 3 แบบ</p>
+      <p class="en-only">Look at just two things — the <strong>frequency</strong> and the <strong>voltage</strong> of the job — and there are only three answers.</p>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="th-only">งานแบบไหน</span><span class="en-only">The job</span></th>
+              <th><span class="th-only">เลือก</span><span class="en-only">Pick</span></th>
+              <th><span class="th-only">เหตุผล</span><span class="en-only">Why</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="th-only">เรียงกระแส<strong>ไฟบ้าน 50 Hz</strong></span><span class="en-only">Rectifying <strong>50 Hz mains</strong></span></td>
+              <td>🔧 <strong>Si <span class="th-only">ธรรมดา</span><span class="en-only">standard</span></strong><br>(1N4007)</td>
+              <td><span class="th-only">ถูก ทนถึง 1000 V — ที่ 50 Hz คาบยาว 20,000 µs ค่า t<sub>rr</sub> ~30 µs จึง<strong>ไม่มีผลเลย</strong></span><span class="en-only">Cheap, rated 1000 V — at 50 Hz the period is 20,000 µs, so a t<sub>rr</sub> of ~30 µs <strong>doesn't matter at all</strong></span></td>
+            </tr>
+            <tr>
+              <td><span class="th-only"><strong>ความถี่สูง + แรงดันต่ำ</strong> (5–24 V เช่นเอาต์พุต USB, DC-DC, โซลาร์)</span><span class="en-only"><strong>High frequency + low voltage</strong> (5–24 V: USB outputs, DC-DC, solar)</span></td>
+              <td>⚡ <strong>Schottky</strong><br>(1N5819)</td>
+              <td><span class="th-only"><strong>ไม่มี reverse recovery เลย</strong> + Vf ต่ำสุด (~0.2–0.3 V) ประสิทธิภาพดีสุด — แต่ทนแรงดันย้อนได้น้อย (~40 V)</span><span class="en-only"><strong>No reverse recovery at all</strong> + lowest Vf (~0.2–0.3 V), best efficiency — but low reverse rating (~40 V)</span></td>
+            </tr>
+            <tr>
+              <td><span class="th-only"><strong>ความถี่สูง + แรงดันสูง</strong> (เกิน ~100 V เช่นภาคสวิตชิ่งฝั่งไฟบ้าน, อินเวอร์เตอร์, LED driver)</span><span class="en-only"><strong>High frequency + high voltage</strong> (above ~100 V: mains-side switching, inverters, LED drivers)</span></td>
+              <td>⏱️ <strong>Ultra-Fast</strong><br>(UF4007)</td>
+              <td><span class="th-only">จุดที่ Schottky ไปไม่ถึง — ยอมจ่าย Vf ~1 V แลกกับ t<sub>rr</sub> ~75 ns ที่<strong>ปิดทันทุกลูกคลื่น</strong></span><span class="en-only">Where Schottky can't go — trade a ~1 V Vf for a ~75 ns t<sub>rr</sub> that <strong>turns off in time every cycle</strong></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box" style="margin-top:1rem">
+        <span class="th-only"><strong>💡 เห็นครบทั้งสามในของชิ้นเดียว:</strong> ที่ชาร์จมือถือ — บริดจ์ฝั่งไฟบ้านใช้ <strong>Si ธรรมดา</strong> (50 Hz), ไดโอด clamp ฝั่งไพรมารีที่เจอสไปค์สูง + ~100 kHz ใช้ <strong>Ultra-Fast</strong>, ส่วนเอาต์พุต 5 V ใช้ <strong>Schottky</strong></span>
+        <span class="en-only"><strong>💡 All three in one device:</strong> a phone charger — the mains-side bridge uses <strong>standard Si</strong> (50 Hz), the primary-side clamp diode facing high spikes at ~100 kHz uses <strong>Ultra-Fast</strong>, and the 5 V output uses <strong>Schottky</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">การอ่านขั้วไดโอด</span><span class="en-only">Identifying Diode Polarity</span></div>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h3 class="th-only">จากตัวถัง</h3>
+          <h3 class="en-only">From the Package</h3>
+          <ul class="th-only">
+            <li>แถบสีขาว/เงิน บนตัวถัง = ขั้ว <strong>Cathode (K)</strong></li>
+            <li>ด้านที่ไม่มีแถบ = ขั้ว <strong>Anode (A)</strong></li>
+            <li>LED: ขา <strong>ยาว</strong> = Anode, ขา <strong>สั้น</strong> = Cathode</li>
+            <li>LED: ขอบแบน (Flat) ของตัวถัง = Cathode</li>
+          </ul>
+          <ul class="en-only">
+            <li>White/silver band on body = <strong>Cathode (K)</strong></li>
+            <li>Side without band = <strong>Anode (A)</strong></li>
+            <li>LED: <strong>Long</strong> leg = Anode, <strong>Short</strong> leg = Cathode</li>
+            <li>LED: Flat edge on body = Cathode</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="th-only">วัดด้วย Multimeter</h3>
+          <h3 class="en-only">Measuring with Multimeter</h3>
+          <ul class="th-only">
+            <li>ตั้งมัลติมิเตอร์ที่ Diode Test (สัญลักษณ์ ▶|)</li>
+            <li>สาย <strong>แดง (+)</strong> แตะ Anode, <strong>ดำ (−)</strong> แตะ Cathode → มิเตอร์แสดงค่า ~0.5–0.7 V (Forward Bias)</li>
+            <li>สลับสาย → มิเตอร์แสดง OL หรือ 1 (Reverse Bias)</li>
+          </ul>
+          <ul class="en-only">
+            <li>Set multimeter to Diode Test mode (▶| symbol)</li>
+            <li><strong>Red (+)</strong> probe on Anode, <strong>Black (−)</strong> on Cathode → meter shows ~0.5–0.7 V (Forward Bias)</li>
+            <li>Swap probes → meter shows OL or 1 (Reverse Bias)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">แรงดันตกคร่อมของ LED แต่ละสี</span><span class="en-only">LED Forward Voltage by Color</span></div>
+    <div class="card">
+      <p class="th-only">แรงดันตกคร่อม (V<sub>f</sub>) ของ LED จะต่างกันตามสีและวัสดุสารกึ่งตัวนำที่ใช้ผลิต โดยทั่วไปยิ่งสีมีความยาวคลื่นสั้น แรงดันตกจะยิ่งสูง</p>
+      <p class="en-only">LED forward voltage (V<sub>f</sub>) varies by color depending on the semiconductor material used. Shorter wavelength colors generally have higher V<sub>f</sub>.</p>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="th-only">สี</span><span class="en-only">Color</span></th>
+              <th><span class="th-only">ตัวอย่าง</span><span class="en-only">Sample</span></th>
+              <th>V<sub>f</sub> (V)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="th-only">อินฟราเรด (IR)</span><span class="en-only">Infrared (IR)</span></td>
+              <td><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#6b0000;border:2px solid #aaa;vertical-align:middle"></span></td>
+              <td>1.2 – 1.6</td>
+            </tr>
+            <tr>
+              <td><span class="th-only">แดง (Red)</span><span class="en-only">Red</span></td>
+              <td><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#ef4444;border:2px solid #aaa;vertical-align:middle"></span></td>
+              <td>1.8 – 2.2</td>
+            </tr>
+            <tr>
+              <td><span class="th-only">ส้ม (Orange)</span><span class="en-only">Orange</span></td>
+              <td><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#f97316;border:2px solid #aaa;vertical-align:middle"></span></td>
+              <td>2.0 – 2.2</td>
+            </tr>
+            <tr>
+              <td><span class="th-only">เหลือง (Yellow)</span><span class="en-only">Yellow</span></td>
+              <td><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#eab308;border:2px solid #aaa;vertical-align:middle"></span></td>
+              <td>2.0 – 2.4</td>
+            </tr>
+            <tr>
+              <td><span class="th-only">เขียว (Green)</span><span class="en-only">Green</span></td>
+              <td><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#22c55e;border:2px solid #aaa;vertical-align:middle"></span></td>
+              <td>2.0 – 3.5</td>
+            </tr>
+            <tr>
+              <td><span class="th-only">น้ำเงิน (Blue)</span><span class="en-only">Blue</span></td>
+              <td><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#3b82f6;border:2px solid #aaa;vertical-align:middle"></span></td>
+              <td>3.0 – 3.5</td>
+            </tr>
+            <tr>
+              <td><span class="th-only">ขาว (White)</span><span class="en-only">White</span></td>
+              <td><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#f1f5f9;border:2px solid #aaa;vertical-align:middle"></span></td>
+              <td>3.0 – 3.4</td>
+            </tr>
+            <tr>
+              <td><span class="th-only">ม่วง / UV</span><span class="en-only">Violet / UV</span></td>
+              <td><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#a855f7;border:2px solid #aaa;vertical-align:middle"></span></td>
+              <td>3.0 – 4.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="th-only" style="margin-top:.75rem;font-size:.85rem;color:var(--text-light)">* ค่า V<sub>f</sub> เป็นค่าอ้างอิงทั่วไป อาจแตกต่างกันตามยี่ห้อและกระแส I<sub>f</sub> ที่ใช้งาน</p>
+      <p class="en-only" style="margin-top:.75rem;font-size:.85rem;color:var(--text-light)">* V<sub>f</sub> values are typical references and may vary by manufacturer and operating current I<sub>f</sub>.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">การต่อ LED ในวงจร</span><span class="en-only">Connecting LED in a Circuit</span></div>
+    <div class="card">
+      <p class="th-only">LED ต้องต่อ <strong>ตัวต้านทานอนุกรม</strong> เสมอ เพื่อจำกัดกระแสไม่ให้ LED ไหม้</p>
+      <p class="en-only">An LED always requires a <strong>series resistor</strong> to limit current and prevent damage.</p>
+      <div style="background:var(--bg);border-radius:.5rem;padding:1rem;margin-top:1rem;font-family:monospace;font-size:.95rem">
+        <span class="th-only">สูตรคำนวณ R:</span>
+        <span class="en-only">Formula for R:</span><br><br>
+        R = (V<sub>supply</sub> − V<sub>f</sub>) / I<sub>f</sub>
+        <br><br>
+        <span class="th-only" style="font-size:.85rem;color:var(--text-light)">
+          V<sub>supply</sub> = แรงดันไฟเลี้ยง (V) &nbsp;|&nbsp;
+          V<sub>f</sub> = แรงดันตกของ LED (~2 V) &nbsp;|&nbsp;
+          I<sub>f</sub> = กระแส LED (~10–20 mA)
+        </span>
+        <span class="en-only" style="font-size:.85rem;color:var(--text-light)">
+          V<sub>supply</sub> = supply voltage &nbsp;|&nbsp;
+          V<sub>f</sub> = LED forward voltage (~2 V) &nbsp;|&nbsp;
+          I<sub>f</sub> = LED current (~10–20 mA)
+        </span>
+      </div>
+      <div style="margin-top:1rem">
+        <p class="th-only"><strong>ตัวอย่าง:</strong> ไฟ 5 V, LED สีแดง V<sub>f</sub> = 2 V, I<sub>f</sub> = 10 mA</p>
+        <p class="en-only"><strong>Example:</strong> 5 V supply, red LED V<sub>f</sub> = 2 V, I<sub>f</sub> = 10 mA</p>
+        <p style="font-family:monospace">R = (5 − 2) / 0.01 = <strong>300 Ω</strong></p>
+        <p class="th-only" style="font-size:.9rem;color:var(--text-light)">ใช้ตัวต้านทาน 330 Ω (ค่ามาตรฐานที่ใกล้ที่สุด)</p>
+        <p class="en-only" style="font-size:.9rem;color:var(--text-light)">Use 330 Ω (nearest standard value)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">วงจรเรียงกระแส (Rectifier Circuit)</span><span class="en-only">Rectifier Circuit</span></div>
+    <div class="grid-2" style="align-items:start">
+
+      <!-- Half-wave -->
+      <div class="card">
+        <h3 class="th-only" style="color:var(--primary)">Half-Wave Rectifier (เรียงกระแสครึ่งคลื่น)</h3>
+        <h3 class="en-only" style="color:var(--primary)">Half-Wave Rectifier</h3>
+        <p class="th-only" style="font-size:.9rem">ใช้ไดโอด <strong>1 ตัว</strong> — ยอมให้ผ่านเฉพาะครึ่งคลื่นบวก (positive half-cycle) เท่านั้น</p>
+        <p class="en-only" style="font-size:.9rem">Uses <strong>1 diode</strong> — passes only the positive half-cycle of AC.</p>
+        <!-- Circuit SVG -->
+        <svg viewBox="0 0 280 80" width="280" height="80" style="max-width:100%;display:block;margin:.75rem auto 0">
+          <!-- AC source -->
+          <circle cx="30" cy="40" r="18" fill="none" stroke="var(--text)" stroke-width="2"/>
+          <text x="30" y="44" text-anchor="middle" font-size="13" fill="var(--text)">~</text>
+          <!-- Wire left -->
+          <line x1="48" y1="40" x2="80" y2="40" stroke="var(--text)" stroke-width="2"/>
+          <!-- Diode -->
+          <polygon points="80,25 80,55 110,40" fill="var(--primary)" stroke="var(--primary)" stroke-width="1"/>
+          <line x1="110" y1="25" x2="110" y2="55" stroke="var(--text)" stroke-width="2.5"/>
+          <!-- Wire right -->
+          <line x1="110" y1="40" x2="180" y2="40" stroke="var(--text)" stroke-width="2"/>
+          <!-- Load resistor -->
+          <rect x="180" y="28" width="50" height="24" fill="none" stroke="var(--text)" stroke-width="2" rx="3"/>
+          <text x="205" y="44" text-anchor="middle" font-size="11" fill="var(--text)">R<tspan font-size="8" dy="2">L</tspan></text>
+          <!-- Return wire bottom -->
+          <line x1="230" y1="40" x2="255" y2="40" stroke="var(--text)" stroke-width="2"/>
+          <line x1="255" y1="40" x2="255" y2="68" stroke="var(--text)" stroke-width="2"/>
+          <line x1="12" y1="68" x2="255" y2="68" stroke="var(--text)" stroke-width="2"/>
+          <line x1="12" y1="40" x2="12" y2="68" stroke="var(--text)" stroke-width="2"/>
+          <!-- Labels -->
+          <text x="93" y="72" text-anchor="middle" font-size="10" fill="var(--primary)">D1</text>
+        </svg>
+        <!-- Waveform -->
+        <svg viewBox="0 0 280 80" width="280" height="80" style="max-width:100%;display:block;margin:.5rem auto 0">
+          <text x="5" y="14" font-size="10" fill="var(--text-light)" class="th-only">AC เข้า</text>
+          <text x="5" y="14" font-size="10" fill="var(--text-light)" class="en-only">AC in</text>
+          <!-- AC sine input -->
+          <path d="M50,40 C62,10 75,10 87,40 C99,70 112,70 124,40 C136,10 149,10 161,40 C173,70 186,70 198,40 C210,10 223,10 235,40"
+                fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <!-- Half-wave output -->
+          <path d="M50,40 C62,10 75,10 87,40 L124,40 C136,10 149,10 161,40 L198,40 C210,10 223,10 235,40"
+                fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <!-- Zero line -->
+          <line x1="45" y1="40" x2="240" y2="40" stroke="var(--text)" stroke-width="1"/>
+          <text x="5" y="44" font-size="10" fill="var(--text-light)">0</text>
+          <text x="5" y="60" font-size="10" fill="var(--primary)" class="th-only">DC ออก</text>
+          <text x="5" y="60" font-size="10" fill="var(--primary)" class="en-only">DC out</text>
+        </svg>
+        <p class="th-only" style="font-size:.82rem;color:var(--text-light);margin-top:.5rem">ประสิทธิภาพต่ำ — ใช้งานเพียง 50% ของคลื่น AC</p>
+        <p class="en-only" style="font-size:.82rem;color:var(--text-light);margin-top:.5rem">Low efficiency — uses only 50% of the AC waveform.</p>
+      </div>
+
+      <!-- Full-wave bridge -->
+      <div class="card">
+        <h3 class="th-only" style="color:var(--primary)">Full-Wave Bridge Rectifier (เรียงกระแสเต็มคลื่น)</h3>
+        <h3 class="en-only" style="color:var(--primary)">Full-Wave Bridge Rectifier</h3>
+        <p class="th-only" style="font-size:.9rem">ใช้ไดโอด <strong>4 ตัว</strong> ต่อเป็นบริดจ์ — เรียงได้ทั้งครึ่งคลื่นบวกและลบ</p>
+        <p class="en-only" style="font-size:.9rem">Uses <strong>4 diodes</strong> in a bridge — rectifies both positive and negative half-cycles.</p>
+        <!-- Bridge circuit SVG — two vertical diode legs, all diodes point up to + rail -->
+        <svg viewBox="0 0 320 214" width="300" height="200" style="max-width:100%;display:block;margin:.75rem auto 0" role="img" aria-label="Full-wave bridge rectifier circuit">
+          <!-- Top (+) rail and bottom (−) rail -->
+          <line x1="100" y1="45"  x2="260" y2="45"  stroke="var(--text)" stroke-width="1.5"/>
+          <line x1="100" y1="175" x2="260" y2="175" stroke="var(--text)" stroke-width="1.5"/>
+          <!-- Left leg wire segments (gaps left for diodes) -->
+          <line x1="100" y1="45"  x2="100" y2="68"  stroke="var(--text)" stroke-width="1.5"/>
+          <line x1="100" y1="86"  x2="100" y2="133" stroke="var(--text)" stroke-width="1.5"/>
+          <line x1="100" y1="151" x2="100" y2="175" stroke="var(--text)" stroke-width="1.5"/>
+          <!-- Right leg wire segments -->
+          <line x1="200" y1="45"  x2="200" y2="68"  stroke="var(--text)" stroke-width="1.5"/>
+          <line x1="200" y1="86"  x2="200" y2="133" stroke="var(--text)" stroke-width="1.5"/>
+          <line x1="200" y1="151" x2="200" y2="175" stroke="var(--text)" stroke-width="1.5"/>
+          <!-- AC source across the two leg mid-points -->
+          <line x1="100" y1="110" x2="135" y2="110" stroke="var(--text)" stroke-width="1.5"/>
+          <line x1="165" y1="110" x2="200" y2="110" stroke="var(--text)" stroke-width="1.5"/>
+          <circle cx="150" cy="110" r="15" fill="var(--card)" stroke="var(--text)" stroke-width="1.5"/>
+          <text x="150" y="115" text-anchor="middle" font-size="15" fill="var(--text)">~</text>
+          <!-- Load R_L on the right (DC out) -->
+          <line x1="260" y1="45"  x2="260" y2="70"  stroke="var(--text)" stroke-width="1.5"/>
+          <line x1="260" y1="150" x2="260" y2="175" stroke="var(--text)" stroke-width="1.5"/>
+          <rect x="251" y="70" width="18" height="80" rx="3" fill="none" stroke="var(--text)" stroke-width="1.8"/>
+          <!-- Diodes: all point UP toward the + rail -->
+          <!-- D1 (top-left) -->
+          <polygon points="92,86 108,86 100,68" fill="var(--primary)"/>
+          <line x1="92" y1="68" x2="108" y2="68" stroke="var(--text)" stroke-width="2"/>
+          <!-- D2 (bottom-left) -->
+          <polygon points="92,151 108,151 100,133" fill="var(--primary)"/>
+          <line x1="92" y1="133" x2="108" y2="133" stroke="var(--text)" stroke-width="2"/>
+          <!-- D3 (top-right) -->
+          <polygon points="192,86 208,86 200,68" fill="var(--primary)"/>
+          <line x1="192" y1="68" x2="208" y2="68" stroke="var(--text)" stroke-width="2"/>
+          <!-- D4 (bottom-right) -->
+          <polygon points="192,151 208,151 200,133" fill="var(--primary)"/>
+          <line x1="192" y1="133" x2="208" y2="133" stroke="var(--text)" stroke-width="2"/>
+          <!-- Node dots -->
+          <circle cx="100" cy="45"  r="3" fill="var(--text)"/>
+          <circle cx="200" cy="45"  r="3" fill="var(--text)"/>
+          <circle cx="100" cy="175" r="3" fill="var(--text)"/>
+          <circle cx="200" cy="175" r="3" fill="var(--text)"/>
+          <circle cx="100" cy="110" r="3" fill="var(--text)"/>
+          <circle cx="200" cy="110" r="3" fill="var(--text)"/>
+          <!-- Diode labels -->
+          <text x="74"  y="82"  font-size="10" fill="var(--primary)">D1</text>
+          <text x="74"  y="150" font-size="10" fill="var(--primary)">D2</text>
+          <text x="210" y="82"  font-size="10" fill="var(--primary)">D3</text>
+          <text x="210" y="150" font-size="10" fill="var(--primary)">D4</text>
+          <!-- Output +/− and load label -->
+          <text x="238" y="40"  font-size="14" fill="#22c55e" font-weight="bold">+</text>
+          <text x="238" y="190" font-size="15" fill="#ef4444" font-weight="bold">−</text>
+          <text x="274" y="114" font-size="10" fill="var(--text-light)">R<tspan font-size="7" dy="2">L</tspan></text>
+          <text x="150" y="92" text-anchor="middle" font-size="9" fill="var(--text-light)" class="th-only">แหล่งจ่าย AC</text>
+          <text x="150" y="92" text-anchor="middle" font-size="9" fill="var(--text-light)" class="en-only">AC source</text>
+          <text x="255" y="208" text-anchor="middle" font-size="9" fill="var(--primary)" class="th-only">DC ออก</text>
+          <text x="255" y="208" text-anchor="middle" font-size="9" fill="var(--primary)" class="en-only">DC out</text>
+        </svg>
+        <p class="th-only" style="font-size:.82rem;color:var(--text-light);margin-top:.4rem;text-align:center">ครึ่งคลื่นบวก: <strong>D1 + D4</strong> นำกระแส &nbsp;|&nbsp; ครึ่งคลื่นลบ: <strong>D3 + D2</strong> นำกระแส — กระแสผ่านโหลดทิศเดียวกันเสมอ</p>
+        <p class="en-only" style="font-size:.82rem;color:var(--text-light);margin-top:.4rem;text-align:center">Positive half: <strong>D1 + D4</strong> conduct &nbsp;|&nbsp; Negative half: <strong>D3 + D2</strong> conduct — load current always flows the same direction.</p>
+        <!-- Waveform full-wave -->
+        <svg viewBox="0 0 280 80" width="280" height="80" style="max-width:100%;display:block;margin:.5rem auto 0">
+          <text x="5" y="14" font-size="10" fill="var(--text-light)" class="th-only">AC เข้า</text>
+          <text x="5" y="14" font-size="10" fill="var(--text-light)" class="en-only">AC in</text>
+          <!-- AC sine input -->
+          <path d="M50,40 C62,10 75,10 87,40 C99,70 112,70 124,40 C136,10 149,10 161,40 C173,70 186,70 198,40 C210,10 223,10 235,40"
+                fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <!-- Full-wave output (both halves rectified) -->
+          <path d="M50,40 C62,10 75,10 87,40 C99,10 112,10 124,40 C136,10 149,10 161,40 C173,10 186,10 198,40 C210,10 223,10 235,40"
+                fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <!-- Zero line -->
+          <line x1="45" y1="40" x2="240" y2="40" stroke="var(--text)" stroke-width="1"/>
+          <text x="5" y="44" font-size="10" fill="var(--text-light)">0</text>
+          <text x="5" y="60" font-size="10" fill="var(--primary)" class="th-only">DC ออก</text>
+          <text x="5" y="60" font-size="10" fill="var(--primary)" class="en-only">DC out</text>
+        </svg>
+        <p class="th-only" style="font-size:.82rem;color:var(--text-light);margin-top:.5rem">ประสิทธิภาพสูง — ใช้งานทั้ง 100% ของคลื่น AC ระลอกแรงดัน (ripple) น้อยกว่า Half-Wave</p>
+        <p class="en-only" style="font-size:.82rem;color:var(--text-light);margin-top:.5rem">High efficiency — uses 100% of the AC waveform with lower voltage ripple than half-wave.</p>
+      </div>
+
+    </div>
+
+    <!-- Comparison note -->
+    <div class="card" style="margin-top:.75rem">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="th-only">ประเภท</span><span class="en-only">Type</span></th>
+              <th><span class="th-only">จำนวนไดโอด</span><span class="en-only">Diodes</span></th>
+              <th><span class="th-only">ประสิทธิภาพ</span><span class="en-only">Efficiency</span></th>
+              <th>V<sub>out(avg)</sub></th>
+              <th>Ripple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Half-Wave</td>
+              <td>1</td>
+              <td>40.6%</td>
+              <td>0.318 × V<sub>peak</sub></td>
+              <td>1.21 × f</td>
+            </tr>
+            <tr>
+              <td>Full-Wave Bridge</td>
+              <td>4</td>
+              <td>81.2%</td>
+              <td>0.637 × V<sub>peak</sub></td>
+              <td>2 × f</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="th-only" style="font-size:.82rem;color:var(--text-light);margin-top:.75rem">f = ความถี่ไฟ AC (50 Hz ในประเทศไทย) | ต่อ Capacitor คร่อม R<sub>L</sub> เพื่อลด ripple</p>
+      <p class="en-only" style="font-size:.82rem;color:var(--text-light);margin-top:.75rem">f = AC frequency (50 Hz in Thailand) | Add a capacitor across R<sub>L</sub> to smooth ripple.</p>
+    </div>
+  </div>
+
+  <!-- Interactive Rectifier Lab -->
+  <div class="section" id="rectifier-lab">
+    <div class="section-title"><span class="th-only">🔬 ทดลอง: แปลง AC เป็น DC (โต้ตอบได้)</span><span class="en-only">🔬 Interactive Lab: AC → DC Rectifier</span></div>
+    <div class="card" style="padding:1.25rem">
+      <p class="th-only" style="margin:0 0 1rem;font-size:.92rem;color:var(--text-light)">
+        เลือก <strong>วงจรเรียงกระแส</strong>, <strong>ชนิดไดโอด</strong>, <strong>แรงดัน AC</strong>, <strong>โหลด</strong> (ตัวต้านทาน หรือกระแสคงที่)
+        และ <strong>ตัวเก็บประจุกรอง</strong> แล้วดูรูปคลื่นบนสโคป — ไดโอดสีส้มในแผนภาพคือตัวที่กำลังนำกระแส
+      </p>
+      <p class="en-only" style="margin:0 0 1rem;font-size:.92rem;color:var(--text-light)">
+        Pick a <strong>rectifier circuit</strong>, <strong>diode type</strong>, <strong>AC voltage</strong>, <strong>load</strong> (resistor or constant current)
+        and <strong>filter capacitor</strong>, then watch the waveform on the scope — the orange diode in the diagram is the one conducting right now.
+      </p>
+      <div class="rl-wrap">
+        <div>
+          <div class="rl-diagram">
+            <!-- Half-wave -->
+            <svg id="rl-svg-half" viewBox="0 0 320 120" role="img" aria-label="Half-wave rectifier circuit">
+              <circle cx="30" cy="62" r="15" fill="none" stroke="var(--text)" stroke-width="1.5"/>
+              <text x="30" y="67" text-anchor="middle" font-size="14" fill="var(--text)">~</text>
+              <line x1="30" y1="47" x2="30" y2="30" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="30" y1="77" x2="30" y2="95" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="30" y1="30" x2="110" y2="30" stroke="var(--text)" stroke-width="1.5"/>
+              <polygon id="rl-h-d1" points="110,20 110,40 134,30" fill="#94a3b8"/>
+              <line x1="134" y1="20" x2="134" y2="40" stroke="var(--text)" stroke-width="2"/>
+              <line x1="134" y1="30" x2="250" y2="30" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="250" y1="30" x2="250" y2="45" stroke="var(--text)" stroke-width="1.5"/>
+              <rect x="242" y="45" width="16" height="36" rx="3" fill="none" stroke="var(--text)" stroke-width="1.8"/>
+              <line x1="250" y1="81" x2="250" y2="95" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="30" y1="95" x2="250" y2="95" stroke="var(--text)" stroke-width="1.5"/>
+              <g id="rl-h-cap" opacity="0.15">
+                <line x1="200" y1="30" x2="200" y2="56" stroke="var(--text)" stroke-width="1.5"/>
+                <line x1="190" y1="56" x2="210" y2="56" stroke="var(--text)" stroke-width="2.2"/>
+                <line x1="190" y1="64" x2="210" y2="64" stroke="var(--text)" stroke-width="2.2"/>
+                <line x1="200" y1="64" x2="200" y2="95" stroke="var(--text)" stroke-width="1.5"/>
+                <circle cx="200" cy="30" r="2.5" fill="var(--text)"/>
+                <circle cx="200" cy="95" r="2.5" fill="var(--text)"/>
+                <text x="216" y="64" font-size="10" fill="var(--text-light)">C</text>
+              </g>
+              <text x="122" y="54" text-anchor="middle" font-size="10" fill="var(--primary)">D1</text>
+              <text x="272" y="66" font-size="10" fill="var(--text-light)">R<tspan font-size="7" dy="2">L</tspan></text>
+              <text x="30" y="112" text-anchor="middle" font-size="9" fill="var(--text-light)">AC</text>
+            </svg>
+            <!-- Full-wave center-tap -->
+            <svg id="rl-svg-ct" viewBox="0 0 320 155" role="img" aria-label="Full-wave center-tap rectifier circuit" style="display:none">
+              <path d="M42,22 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8 a4,4 0 0 1 0,8"
+                    fill="none" stroke="var(--text)" stroke-width="1.8"/>
+              <line x1="42" y1="22" x2="120" y2="22" stroke="var(--text)" stroke-width="1.5"/>
+              <polygon id="rl-c-d1" points="120,12 120,32 144,22" fill="#94a3b8"/>
+              <line x1="144" y1="12" x2="144" y2="32" stroke="var(--text)" stroke-width="2"/>
+              <line x1="144" y1="22" x2="258" y2="22" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="42" y1="126" x2="120" y2="126" stroke="var(--text)" stroke-width="1.5"/>
+              <polygon id="rl-c-d2" points="120,116 120,136 144,126" fill="#94a3b8"/>
+              <line x1="144" y1="116" x2="144" y2="136" stroke="var(--text)" stroke-width="2"/>
+              <line x1="144" y1="126" x2="180" y2="126" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="180" y1="126" x2="180" y2="22" stroke="var(--text)" stroke-width="1.5"/>
+              <circle cx="180" cy="22" r="2.5" fill="var(--text)"/>
+              <line x1="42" y1="74" x2="60" y2="74" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="60" y1="74" x2="60" y2="142" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="60" y1="142" x2="258" y2="142" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="258" y1="22" x2="258" y2="52" stroke="var(--text)" stroke-width="1.5"/>
+              <rect x="250" y="52" width="16" height="46" rx="3" fill="none" stroke="var(--text)" stroke-width="1.8"/>
+              <line x1="258" y1="98" x2="258" y2="142" stroke="var(--text)" stroke-width="1.5"/>
+              <g id="rl-c-cap" opacity="0.15">
+                <line x1="215" y1="22" x2="215" y2="66" stroke="var(--text)" stroke-width="1.5"/>
+                <line x1="205" y1="66" x2="225" y2="66" stroke="var(--text)" stroke-width="2.2"/>
+                <line x1="205" y1="74" x2="225" y2="74" stroke="var(--text)" stroke-width="2.2"/>
+                <line x1="215" y1="74" x2="215" y2="142" stroke="var(--text)" stroke-width="1.5"/>
+                <circle cx="215" cy="22" r="2.5" fill="var(--text)"/>
+                <circle cx="215" cy="142" r="2.5" fill="var(--text)"/>
+                <text x="229" y="74" font-size="10" fill="var(--text-light)">C</text>
+              </g>
+              <text x="130" y="46" text-anchor="middle" font-size="10" fill="var(--primary)">D1</text>
+              <text x="130" y="112" text-anchor="middle" font-size="10" fill="var(--primary)">D2</text>
+              <text x="66" y="70" font-size="9" fill="var(--text-light)">CT</text>
+              <text x="282" y="80" font-size="10" fill="var(--text-light)">R<tspan font-size="7" dy="2">L</tspan></text>
+            </svg>
+            <!-- Full-wave bridge -->
+            <svg id="rl-svg-bridge" viewBox="0 0 320 160" role="img" aria-label="Full-wave bridge rectifier circuit" style="display:none">
+              <line x1="95" y1="25" x2="255" y2="25" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="95" y1="135" x2="255" y2="135" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="95" y1="25" x2="95" y2="48" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="87" y1="48" x2="103" y2="48" stroke="var(--text)" stroke-width="2"/>
+              <polygon id="rl-b-d1" points="87,66 103,66 95,48" fill="#94a3b8"/>
+              <line x1="95" y1="66" x2="95" y2="94" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="87" y1="94" x2="103" y2="94" stroke="var(--text)" stroke-width="2"/>
+              <polygon id="rl-b-d2" points="87,112 103,112 95,94" fill="#94a3b8"/>
+              <line x1="95" y1="112" x2="95" y2="135" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="185" y1="25" x2="185" y2="48" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="177" y1="48" x2="193" y2="48" stroke="var(--text)" stroke-width="2"/>
+              <polygon id="rl-b-d3" points="177,66 193,66 185,48" fill="#94a3b8"/>
+              <line x1="185" y1="66" x2="185" y2="94" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="177" y1="94" x2="193" y2="94" stroke="var(--text)" stroke-width="2"/>
+              <polygon id="rl-b-d4" points="177,112 193,112 185,94" fill="#94a3b8"/>
+              <line x1="185" y1="112" x2="185" y2="135" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="95" y1="80" x2="126" y2="80" stroke="var(--text)" stroke-width="1.5"/>
+              <circle cx="140" cy="80" r="14" fill="none" stroke="var(--text)" stroke-width="1.5"/>
+              <text x="140" y="85" text-anchor="middle" font-size="14" fill="var(--text)">~</text>
+              <line x1="154" y1="80" x2="185" y2="80" stroke="var(--text)" stroke-width="1.5"/>
+              <line x1="255" y1="25" x2="255" y2="58" stroke="var(--text)" stroke-width="1.5"/>
+              <rect x="247" y="58" width="16" height="44" rx="3" fill="none" stroke="var(--text)" stroke-width="1.8"/>
+              <line x1="255" y1="102" x2="255" y2="135" stroke="var(--text)" stroke-width="1.5"/>
+              <g id="rl-b-cap" opacity="0.15">
+                <line x1="222" y1="25" x2="222" y2="76" stroke="var(--text)" stroke-width="1.5"/>
+                <line x1="212" y1="76" x2="232" y2="76" stroke="var(--text)" stroke-width="2.2"/>
+                <line x1="212" y1="84" x2="232" y2="84" stroke="var(--text)" stroke-width="2.2"/>
+                <line x1="222" y1="84" x2="222" y2="135" stroke="var(--text)" stroke-width="1.5"/>
+                <circle cx="222" cy="25" r="2.5" fill="var(--text)"/>
+                <circle cx="222" cy="135" r="2.5" fill="var(--text)"/>
+                <text x="236" y="84" font-size="10" fill="var(--text-light)">C</text>
+              </g>
+              <circle cx="95" cy="25" r="2.5" fill="var(--text)"/>
+              <circle cx="185" cy="25" r="2.5" fill="var(--text)"/>
+              <circle cx="95" cy="135" r="2.5" fill="var(--text)"/>
+              <circle cx="185" cy="135" r="2.5" fill="var(--text)"/>
+              <circle cx="95" cy="80" r="2.5" fill="var(--text)"/>
+              <circle cx="185" cy="80" r="2.5" fill="var(--text)"/>
+              <text x="70" y="62" font-size="10" fill="var(--primary)">D1</text>
+              <text x="70" y="110" font-size="10" fill="var(--primary)">D2</text>
+              <text x="198" y="62" font-size="10" fill="var(--primary)">D3</text>
+              <text x="198" y="110" font-size="10" fill="var(--primary)">D4</text>
+              <text x="262" y="33" font-size="13" fill="#22c55e" font-weight="bold">+</text>
+              <text x="262" y="138" font-size="14" fill="#ef4444" font-weight="bold">−</text>
+              <text x="280" y="84" font-size="10" fill="var(--text-light)">R<tspan font-size="7" dy="2">L</tspan></text>
+            </svg>
+            <p class="th-only" style="font-size:.76rem;color:var(--text-light);text-align:center;margin:.4rem 0 0">🟠 จุดส้ม = ทิศทางกระแส — วิ่งเฉพาะช่วงที่ไดโอดนำกระแส (ถ้ามี C จะเห็นเป็นห้วงสั้นๆ ตรงยอดคลื่น เพราะช่วงอื่น C เป็นตัวจ่ายโหลด)</p>
+            <p class="en-only" style="font-size:.76rem;color:var(--text-light);text-align:center;margin:.4rem 0 0">🟠 Orange dots = current direction — they flow only while a diode conducts (with C, only in short bursts at the peaks; the cap feeds the load the rest of the time)</p>
+          </div>
+          <div class="rl-speedrow">
+            <div class="rl-seg" id="rl-speed">
+              <button data-s="0">⏸ <span class="th-only">หยุด</span><span class="en-only">Pause</span></button>
+              <button data-s="0.25">🐢 <span class="th-only">ช้า</span><span class="en-only">Slow</span></button>
+              <button data-s="1" class="active">▶ <span class="th-only">ปกติ</span><span class="en-only">Normal</span></button>
+            </div>
+          </div>
+          <canvas id="rl-canvas" class="rl-screen"></canvas>
+          <div class="rl-legend">
+            <span><i style="background:#64748b"></i><span class="th-only">AC เข้า (ขดทุติยภูมิ)</span><span class="en-only">AC in (secondary)</span></span>
+            <span id="rl-leg-rect" style="display:none"><i style="background:#94a3b8"></i><span class="th-only">หลังเรียงกระแส (ก่อนกรอง)</span><span class="en-only">Rectified (before filter)</span></span>
+            <span><i style="background:#3b82f6"></i><span class="th-only">แรงดันคร่อมโหลด</span><span class="en-only">Voltage across load</span></span>
+            <span><i style="background:#10b981"></i>V<sub>dc</sub></span>
+          </div>
+          <div id="rl-math" class="rl-math"></div>
+        </div>
+        <div>
+          <div class="rl-panel">
+            <div style="font-weight:700;font-size:.9rem;margin-bottom:.7rem;color:var(--primary)">
+              <span class="th-only">⚙ ปรับค่า</span><span class="en-only">⚙ Adjust</span>
+            </div>
+            <div class="rl-ctrl">
+              <div class="rl-ctrl-row"><label><span class="th-only">วงจรเรียงกระแส</span><span class="en-only">Circuit</span></label></div>
+              <div class="rl-seg" id="rl-circ">
+                <button data-circ="half" class="active"><span class="th-only">ครึ่งคลื่น</span><span class="en-only">Half</span></button>
+                <button data-circ="ct"><span class="th-only">แท็ปกลาง</span><span class="en-only">C-tap</span></button>
+                <button data-circ="bridge"><span class="th-only">บริดจ์</span><span class="en-only">Bridge</span></button>
+              </div>
+            </div>
+            <div class="rl-ctrl">
+              <div class="rl-ctrl-row"><label><span class="th-only">ชนิดไดโอด</span><span class="en-only">Diode type</span></label></div>
+              <select id="rl-diode">
+                <option value="si" selected>Si — ซิลิคอน 1N4007 (Vf 0.7 V)</option>
+                <option value="ge">Ge — เจอร์เมเนียม 1N34A (Vf 0.3 V)</option>
+                <option value="schottky">Schottky — ชอตต์กี 1N5819 (Vf 0.25 V)</option>
+                <option value="ufast">Ultra-Fast — อัลตราฟาสต์ UF4007 (Vf 1.0 V)</option>
+                <option value="zener">Zener — ซีเนอร์ (Vf 0.7 V + Vz)</option>
+                <option value="led">LED (Vf 2.0 V)</option>
+                <option value="ideal">Ideal — อุดมคติ (Vf 0 V)</option>
+              </select>
+            </div>
+            <div class="rl-ctrl" id="rl-vz-row" style="display:none">
+              <div class="rl-ctrl-row"><label>V<sub>z</sub> (Zener)</label></div>
+              <select id="rl-vz">
+                <option value="3.3">3.3 V</option>
+                <option value="5.1" selected>5.1 V</option>
+                <option value="9.1">9.1 V</option>
+                <option value="15">15 V</option>
+                <option value="36">36 V</option>
+              </select>
+            </div>
+            <div class="rl-ctrl">
+              <div class="rl-ctrl-row"><label><span class="th-only">แรงดัน AC</span><span class="en-only">AC voltage</span></label><span id="rl-vrms-val">9 V rms</span></div>
+              <input type="range" id="rl-vrms" min="3" max="24" step="1" value="9">
+            </div>
+            <div class="rl-ctrl">
+              <div class="rl-ctrl-row"><label><span class="th-only">โหลด</span><span class="en-only">Load</span></label></div>
+              <div class="rl-seg" id="rl-lmode">
+                <button data-lmode="r" class="active"><span class="th-only">ตัวต้านทาน</span><span class="en-only">Resistor</span></button>
+                <button data-lmode="i"><span class="th-only">กระแสคงที่</span><span class="en-only">Const. I</span></button>
+              </div>
+            </div>
+            <div class="rl-ctrl" id="rl-row-r">
+              <div class="rl-ctrl-row"><label>R<sub>L</sub></label><span id="rl-rl-val">1 kΩ</span></div>
+              <input type="range" id="rl-rl" min="0" max="100" step="1" value="57">
+            </div>
+            <div class="rl-ctrl" id="rl-row-i" style="display:none">
+              <div class="rl-ctrl-row"><label><span class="th-only">กระแสโหลด</span><span class="en-only">Load current</span></label><span id="rl-i-val">100 mA</span></div>
+              <input type="range" id="rl-i" min="5" max="500" step="5" value="100">
+            </div>
+            <div class="rl-ctrl" style="margin-bottom:0">
+              <div class="rl-ctrl-row"><label><span class="th-only">ตัวเก็บประจุกรอง</span><span class="en-only">Filter cap</span> C</label><span id="rl-cap-val">—</span></div>
+              <input type="range" id="rl-cap" min="0" max="4700" step="100" value="0">
+            </div>
+          </div>
+          <div id="rl-badge" class="rl-badge">—</div>
+          <div class="rl-readout">
+            <div class="rl-rb"><div class="rl-rlab">V<sub>p</sub> <span class="th-only">เข้า</span><span class="en-only">in</span></div><div class="rl-rval" id="rl-vpin">— V</div></div>
+            <div class="rl-rb"><div class="rl-rlab">V<sub>p</sub> <span class="th-only">ออก</span><span class="en-only">out</span></div><div class="rl-rval" id="rl-vpout">— V</div></div>
+            <div class="rl-rb"><div class="rl-rlab">V<sub>dc</sub> (avg)</div><div class="rl-rval" id="rl-vdc">— V</div></div>
+            <div class="rl-rb"><div class="rl-rlab">Ripple</div><div class="rl-rval" id="rl-vrip">— V</div></div>
+            <div class="rl-rb"><div class="rl-rlab">I<sub>peak</sub></div><div class="rl-rval" id="rl-ipk">— mA</div></div>
+            <div class="rl-rb"><div class="rl-rlab">I<sub>avg</sub></div><div class="rl-rval" id="rl-iavg">— mA</div></div>
+            <div class="rl-rb"><div class="rl-rlab">PIV / <span class="th-only">พิกัดทน</span><span class="en-only">rating</span></div><div class="rl-rval" id="rl-piv">— V</div></div>
+            <div class="rl-rb"><div class="rl-rlab">f<sub>ripple</sub></div><div class="rl-rval" id="rl-frip">—</div></div>
+            <div class="rl-rb"><div class="rl-rlab"><span class="th-only">P สูญในไดโอด</span><span class="en-only">P lost in diode</span></div><div class="rl-rval" id="rl-pd">— W</div></div>
+            <div class="rl-rb"><div class="rl-rlab">η <span class="th-only">ประสิทธิภาพ</span><span class="en-only">efficiency</span></div><div class="rl-rval" id="rl-eff">— %</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Guided experiments -->
+    <div class="card" style="margin-top:.75rem">
+      <h3 class="th-only" style="color:var(--primary)">🧪 ลองทำดู</h3>
+      <h3 class="en-only" style="color:var(--primary)">🧪 Try This</h3>
+      <ol class="content-list th-only" style="font-size:.92rem">
+        <li><strong>ผลของ Vf:</strong> ครึ่งคลื่น + Si ที่ 9 V rms → ยอดคลื่นออก ≈ 12.0 V (12.7 − 0.7) แล้วสลับเป็น Ge / Schottky — ยอดขยับขึ้นตาม Vf ที่ลดลง ส่วน Ultra-Fast ยอดต่ำกว่า Si เพราะ Vf สูงกว่า (~1 V) — ข้อดีจริงของมันคือ t<sub>rr</sub> สั้น ซึ่งเห็นผลที่ความถี่สูง (สวิตชิ่งเพาเวอร์) ไม่ใช่ที่ 50 Hz</li>
+        <li><strong>บริดจ์ตก 2×Vf:</strong> เปลี่ยนเป็นบริดจ์ — แรงดันหายไป 2 เท่าของ Vf และความถี่ริปเปิลกลายเป็น 100 Hz</li>
+        <li><strong>เคสต้องใช้ Si:</strong> ชอตต์กี + ครึ่งคลื่น + 24 V rms + C = 1000 µF — PIV พุ่งเป็น ≈ 2V<sub>p</sub> ≈ 67 V เกินพิกัด 40 V ของ 1N5819 (ป้ายแดง!) สลับเป็น Si 1N4007 ที่ทน 1000 V หายทันที — นี่คือเหตุผลที่วงจรเรียงกระแสไฟบ้านใช้ซิลิคอน</li>
+        <li><strong>เคสต้องใช้ชอตต์กี:</strong> บริดจ์ + ลดเหลือ 3 V rms + R<sub>L</sub> ≈ 100 Ω — ดูช่อง η: Si เหลือแค่ ~62% (Vf 0.7 V × 2 ตัวกินไฟเกิน 1 ใน 3!) แต่ชอตต์กีได้ ~86% — งานแรงดันต่ำกระแสสูงอย่างที่ชาร์จมือถือจึงใช้ชอตต์กี</li>
+        <li><strong>LED เป็นไดโอดได้ไหม:</strong> เลือก LED แล้วลดแรงดันเหลือ 3 V rms — เห็นช่วง "เงียบ" กว้างขึ้นเพราะไม่นำกระแสจนกว่าแรงดันจะเกิน 2 V (และดู PIV — LED จริงทนย้อนกลับได้แค่ ~5 V!)</li>
+        <li><strong>ทำไมไม่ใช้ Zener เรียงกระแส:</strong> เลือก Zener 5.1 V ที่ 9 V rms ครึ่งคลื่น — เห็นคลื่นรั่วด้านลบเพราะ breakdown แต่ถ้าเลือก Vz 36 V (สูงกว่า PIV) จะกลับมาทำงานเหมือนไดโอดปกติ</li>
+        <li><strong>ริปเปิลกับโหลด:</strong> เปิด C = 1000 µF แล้วลด R<sub>L</sub> (หรือเพิ่มกระแส) — ริปเปิลบานขึ้นตามสูตร V<sub>pp</sub> ≈ I / (f<sub>ripple</sub> × C)</li>
+        <li><strong>แท็ปกลาง vs บริดจ์:</strong> ที่แรงดันเดียวกัน แท็ปกลางได้แรงดันออกครึ่งเดียว (ใช้ทีละครึ่งขด) แต่ตกแค่ 1 Vf — เทรดออฟคลาสสิกของสองวงจรนี้</li>
+      </ol>
+      <ol class="content-list en-only" style="font-size:.92rem">
+        <li><strong>Effect of Vf:</strong> Half-wave + Si at 9 V rms → output peak ≈ 12.0 V (12.7 − 0.7). Switch to Ge / Schottky — the peak rises as Vf drops. Ultra-Fast sits lower than Si because its Vf is higher (~1 V) — its real advantage is a short t<sub>rr</sub>, which matters at high frequency (switching supplies), not at 50 Hz.</li>
+        <li><strong>Bridge drops 2×Vf:</strong> Switch to bridge — twice the diode drop disappears, and the ripple frequency becomes 100 Hz.</li>
+        <li><strong>When you must use Si:</strong> Schottky + half-wave + 24 V rms + C = 1000 µF — PIV jumps to ≈ 2V<sub>p</sub> ≈ 67 V, beyond the 1N5819's 40 V rating (red badge!). Switch to Si 1N4007 (rated 1000 V) and it clears — this is why mains rectifiers use silicon.</li>
+        <li><strong>When Schottky wins:</strong> Bridge + drop to 3 V rms + R<sub>L</sub> ≈ 100 Ω — watch η: Si keeps only ~62% (two 0.7 V drops eat over a third of the power!) while Schottky reaches ~86% — low-voltage high-current jobs like phone chargers use Schottky.</li>
+        <li><strong>Can an LED rectify?</strong> Pick LED and lower the voltage to 3 V rms — the "silent" gaps widen because it won't conduct below 2 V (and check PIV — a real LED only survives ~5 V reverse!).</li>
+        <li><strong>Why not rectify with a Zener:</strong> Pick Zener 5.1 V at 9 V rms half-wave — the negative half leaks through due to breakdown. Choose Vz 36 V (above PIV) and it behaves like a normal diode again.</li>
+        <li><strong>Ripple vs load:</strong> Set C = 1000 µF then lower R<sub>L</sub> (or raise the current) — ripple grows per V<sub>pp</sub> ≈ I / (f<sub>ripple</sub> × C).</li>
+        <li><strong>Center-tap vs bridge:</strong> At the same voltage, center-tap gives half the output (each half-winding works alternately) but loses only 1 Vf — the classic trade-off.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">สรุปเปรียบเทียบไดโอด</span><span class="en-only">Diode Comparison Summary</span></div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="th-only">ประเภท</span><span class="en-only">Type</span></th>
+              <th>V<sub>f</sub></th>
+              <th><span class="th-only">การใช้งาน</span><span class="en-only">Application</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rectifier (1N4007)</td>
+              <td>~0.7 V</td>
+              <td><span class="th-only">เรียงกระแส AC→DC</span><span class="en-only">AC→DC rectification</span></td>
+            </tr>
+            <tr>
+              <td>LED (Red)</td>
+              <td>~1.8–2.2 V</td>
+              <td><span class="th-only">แสดงสถานะ, ไฟตกแต่ง</span><span class="en-only">Status indicator, lighting</span></td>
+            </tr>
+            <tr>
+              <td>LED (Blue/White)</td>
+              <td>~3.0–3.4 V</td>
+              <td><span class="th-only">แสดงสถานะ, ไฟตกแต่ง</span><span class="en-only">Status indicator, lighting</span></td>
+            </tr>
+            <tr>
+              <td>Zener (5.1 V)</td>
+              <td>~0.7 V (fwd)</td>
+              <td><span class="th-only">ควบคุมแรงดัน 5.1 V</span><span class="en-only">5.1 V voltage regulation</span></td>
+            </tr>
+            <tr>
+              <td>Schottky (1N5819)</td>
+              <td>~0.2–0.3 V</td>
+              <td><span class="th-only">วงจรความเร็วสูง</span><span class="en-only">High-speed circuits</span></td>
+            </tr>
+            <tr>
+              <td>Fast/Ultra-Fast (UF400x)</td>
+              <td>~1 V</td>
+              <td><span class="th-only">สวิตชิ่งเพาเวอร์, ความถี่สูง</span><span class="en-only">Switching power, high-frequency</span></td>
+            </tr>
+            <tr>
+              <td>TVS (P6KE, SMBJ)</td>
+              <td>~1 V (fwd)</td>
+              <td><span class="th-only">หนีบไฟกระชาก/ESD ป้องกันวงจร</span><span class="en-only">Surge/ESD clamping protection</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box" style="margin-top:1rem;">
+        <span class="th-only">🔗 ถ้าเพิ่ม "ขาสั่งงาน" เข้าไปในไดโอด — ทำเป็น 4 ชั้น PNPN แล้วต่อขาเกตออกมา — จะได้ <strong>SCR</strong> ไดโอดที่เราสั่งได้ว่าจะให้เริ่มนำกระแสตอนไหน ใช้ควบคุมกำลังไฟ AC เช่น หรี่ไฟ อ่านต่อในบท <a href="thyristor.html"><strong>ไทริสเตอร์ SCR / TRIAC / DIAC</strong></a></span>
+        <span class="en-only">🔗 Add a control terminal to a diode — make it four PNPN layers and bring out a gate — and you get an <strong>SCR</strong>: a diode you can tell when to start conducting, used for AC power control such as dimming. See the <a href="thyristor.html"><strong>Thyristors (SCR / TRIAC / DIAC)</strong></a> lesson.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<footer>
+  <strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong>
+  <strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong>
+</footer>
+<script>const CURRENT_PAGE='diode';</script>
+<script src="js/nav.js"></script>
+<script src="js/rectifier-lab.js"></script>
+</body>
+</html>

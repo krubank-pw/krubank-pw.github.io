@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="ดาวน์โหลด PDF | สื่อการเรียนการสอน" data-title-en="Download PDF | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ดาวน์โหลด PDF | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pdf-card { cursor: pointer; }
+.pdf-dl { font-size: 1.3rem; color: var(--primary); min-width: 1.5rem; text-align: center; text-decoration: none; transition: transform 0.15s; display: flex; align-items: center; }
+.pdf-dl:hover { transform: scale(1.25); }
+
+/* PDF Modal */
+.pdf-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.pdf-modal.open { display: flex; }
+.pdf-modal-box {
+  background: var(--card);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 920px;
+  height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+}
+.pdf-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.pdf-modal-title {
+  flex: 1;
+  font-weight: 700;
+  font-size: 0.97rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-modal-actions { display: flex; gap: 0.5rem; align-items: center; flex-shrink: 0; }
+.pdf-modal-dl-btn {
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.pdf-modal-dl-btn:hover { background: var(--primary-dark); color: #fff; }
+.pdf-modal-close {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.38rem 0.65rem;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text);
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.pdf-modal-close:hover { background: var(--bg); }
+.pdf-modal-iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #525659;
+  min-height: 0;
+}
+.pdf-modal-note {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .pdf-modal-box { height: 92vh; border-radius: 12px; }
+  .pdf-modal-title { font-size: 0.88rem; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">📥</div>
+    <div>
+      <h1 class="th-only">ดาวน์โหลดเอกสาร PDF</h1>
+      <h1 class="en-only">Download PDF Documents</h1>
+      <p class="th-only">เอกสารประกอบการเรียนทั้งหมด 55 ไฟล์ — คลิกการ์ดเพื่อดูตัวอย่าง • ⬇ เพื่อดาวน์โหลด</p>
+      <p class="en-only">55 learning resource files — click a card to preview • ⬇ to download</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="dl-credit">
+    🙏 <span class="th-only">สื่อ PDF รวบรวมและเอื้อเฟื้อโดย <strong>อาจารย์วิภาส วงศ์โสภา</strong> เพื่อการศึกษา</span><span class="en-only">PDF materials kindly compiled and provided by <strong>อาจารย์วิภาส วงศ์โสภา (Ajarn Wiphat Wongsopha)</strong> for educational purposes</span>
+  </div>
+
+  <!-- ค้นหา + กรองหมวด (logic ใน downloads.js) -->
+  <div class="dl-toolbar">
+    <div class="dl-search-wrap">
+      <span class="dl-search-icon">🔍</span>
+      <input type="search" id="dl-search" class="dl-search" placeholder="ค้นหาไฟล์…" aria-label="ค้นหาไฟล์">
+    </div>
+    <div class="dl-chips" id="dl-chips">
+      <button class="dl-chip active" type="button" data-cat="all"><span class="th-only">ทั้งหมด</span><span class="en-only">All</span><span class="dl-chip-n">55</span></button>
+      <button class="dl-chip" type="button" data-cat="worksheet">📝 <span class="th-only">ใบงาน</span><span class="en-only">Worksheets</span><span class="dl-chip-n">8</span></button>
+      <button class="dl-chip" type="button" data-cat="checklist">✅ <span class="th-only">ฟอร์มตรวจเช็ค</span><span class="en-only">Check Forms</span><span class="dl-chip-n">3</span></button>
+      <button class="dl-chip" type="button" data-cat="basics">🔌 <span class="th-only">ไฟฟ้าเบื้องต้น</span><span class="en-only">Basics</span><span class="dl-chip-n">4</span></button>
+      <button class="dl-chip" type="button" data-cat="components">🔧 <span class="th-only">อุปกรณ์อิเล็กทรอนิกส์</span><span class="en-only">Components</span><span class="dl-chip-n">14</span></button>
+      <button class="dl-chip" type="button" data-cat="motors">⚙️ <span class="th-only">มอเตอร์และวงจร</span><span class="en-only">Motors</span><span class="dl-chip-n">5</span></button>
+      <button class="dl-chip" type="button" data-cat="safety">🛡️ <span class="th-only">ความปลอดภัยและเครื่องมือ</span><span class="en-only">Safety &amp; Tools</span><span class="dl-chip-n">5</span></button>
+      <button class="dl-chip" type="button" data-cat="advanced">📡 <span class="th-only">เครื่องมือวัดขั้นสูง</span><span class="en-only">Advanced</span><span class="dl-chip-n">4</span></button>
+      <button class="dl-chip" type="button" data-cat="repair">🛠️ <span class="th-only">งานซ่อม</span><span class="en-only">Repair</span><span class="dl-chip-n">12</span></button>
+    </div>
+  </div>
+  <div class="dl-noresult" id="dl-noresult" hidden>
+    <span class="th-only">ไม่พบไฟล์ที่ตรงกับการค้นหา</span><span class="en-only">No files match your search</span>
+  </div>
+
+  <div class="section" data-cat="worksheet">
+    <div class="section-subtitle">📝 <span class="th-only">ใบงาน</span><span class="en-only">Worksheets</span></div>
+    <div class="grid-2">
+      <div class="pdf-card" data-pdf="pdf/worksheet/📝 ใบงานที่ 1 สัมผัสแรก. ถอดรหัสเนมเพลทและป.pdf">
+        <div class="pdf-icon">📝</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ใบงานที่ 1 — สัมผัสแรก: ถอดรหัสเนมเพลท</span><span class="en-only">Worksheet 1 — First Contact: Decoding the Nameplate</span></div>
+          <div class="pdf-sub"><span class="th-only">อ่านเนมเพลทเครื่องใช้ไฟฟ้า • ป้ายบอกค่า • แรงดัน/กระแส/กำลังไฟ</span><span class="en-only">Reading appliance nameplates • Rating labels • Voltage/current/power</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/worksheet/📝 ใบงานที่ 1 สัมผัสแรก. ถอดรหัสเนมเพลทและป.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/worksheet/ใบความรู้ที่ 7 ผ่าโครงสร้างวงจรกำเนิดความถี่.pdf">
+        <div class="pdf-icon">📈</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ใบความรู้ที่ 7 — ผ่าโครงสร้างวงจรกำเนิดความถี่</span><span class="en-only">Worksheet 7 — Inside Oscillator Circuits</span></div>
+          <div class="pdf-sub"><span class="th-only">วงจรกำเนิดความถี่ • ออสซิลเลเตอร์ • รูปคลื่นและการวิเคราะห์</span><span class="en-only">Frequency generators • Oscillators • Waveforms &amp; analysis</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/worksheet/ใบความรู้ที่ 7 ผ่าโครงสร้างวงจรกำเนิดความถี่.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/worksheet/📝 ใบความรู้ที่ 9 ผ่าแผงวงจร เจาะลึกเทคนิคก.pdf">
+        <div class="pdf-icon">📝</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ใบความรู้ที่ 9 — ผ่าแผงวงจร เจาะลึกเทคนิค</span><span class="en-only">Worksheet 9 — Dissecting the Circuit Board</span></div>
+          <div class="pdf-sub"><span class="th-only">ผ่าแผงวงจร • เจาะลึกเทคนิคการตรวจซ่อม</span><span class="en-only">PCB teardown • In-depth troubleshooting techniques</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/worksheet/📝 ใบความรู้ที่ 9 ผ่าแผงวงจร เจาะลึกเทคนิคก.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/worksheet/📖 ใบความรู้ที่ 3 เจาะลึกไดโอดความถี่สูง.pdf">
+        <div class="pdf-icon">📖</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ใบความรู้ที่ 3 — เจาะลึกไดโอดความถี่สูง</span><span class="en-only">Worksheet 3 — High-Frequency Diodes</span></div>
+          <div class="pdf-sub"><span class="th-only">Schottky &amp; Fast Recovery • งานซ่อมภาคจ่ายไฟสวิตชิ่ง</span><span class="en-only">Schottky &amp; Fast Recovery • Switching PSU repair</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/worksheet/📖 ใบความรู้ที่ 3 เจาะลึกไดโอดความถี่สูง.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/worksheet/ใบความรู้เสริมขั้นสูง การเดินทางของกระแสไฟ.pdf">
+        <div class="pdf-icon">📡</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">เสริมขั้นสูง — การเดินทางของกระแสไฟ</span><span class="en-only">Advanced — The Journey of Current</span></div>
+          <div class="pdf-sub"><span class="th-only">วิเคราะห์วงจรขั้นสูง • Capacitive Dropper • เรียงกระแส/เรกูเลต • IR 38kHz</span><span class="en-only">Advanced circuit analysis • Capacitive dropper • Rectify/regulate • IR 38kHz</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/worksheet/ใบความรู้เสริมขั้นสูง การเดินทางของกระแสไฟ.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/worksheet/ใบความรู้ SCR.pdf">
+        <div class="pdf-icon">📖</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ใบความรู้ — SCR (ไทริสเตอร์)</span><span class="en-only">Knowledge Sheet — SCR (Thyristor)</span></div>
+          <div class="pdf-sub"><span class="th-only">Silicon Controlled Rectifier • เกต/แอโนด/แคโทด • การจุดชนวน • ควบคุมกำลังไฟ</span><span class="en-only">Silicon Controlled Rectifier • Gate/Anode/Cathode • Triggering • Power control</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/worksheet/ใบความรู้ SCR.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/worksheet/ใบความรู้ TRIAC.pdf">
+        <div class="pdf-icon">📖</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ใบความรู้ — TRIAC (ไทรแอก)</span><span class="en-only">Knowledge Sheet — TRIAC</span></div>
+          <div class="pdf-sub"><span class="th-only">ควบคุมไฟ AC สองทิศทาง • หรี่ไฟ • ควบคุมความเร็วมอเตอร์ • DIAC จุดชนวน</span><span class="en-only">Bidirectional AC control • Dimmer • Motor speed control • DIAC triggering</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/worksheet/ใบความรู้ TRIAC.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/worksheet/ใบความรู้ที่  ผ่าโครงสร้าง MOSFET สวิตช์กำลังสูง.pdf">
+        <div class="pdf-icon">📖</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ใบความรู้ — ผ่าโครงสร้าง MOSFET สวิตช์กำลังสูง</span><span class="en-only">Knowledge Sheet — Inside the Power MOSFET Switch</span></div>
+          <div class="pdf-sub"><span class="th-only">โครงสร้าง MOSFET กำลัง • เกต/เดรน/ซอร์ส • R<sub>DS(on)</sub> • สวิตช์กำลังสูง</span><span class="en-only">Power MOSFET structure • Gate/Drain/Source • R<sub>DS(on)</sub> • High-power switching</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/worksheet/ใบความรู้ที่  ผ่าโครงสร้าง MOSFET สวิตช์กำลังสูง.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" data-cat="checklist">
+    <div class="section-subtitle">✅ <span class="th-only">ฟอร์มตรวจเช็ค</span><span class="en-only">Check Forms</span></div>
+    <div class="grid-2">
+      <div class="pdf-card" data-pdf="pdf/chec_list/20260812_ฟอร์มตรวจเช็ค BJT.pdf">
+        <div class="pdf-icon">✅</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ฟอร์มตรวจเช็ค BJT</span><span class="en-only">Check Form — BJT</span></div>
+          <div class="pdf-sub"><span class="th-only">ใบบันทึกผลตรวจเช็คทรานซิสเตอร์ BJT • วัดรอยต่อ B-E / B-C • สรุปผลดี-เสีย</span><span class="en-only">Record sheet for testing BJTs • B-E / B-C junction readings • Pass/fail summary</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/chec_list/20260812_ฟอร์มตรวจเช็ค BJT.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/chec_list/20260812_ฟอร์มตรวจเช็ค MOSFET.pdf">
+        <div class="pdf-icon">✅</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ฟอร์มตรวจเช็ค MOSFET</span><span class="en-only">Check Form — MOSFET</span></div>
+          <div class="pdf-sub"><span class="th-only">ใบบันทึกผลตรวจเช็คมอสเฟต • วัดขา G-D-S • ทดสอบเกต • สรุปผลดี-เสีย</span><span class="en-only">Record sheet for testing MOSFETs • G-D-S readings • Gate test • Pass/fail summary</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/chec_list/20260812_ฟอร์มตรวจเช็ค MOSFET.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/chec_list/20260812_ฟอร์มตรวจเช็ค IGBT.pdf">
+        <div class="pdf-icon">✅</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ฟอร์มตรวจเช็ค IGBT</span><span class="en-only">Check Form — IGBT</span></div>
+          <div class="pdf-sub"><span class="th-only">ใบบันทึกผลตรวจเช็ค IGBT • วัดขา G-C-E • ไดโอดฟรีวีล • งานซ่อมเตาแม่เหล็กไฟฟ้า</span><span class="en-only">Record sheet for testing IGBTs • G-C-E readings • Freewheel diode • Induction-stove repair</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/chec_list/20260812_ฟอร์มตรวจเช็ค IGBT.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" data-cat="basics">
+    <div class="section-subtitle">🔌 <span class="th-only">ไฟฟ้าเบื้องต้น</span><span class="en-only">Electricity Basics</span></div>
+    <div class="grid-2">
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง แหล่งกำเนิดและประเภทไฟฟ้.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">แหล่งกำเนิดและประเภทไฟฟ้า</span><span class="en-only">Electricity Sources &amp; Types</span></div>
+          <div class="pdf-sub"><span class="th-only">6 แหล่งกำเนิด • ไฟฟ้าสถิต • DC/AC</span><span class="en-only">6 sources • Static electricity • DC/AC</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง แหล่งกำเนิดและประเภทไฟฟ้.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง กฎของโอห์ม กำลังไฟฟ้า และ.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">กฎของโอห์ม กำลังไฟฟ้า และพลังงาน</span><span class="en-only">Ohm's Law, Power &amp; Energy</span></div>
+          <div class="pdf-sub">I=E/R • P=EI • W=Pt • <span class="th-only">การแปลงหน่วย</span><span class="en-only">Unit conversion</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง กฎของโอห์ม กำลังไฟฟ้า และ.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง วงจรไฟฟ้าและเซลล์ไฟฟ้า.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">วงจรไฟฟ้าและเซลล์ไฟฟ้า</span><span class="en-only">Electric Circuits &amp; Cells</span></div>
+          <div class="pdf-sub"><span class="th-only">วงจรไฟฟ้าพื้นฐาน • เซลล์ไฟฟ้า</span><span class="en-only">Basic circuits • Electric cells</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง วงจรไฟฟ้าและเซลล์ไฟฟ้า.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/บทที่ 2 วงจรความต้านทาน.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">วงจรความต้านทาน</span><span class="en-only">Resistance Circuits</span></div>
+          <div class="pdf-sub"><span class="th-only">อนุกรม • ขนาน • ผสม</span><span class="en-only">Series • Parallel • Mixed</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/บทที่ 2 วงจรความต้านทาน.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" data-cat="components">
+    <div class="section-subtitle">🔧 <span class="th-only">อุปกรณ์อิเล็กทรอนิกส์</span><span class="en-only">Electronic Components</span></div>
+    <div class="grid-2">
+      <div class="pdf-card" data-pdf="pdf/IGBT.pdf">
+        <div class="pdf-icon">⚡</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">IGBT (ทรานซิสเตอร์กำลัง)</span><span class="en-only">IGBT (Power Transistor)</span></div>
+          <div class="pdf-sub"><span class="th-only">ใบความรู้ IGBT • เกตแบบมอสเฟต + กระแสแบบ BJT • ใช้คู่กับบทเรียน <a href="igbt.html">IGBT</a></span><span class="en-only">IGBT knowledge sheet • MOSFET gate + BJT current path • pairs with the <a href="igbt.html">IGBT lesson</a></span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/IGBT.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง ตัวต้านทาน.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตัวต้านทาน (Resistor)</span><span class="en-only">Resistor</span></div>
+          <div class="pdf-sub"><span class="th-only">รหัสสี 4-5 แถบ • EIA96 • อนุกรม/ขนาน</span><span class="en-only">4-5 band color code • EIA96 • Series/Parallel</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง ตัวต้านทาน.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง ตัวเก็บประจุ.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตัวเก็บประจุ (Capacitor)</span><span class="en-only">Capacitor</span></div>
+          <div class="pdf-sub"><span class="th-only">ชนิด • รหัส • F/μF/nF/pF • อนุกรม/ขนาน</span><span class="en-only">Types • Code • F/μF/nF/pF • Series/Parallel</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง ตัวเก็บประจุ.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง ตัวเหนี่ยวนำและหม้อแปลงไ.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตัวเหนี่ยวนำและหม้อแปลงไฟฟ้า</span><span class="en-only">Inductor &amp; Transformer</span></div>
+          <div class="pdf-sub">Inductor • Transformer • H/mH/μH</div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง ตัวเหนี่ยวนำและหม้อแปลงไ.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/บทที่ 2 ไดโอด (1).pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ไดโอด (Diode)</span><span class="en-only">Diode</span></div>
+          <div class="pdf-sub"><span class="th-only">หลักการทำงาน • วงจรเรียงกระแส</span><span class="en-only">Working principle • Rectifier circuits</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/บทที่ 2 ไดโอด (1).pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/บทที่ 3 ซีเนอร์ไดโอด (4).pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ซีเนอร์ไดโอด (Zener Diode)</span><span class="en-only">Zener Diode</span></div>
+          <div class="pdf-sub"><span class="th-only">วงจรควบคุมแรงดัน • Zener Regulator</span><span class="en-only">Voltage control circuit • Zener Regulator</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/บทที่ 3 ซีเนอร์ไดโอด (4).pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ทรานวิสเตอรื.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ทรานซิสเตอร์ (Transistor)</span><span class="en-only">Transistor</span></div>
+          <div class="pdf-sub">BJT • NPN/PNP • <span class="th-only">วงจรขยาย/สวิตช์</span><span class="en-only">Amplifier/Switch circuits</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ทรานวิสเตอรื.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ทรานซิสเตอร์_2.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ทรานซิสเตอร์ — โครงสร้าง BJT (เพิ่มเติม)</span><span class="en-only">Transistor — BJT Structure (Part 2)</span></div>
+          <div class="pdf-sub"><span class="th-only">BJT • NPN/PNP • รอยต่อ P-N • ประวัติและหลักการ</span><span class="en-only">BJT • NPN/PNP • P-N junctions • History &amp; principles</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ทรานซิสเตอร์_2.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ไตแอด.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ไทรแอก (Triac)</span><span class="en-only">Triac</span></div>
+          <div class="pdf-sub">SCR • Triac • <span class="th-only">การควบคุมกำลัง</span><span class="en-only">Power control</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ไตแอด.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/รีเลย์.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">รีเลย์ (Relay)</span><span class="en-only">Relay</span></div>
+          <div class="pdf-sub"><span class="th-only">หลักการทำงาน • ชนิด • วงจรควบคุม</span><span class="en-only">Working principle • Types • Control circuits</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/รีเลย์.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/Electrical-Relay.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">รีเลย์ไฟฟ้า (Electrical Relay)</span><span class="en-only">Electrical Relay</span></div>
+          <div class="pdf-sub"><span class="th-only">โครงสร้าง • หลักการทำงาน • การใช้งาน</span><span class="en-only">Structure • Operating principle • Applications</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/Electrical-Relay.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/Sheet07_Relay.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ใบงานที่ 7 — รีเลย์</span><span class="en-only">Sheet 07 — Relay</span></div>
+          <div class="pdf-sub"><span class="th-only">ใบงานปฏิบัติ • วงจรรีเลย์</span><span class="en-only">Lab worksheet • Relay circuits</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/Sheet07_Relay.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/บทที่ 7 Transistor drive relay.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ทรานซิสเตอร์ขับรีเลย์</span><span class="en-only">Transistor Drive Relay</span></div>
+          <div class="pdf-sub">BJT → Relay • <span class="th-only">วงจรขับโหลด • ไดโอดป้องกัน</span><span class="en-only">Load drive circuit • Flyback diode</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/บทที่ 7 Transistor drive relay.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/วงจรเรียงกระแส.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">วงจรเรียงกระแส (Rectifier)</span><span class="en-only">Rectifier Circuits</span></div>
+          <div class="pdf-sub"><span class="th-only">ครึ่งคลื่น • เต็มคลื่น/บริดจ์ • ตัวเก็บประจุกรอง • ริปเปิล</span><span class="en-only">Half-wave • Full-wave/Bridge • Filter cap • Ripple</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/วงจรเรียงกระแส.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" data-cat="motors">
+    <div class="section-subtitle">⚙️ <span class="th-only">มอเตอร์และวงจร</span><span class="en-only">Motors &amp; Circuits</span></div>
+    <div class="grid-2">
+      <div class="pdf-card" data-pdf="pdf/บทที่ 2 หลักการของมมอเตอร์.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">หลักการของมอเตอร์</span><span class="en-only">Motor Principles</span></div>
+          <div class="pdf-sub"><span class="th-only">หลักการ Electromagnetic • ชนิดมอเตอร์</span><span class="en-only">Electromagnetic principle • Motor types</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/บทที่ 2 หลักการของมมอเตอร์.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/บทที่ 4 มอเตอร์ไฟฟ้ากระแสตรง.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">มอเตอร์ไฟฟ้ากระแสตรง (DC Motor)</span><span class="en-only">DC Motor</span></div>
+          <div class="pdf-sub"><span class="th-only">โครงสร้าง • การควบคุมความเร็ว</span><span class="en-only">Structure • Speed control</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/บทที่ 4 มอเตอร์ไฟฟ้ากระแสตรง.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง มอเตอร์และการควบคุมเบื้อ.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">มอเตอร์และการควบคุมเบื้องต้น</span><span class="en-only">Motor &amp; Basic Control</span></div>
+          <div class="pdf-sub"><span class="th-only">การสตาร์ท • การหยุด • การกลับทิศ</span><span class="en-only">Starting • Stopping • Reversing</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง มอเตอร์และการควบคุมเบื้อ.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง วงจรอิเล็กทรอนิกส์เบื้อง.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">วงจรอิเล็กทรอนิกส์เบื้องต้น</span><span class="en-only">Basic Electronic Circuits</span></div>
+          <div class="pdf-sub"><span class="th-only">วงจรพื้นฐาน • การวิเคราะห์วงจร</span><span class="en-only">Basic circuits • Circuit analysis</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง วงจรอิเล็กทรอนิกส์เบื้อง.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/relay-step-motor.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">รีเลย์และสเต็ปมอเตอร์</span><span class="en-only">Relay &amp; Step Motor</span></div>
+          <div class="pdf-sub">Relay • Stepper Motor • <span class="th-only">วงจรควบคุม</span><span class="en-only">Control circuit</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/relay-step-motor.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" data-cat="safety">
+    <div class="section-subtitle">🛡️ <span class="th-only">ความปลอดภัยและเครื่องมือ</span><span class="en-only">Safety &amp; Tools</span></div>
+    <div class="grid-2">
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหาเรื่อง ระบบความปลอดภัยในงานไฟฟ้.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ระบบความปลอดภัยในงานไฟฟ้า</span><span class="en-only">Electrical Safety Systems</span></div>
+          <div class="pdf-sub"><span class="th-only">กฎความปลอดภัย • การป้องกันอันตราย</span><span class="en-only">Safety rules • Hazard prevention</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหาเรื่อง ระบบความปลอดภัยในงานไฟฟ้.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหาเรื่อง อุปกรณ์ป้องกันอันตรายจาก.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">อุปกรณ์ป้องกันอันตรายจากไฟฟ้า</span><span class="en-only">Electrical Protection Devices</span></div>
+          <div class="pdf-sub">PPE • Fuse • Circuit Breaker • <span class="th-only">สายดิน</span><span class="en-only">Ground wire</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหาเรื่อง อุปกรณ์ป้องกันอันตรายจาก.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง เครื่องมือวัดไฟฟ้าเบื้อง.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">เครื่องมือวัดไฟฟ้าเบื้องต้น</span><span class="en-only">Basic Electrical Measuring Instruments</span></div>
+          <div class="pdf-sub"><span class="th-only">Multimeter อนาล็อก/ดิจิตัล • DCV/ACV/Ω</span><span class="en-only">Analog/Digital Multimeter • DCV/ACV/Ω</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง เครื่องมือวัดไฟฟ้าเบื้อง.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/ใบเนื้อหา เรื่อง อุปกรณ์เกี่ยวข้องในงานไฟ.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">อุปกรณ์เกี่ยวข้องในงานไฟฟ้า</span><span class="en-only">Electrical Work Equipment</span></div>
+          <div class="pdf-sub"><span class="th-only">เครื่องมือช่าง • อุปกรณ์ประกอบ</span><span class="en-only">Hand tools • Accessories</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/ใบเนื้อหา เรื่อง อุปกรณ์เกี่ยวข้องในงานไฟ.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/การบัดกรี.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">การบัดกรี (Soldering)</span><span class="en-only">Soldering</span></div>
+          <div class="pdf-sub"><span class="th-only">เครื่องมือ • 4 ขั้นตอน • รอยบัดกรีที่ดี</span><span class="en-only">Equipment • 4 steps • Good solder joints</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/การบัดกรี.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" data-cat="advanced">
+    <div class="section-subtitle">📡 <span class="th-only">เครื่องมือวัดขั้นสูง</span><span class="en-only">Advanced Measuring Instruments</span></div>
+    <div class="grid-2">
+      <div class="pdf-card" data-pdf="pdf/บทที่ 6 ออสซิลโลสโคป.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ออสซิลโลสโคป (Oscilloscope)</span><span class="en-only">Oscilloscope</span></div>
+          <div class="pdf-sub"><span class="th-only">โครงสร้าง CRT • การอ่านค่า • ตัวอย่างการวัด</span><span class="en-only">CRT structure • Reading waveforms • Measurement examples</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/บทที่ 6 ออสซิลโลสโคป.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/testcomponan.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตัวอย่างกราฟทดสอบอุปกรณ์ (I-V Curve)</span><span class="en-only">Component Test Graphs (I-V Curves)</span></div>
+          <div class="pdf-sub"><span class="th-only">วงจร Octopus • โหมด X-Y • อุปกรณ์ดี/เสีย 11 กรณี</span><span class="en-only">Octopus circuit • X-Y mode • 11 good/faulty component cases</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/testcomponan.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/บทที่ 7 เครื่องกำเนิดสัญญาณ.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">เครื่องกำเนิดสัญญาณ (Signal Generator)</span><span class="en-only">Signal Generator</span></div>
+          <div class="pdf-sub"><span class="th-only">คลื่นซายน์/สแควร์/ไตรแองเกิล • ย่านความถี่ • การใช้งาน</span><span class="en-only">Sine/Square/Triangle • Frequency range • Operation</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/บทที่ 7 เครื่องกำเนิดสัญญาณ.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/PPT-wave.pdf">
+        <div class="pdf-icon">📄</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">รูปแบบคลื่นสัญญาณ (Waveforms)</span><span class="en-only">Waveforms (PPT)</span></div>
+          <div class="pdf-sub"><span class="th-only">คลื่นไซน์ • คลื่นสแควร์ • การวิเคราะห์สัญญาณ</span><span class="en-only">Sine wave • Square wave • Signal analysis</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/PPT-wave.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" data-cat="repair">
+    <div class="section-subtitle">🛠️ <span class="th-only">งานซ่อม</span><span class="en-only">Repair</span></div>
+    <div class="grid-2">
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_มอเตอร์พัดลมไฟฟ้า.pdf">
+        <div class="pdf-icon">🌀</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คมอเตอร์พัดลมไฟฟ้า</span><span class="en-only">Checking an Electric Fan Motor</span></div>
+          <div class="pdf-sub"><span class="th-only">มอเตอร์คาปาซิเตอร์รัน • วงจรพัดลม • สวิตช์ปรับความเร็ว • ตรวจเช็ค/ซ่อม</span><span class="en-only">Capacitor-run motor • Fan wiring • Speed switch • Troubleshooting</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_มอเตอร์พัดลมไฟฟ้า.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_เตาไฟฟ้า.pdf">
+        <div class="pdf-icon">🔥</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คเตาแม่เหล็กไฟฟ้า (Induction) — ทฤษฎีขั้นสูงและการแก้ปัญหา</span><span class="en-only">Checking an Induction Stove — Advanced Theory &amp; Troubleshooting</span></div>
+          <div class="pdf-sub"><span class="th-only">วงจรเรียงกระแส • IGBT • Resonance • รหัส Error พร้อมวิธีไล่ซ่อม</span><span class="en-only">Rectifier stage • IGBT • Resonance • Error codes with a repair walkthrough</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_เตาไฟฟ้า.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_วงจรภาคจ่ายไฟสวิตชิ่ง.pdf">
+        <div class="pdf-icon">⚡</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็ควงจรภาคจ่ายไฟสวิตชิ่ง (LNK304) ในแผงวงจรพัดลม</span><span class="en-only">Checking the Switching Power Supply (LNK304) on a Fan Control Board</span></div>
+          <div class="pdf-sub"><span class="th-only">แหล่งจ่ายไฟสวิตชิ่ง 220VAC → 5VDC • ไอซี LNK304 • วิเคราะห์อาการ "เปิดไม่ติด กดไม่ได้"</span><span class="en-only">220 VAC → 5 VDC switching supply • LNK304 IC • Diagnosing a fan board that will not power up</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_วงจรภาคจ่ายไฟสวิตชิ่ง.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_ไมโครเวฟ_คัมภีร์ช่างวิเคราะห์และตรวจซ่อมเตาไมโค.pdf">
+        <div class="pdf-icon">📡</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คเตาไมโครเวฟ — คัมภีร์ช่างวิเคราะห์และตรวจซ่อม</span><span class="en-only">Checking a Microwave Oven — The Technician&#39;s Diagnostic &amp; Repair Guide</span></div>
+          <div class="pdf-sub"><span class="th-only">หลักการทำงาน • แมกนีตรอน • วิเคราะห์อาการเสีย • ขั้นตอนตรวจซ่อม</span><span class="en-only">Operating principle • Magnetron • Fault analysis • Repair procedure</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_ไมโครเวฟ_คัมภีร์ช่างวิเคราะห์และตรวจซ่อมเตาไมโค.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_ไมโครเวฟ_วงจรเตาไมโครเวฟ (Schematic Diagram).pdf">
+        <div class="pdf-icon">📐</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คเตาไมโครเวฟ — วงจรเตาไมโครเวฟ (Schematic Diagram)</span><span class="en-only">Checking a Microwave Oven — Schematic Diagram</span></div>
+          <div class="pdf-sub"><span class="th-only">ผังวงจรตามสัญลักษณ์ • ไล่วงจรจากปลั๊กถึงแมกนีตรอน • สวิตช์นิรภัยประตู</span><span class="en-only">Symbol-level schematic • Tracing plug to magnetron • Door interlock switches</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_ไมโครเวฟ_วงจรเตาไมโครเวฟ (Schematic Diagram).pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_ไมโครเวฟ_Pictorial Wiring Diagram.pdf">
+        <div class="pdf-icon">🔌</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คเตาไมโครเวฟ — ผังการเดินสายจริง (Pictorial Wiring Diagram)</span><span class="en-only">Checking a Microwave Oven — Pictorial Wiring Diagram</span></div>
+          <div class="pdf-sub"><span class="th-only">ตำแหน่งอุปกรณ์จริงในตัวเครื่อง • สีสาย • จุดต่อสายแต่ละขา</span><span class="en-only">Real part locations inside the unit • Wire colours • Terminal connections</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_ไมโครเวฟ_Pictorial Wiring Diagram.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_ไมโครเวฟ_HV Circuit.pdf">
+        <div class="pdf-icon">⚠️</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คเตาไมโครเวฟ — วงจรไฟแรงสูง (HV Circuit)</span><span class="en-only">Checking a Microwave Oven — High-Voltage (HV) Circuit</span></div>
+          <div class="pdf-sub"><span class="th-only">หม้อแปลง HV • ไดโอด/คาปาซิเตอร์ไฟแรงสูง • วงจรทวีแรงดัน • การคายประจุก่อนซ่อม</span><span class="en-only">HV transformer • HV diode/capacitor • Voltage doubler • Discharging before service</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_ไมโครเวฟ_HV Circuit.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_วงจรหม้อหุงข้าวไฟฟ้า.pdf">
+        <div class="pdf-icon">🍚</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็ควงจรหม้อหุงข้าวไฟฟ้า (รุ่นธรรมดา)</span><span class="en-only">Checking a Rice Cooker Circuit (Basic Model)</span></div>
+          <div class="pdf-sub"><span class="th-only">ไล่สาย L/N/สายดิน • เทอร์มอลฟิวส์ • แม่เหล็กสวิตช์ Cook/Warm • ฮีตเตอร์ 3 ทิศทาง (3D) • ใช้คู่กับบทเรียน <a href="rice-cooker.html">หม้อหุงข้าว</a></span><span class="en-only">Tracing L/N/earth • Thermal fuse • Cook/Warm magnetic switch • 3D heating • pairs with the <a href="rice-cooker.html">Rice Cooker lesson</a></span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_วงจรหม้อหุงข้าวไฟฟ้า.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_วงจรหม้อหุงข้าวดิจิทัล.pdf">
+        <div class="pdf-icon">🔢</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็ควงจรหม้อหุงข้าวดิจิทัล — ลายแทงวงจร</span><span class="en-only">Checking a Digital Rice Cooker — Circuit Roadmap</span></div>
+          <div class="pdf-sub"><span class="th-only">เทียบสายไฟจริงกับสัญลักษณ์ในวงจร • จุด L/N/OUT/E บนแผงวงจร • รีเลย์หน้าสัมผัสติดค้าง • ใช้คู่กับบทเรียน <a href="rice-cooker.html">หม้อหุงข้าว</a></span><span class="en-only">Real wiring vs schematic symbols • L/N/OUT/E points on the PCB • Thermal fuse • Welded relay contacts</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_วงจรหม้อหุงข้าวดิจิทัล.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_วงจรหม้อหุงข้าว_บอร์ด.pdf">
+        <div class="pdf-icon">🧠</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คหม้อหุงข้าวดิจิทัล — แผงวงจรและระบบสมองกล</span><span class="en-only">Checking a Digital Rice Cooker — Boards &amp; Control System</span></div>
+          <div class="pdf-sub"><span class="th-only">แผงเพาเวอร์ (สวิตชิ่ง 5V + พาวเวอร์รีเลย์) • แผงหน้าจอ MCU + ปุ่มสัมผัส • สาย UART TX/RX • เทอร์มิสเตอร์ • ใช้คู่กับบทเรียน <a href="rice-cooker.html">หม้อหุงข้าว</a></span><span class="en-only">Power board (5 V switching + power relay) • MCU display board with touch keys • UART TX/RX link • Thermistor • Splitting power-side from control-side faults</span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_วงจรหม้อหุงข้าว_บอร์ด.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_เครื่องซักผ้า.pdf">
+        <div class="pdf-icon">🧺</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คเครื่องซักผ้า — รวม 4 ใบในเล่มเดียว</span><span class="en-only">Checking a Washing Machine — Four Sheets in One</span></div>
+          <div class="pdf-sub"><span class="th-only">13 หน้า มีสารบัญกระโดดตามหัวข้อ • ใช้คู่กับบทเรียน <a href="washing-machine-twin.html">เครื่อง 2 ถังกลไก</a> · <a href="washing-machine-top.html">ฝาบนอินเวอร์เตอร์</a> · <a href="washing-machine-front.html">ฝาหน้า Direct Drive</a> (วงจรบอร์ดควบคุมอยู่ในหน้าฝาบน) • <a href="washing-machine.html">ไม่แน่ใจว่าเครื่องแบบไหน?</a></span><span class="en-only">13 pages with jump-to bookmarks • pairs with the <a href="washing-machine-twin.html">mechanical twin tub</a>, <a href="washing-machine-top.html">inverter top loader</a> and <a href="washing-machine-front.html">direct-drive front loader</a> lessons (the control-board section is on the top-loader page) • <a href="washing-machine.html">not sure which machine you have?</a></span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_เครื่องซักผ้า.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+      <div class="pdf-card" data-pdf="pdf/workshop/ตรวจเช็ค_เตารีดไฟฟ้า.pdf">
+        <div class="pdf-icon">🔌</div>
+        <div class="pdf-info">
+          <div class="pdf-title"><span class="th-only">ตรวจเช็คเตารีดไฟฟ้า — โครงสร้างและวงจรเตารีดแบบแห้ง</span><span class="en-only">Checking an Electric Iron — Dry Iron Structure &amp; Circuit</span></div>
+          <div class="pdf-sub"><span class="th-only">เทอร์โมสตัทไบเมทัล • เทอร์โมฟิวส์ • ฮีตเตอร์นิโครม 40–80 Ω • หลอดนีออนคร่อมขั้วฮีตเตอร์ • คลินิกอาการเสีย • ปลั๊กหลอดโหลดก่อนเสียบไฟจริง • ใช้คู่กับบทเรียน <a href="iron.html">เตารีดไฟฟ้า</a></span><span class="en-only">Bimetal thermostat • Thermal fuse • 40–80 Ω nichrome element • Neon lamp across the element • Fault clinic • Series lamp test before mains • pairs with the <a href="iron.html">Electric Iron lesson</a></span></div>
+        </div>
+        <a class="pdf-dl" href="pdf/workshop/ตรวจเช็ค_เตารีดไฟฟ้า.pdf" download title="ดาวน์โหลด">⬇</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PDF Viewer Modal -->
+<div class="pdf-modal" id="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+  <div class="pdf-modal-box">
+    <div class="pdf-modal-header">
+      <span class="pdf-modal-title" id="pdf-modal-title"></span>
+      <div class="pdf-modal-actions">
+        <a class="pdf-modal-dl-btn" id="pdf-modal-dl" href="#" download>
+          <span class="th-only">⬇ ดาวน์โหลด</span>
+          <span class="en-only">⬇ Download</span>
+        </a>
+        <button class="pdf-modal-close" id="pdf-modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <iframe class="pdf-modal-iframe" id="pdf-modal-iframe" src="" title="PDF Preview"></iframe>
+    <div class="pdf-modal-note">
+      <span class="th-only">หากไฟล์ไม่แสดง ให้กดปุ่ม ⬇ ดาวน์โหลด เพื่อเปิดในโปรแกรมอ่าน PDF</span>
+      <span class="en-only">If the PDF does not display, click ⬇ Download to open in your PDF reader.</span>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong>
+  <strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong>
+</footer>
+<script>const CURRENT_PAGE='downloads';</script>
+<script src="js/nav.js"></script>
+<script src="js/downloads.js"></script>
+</body>
+</html>

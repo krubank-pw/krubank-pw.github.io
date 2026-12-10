@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="เครื่องกำเนิดสัญญาณ | สื่อการเรียนการสอน" data-title-en="Signal Generator | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เครื่องกำเนิดสัญญาณ | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.wave-svg-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0 0.5rem;
+  overflow-x: auto;
+}
+.wave-svg-wrap svg {
+  max-width: 100%;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.step-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--primary);
+}
+.step-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--primary);
+}
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: steps;
+}
+.step-list li {
+  counter-increment: steps;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.93rem;
+}
+.step-list li:last-child { border-bottom: none; }
+.step-list li::before {
+  content: counter(steps);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+.example-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (max-width: 640px) { .example-pair { grid-template-columns: 1fr; } }
+.wave-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-anchor: middle;
+  font-family: 'Anuphan', sans-serif;
+}
+/* ── Interactive Waveform Generator ── */
+.sg-wrap { display:grid; grid-template-columns:1fr 285px; gap:1.25rem; align-items:start; }
+@media (max-width:860px){ .sg-wrap{ grid-template-columns:1fr; } }
+.sg-screen { width:100%; height:auto; display:block; border-radius:12px; background:#08131a; border:1px solid var(--border); box-shadow:inset 0 2px 16px rgba(0,0,0,.55); }
+.sg-panel { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:.9rem 1rem; }
+.sg-waves { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:1rem; }
+.sg-wave-btn { flex:1; min-width:58px; padding:.5rem .3rem; border:2px solid var(--border); background:var(--bg); border-radius:10px; cursor:pointer; font-family:inherit; font-size:.78rem; font-weight:600; color:var(--text-light); transition:all .18s; }
+.sg-wave-btn:hover { border-color:var(--primary); color:var(--primary); }
+.sg-wave-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 4px 12px rgba(37,99,235,.25); }
+.sg-ctrl { margin-bottom:.8rem; }
+.sg-ctrl.disabled { opacity:.4; pointer-events:none; }
+.sg-ctrl-row { display:flex; justify-content:space-between; align-items:center; font-size:.84rem; font-weight:600; margin-bottom:.25rem; }
+.sg-ctrl-row span { color:var(--primary); font-size:.9rem; }
+.sg-ctrl input[type=range] { width:100%; cursor:pointer; accent-color:var(--primary); }
+.sg-readout { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin-top:1rem; }
+.sg-rb { background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:.45rem .6rem; text-align:center; }
+.sg-rb.s2 { grid-column:1/-1; }
+.sg-rl { font-size:.72rem; color:var(--text-light); margin-bottom:.12rem; }
+.sg-rv { font-size:1.02rem; font-weight:700; color:var(--text); }
+.sg-rb.hl .sg-rv { color:var(--primary); }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">📶</div>
+    <div>
+      <h1 class="th-only">เครื่องกำเนิดสัญญาณ (Signal Generator)</h1>
+      <h1 class="en-only">Signal Generator</h1>
+      <p class="th-only">Function Generator • รูปคลื่น • Amplitude • ความถี่</p>
+      <p class="en-only">Function Generator • Waveforms • Amplitude • Frequency</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ SECTION 1: วัตถุประสงค์ ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">วัตถุประสงค์การเรียนรู้</span>
+      <span class="en-only">Learning Objectives</span>
+    </div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li>บอกชนิดของเครื่องกำเนิดสัญญาณได้</li>
+        <li>อธิบายคุณลักษณะของ Function Generator ที่ดีได้</li>
+        <li>ตั้งค่าแรงดันและความถี่ของสัญญาณที่กำเนิดจาก Function Generator ได้</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li>Identify types of signal generators</li>
+        <li>Describe the characteristics of a good function generator</li>
+        <li>Set the voltage amplitude and frequency output of a function generator</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 2: ชนิดของเครื่องกำเนิดสัญญาณ ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">เครื่องกำเนิดสัญญาณ 5 ชนิด</span>
+      <span class="en-only">Five Types of Signal Generators</span>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><span class="th-only">ชนิด</span><span class="en-only">Type</span></th>
+            <th><span class="th-only">ย่านความถี่</span><span class="en-only">Frequency Range</span></th>
+            <th><span class="th-only">การใช้งาน</span><span class="en-only">Application</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><span class="th-only"><strong>AF Generator</strong><br>(เครื่องกำเนิดสัญญาณความถี่เสียง)</span><span class="en-only"><strong>AF Generator</strong><br>(Audio Frequency Generator)</span></td>
+            <td>20 Hz – 20 kHz</td>
+            <td><span class="th-only">ทดสอบเครื่องเสียง วงจรเสียง</span><span class="en-only">Audio equipment and audio circuit testing</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><span class="th-only"><strong>RF Generator</strong><br>(เครื่องกำเนิดสัญญาณความถี่วิทยุ)</span><span class="en-only"><strong>RF Generator</strong><br>(Radio Frequency Generator)</span></td>
+            <td>100 kHz – 3 GHz+</td>
+            <td><span class="th-only">ทดสอบวิทยุ, เสาอากาศ, สื่อสาร</span><span class="en-only">Radio, antenna, and communications testing</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><span class="th-only"><strong>Function Generator</strong><br>(ฟังก์ชันเจเนอเรเตอร์)</span><span class="en-only"><strong>Function Generator</strong></span></td>
+            <td>0.01 Hz – 10 MHz+</td>
+            <td><span class="th-only">ห้องปฏิบัติการ กำเนิดรูปคลื่นหลายแบบ</span><span class="en-only">Lab use; generates multiple waveform types</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><span class="th-only"><strong>Pulse Generator</strong><br>(พัลส์เจเนอเรเตอร์)</span><span class="en-only"><strong>Pulse Generator</strong></span></td>
+            <td><span class="th-only">ขึ้นอยู่กับรุ่น</span><span class="en-only">Model-dependent</span></td>
+            <td><span class="th-only">ทดสอบวงจรดิจิตัล, ไมโครคอนโทรลเลอร์</span><span class="en-only">Digital circuit and microcontroller testing</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><span class="th-only"><strong>Sweep Generator</strong><br>(สวีปเจเนอเรเตอร์)</span><span class="en-only"><strong>Sweep Generator</strong></span></td>
+            <td><span class="th-only">สแกนช่วงความถี่</span><span class="en-only">Frequency sweep range</span></td>
+            <td><span class="th-only">ทดสอบตัวกรองความถี่ (Filter)</span><span class="en-only">Filter and frequency response testing</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 3: รูปคลื่นสัญญาณ ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">รูปคลื่นสัญญาณที่กำเนิดได้</span>
+      <span class="en-only">Generated Waveform Types</span>
+    </div>
+    <div class="card">
+      <p class="th-only" style="margin-bottom:0.75rem;">Function Generator สามารถกำเนิดรูปคลื่นสัญญาณได้หลายแบบ ดังนี้</p>
+      <p class="en-only" style="margin-bottom:0.75rem;">A Function Generator can produce several waveform types as shown below:</p>
+
+      <!-- Waveform SVG: 4 panels in a row -->
+      <div class="wave-svg-wrap">
+        <svg viewBox="0 0 620 152" width="620" height="152" xmlns="http://www.w3.org/2000/svg" aria-label="Four waveform types: Sine, Square, Triangle, Sawtooth">
+          <defs>
+            <filter id="wglow" x="-20%" y="-30%" width="140%" height="160%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <linearGradient id="gBlue"   x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+            <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset="1" stop-color="#ffedd5"/></linearGradient>
+            <linearGradient id="gGreen"  x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0fdf4"/><stop offset="1" stop-color="#dcfce7"/></linearGradient>
+            <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf5ff"/><stop offset="1" stop-color="#f3e8ff"/></linearGradient>
+          </defs>
+
+          <!-- Panel backgrounds -->
+          <rect x="5"   y="6" width="145" height="108" rx="10" fill="url(#gBlue)"   stroke="#bfdbfe" stroke-width="1.5"/>
+          <rect x="160" y="6" width="145" height="108" rx="10" fill="url(#gOrange)" stroke="#fed7aa" stroke-width="1.5"/>
+          <rect x="315" y="6" width="145" height="108" rx="10" fill="url(#gGreen)"  stroke="#bbf7d0" stroke-width="1.5"/>
+          <rect x="470" y="6" width="145" height="108" rx="10" fill="url(#gPurple)" stroke="#e9d5ff" stroke-width="1.5"/>
+
+          <!-- Center reference lines -->
+          <line x1="19"  y1="60" x2="135" y2="60" stroke="#93c5fd" stroke-width="0.8" stroke-dasharray="4,3"/>
+          <line x1="174" y1="60" x2="290" y2="60" stroke="#fdba74" stroke-width="0.8" stroke-dasharray="4,3"/>
+          <line x1="329" y1="60" x2="445" y2="60" stroke="#86efac" stroke-width="0.8" stroke-dasharray="4,3"/>
+          <line x1="484" y1="60" x2="600" y2="60" stroke="#d8b4fe" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+          <!-- SINE (blue) — smooth cubic bezier, 2 cycles -->
+          <path fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" filter="url(#wglow)"
+            d="M19,60 C28.67,12 38.33,12 48,60 C57.67,108 67.33,108 77,60 C86.67,12 96.33,12 106,60 C115.67,108 125.33,108 135,60"/>
+
+          <!-- SQUARE (orange) — 2 cycles -->
+          <path fill="none" stroke="#f97316" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt" filter="url(#wglow)"
+            d="M174,24 H203 V96 H232 V24 H261 V96 H290"/>
+
+          <!-- TRIANGLE (green) — 2 cycles -->
+          <path fill="none" stroke="#10b981" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#wglow)"
+            d="M329,60 L343.5,24 L358,60 L372.5,96 L387,60 L401.5,24 L416,60 L430.5,96 L445,60"/>
+
+          <!-- SAWTOOTH (purple) — 2 cycles, ramp up + vertical drop -->
+          <path fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#wglow)"
+            d="M484,96 L542,24 L542,96 L600,24 L600,96"/>
+
+          <!-- EN labels -->
+          <text x="77"  y="132" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="700" font-family="'Anuphan',sans-serif">Sine</text>
+          <text x="232" y="132" text-anchor="middle" fill="#c2410c" font-size="12.5" font-weight="700" font-family="'Anuphan',sans-serif">Square</text>
+          <text x="387" y="132" text-anchor="middle" fill="#047857" font-size="12.5" font-weight="700" font-family="'Anuphan',sans-serif">Triangle</text>
+          <text x="542" y="132" text-anchor="middle" fill="#6d28d9" font-size="12.5" font-weight="700" font-family="'Anuphan',sans-serif">Sawtooth</text>
+
+          <!-- TH sub-labels -->
+          <text x="77"  y="147" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-family="'Anuphan',sans-serif" class="th-only">คลื่นไซน์</text>
+          <text x="232" y="147" text-anchor="middle" fill="#c2410c" font-size="10.5" font-family="'Anuphan',sans-serif" class="th-only">คลื่นสี่เหลี่ยม</text>
+          <text x="387" y="147" text-anchor="middle" fill="#047857" font-size="10.5" font-family="'Anuphan',sans-serif" class="th-only">คลื่นสามเหลี่ยม</text>
+          <text x="542" y="147" text-anchor="middle" fill="#6d28d9" font-size="10.5" font-family="'Anuphan',sans-serif" class="th-only">คลื่นฟันเลื่อย</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 4: โครงสร้าง Function Generator ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">โครงสร้างภายในของ Function Generator</span>
+      <span class="en-only">Internal Structure of a Function Generator</span>
+    </div>
+    <div class="card">
+      <p class="th-only" style="margin-bottom:1rem;">Function Generator มี <strong>7 ส่วนสำคัญ</strong> ในวงจรภายใน</p>
+      <p class="en-only" style="margin-bottom:1rem;">A Function Generator has <strong>7 key internal circuit sections</strong></p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><span class="th-only">ชื่อส่วนประกอบ</span><span class="en-only">Component Name</span></th>
+            <th><span class="th-only">หน้าที่</span><span class="en-only">Function</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><span class="th-only">วงจรปรับความถี่</span><span class="en-only">Frequency Control Network</span></td>
+            <td><span class="th-only">กำหนดความถี่ของสัญญาณที่ต้องการ</span><span class="en-only">Sets the desired output frequency</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><span class="th-only">แหล่งจ่ายกระแสคงที่ (Constant Current Source)</span><span class="en-only">Constant Current Source (×2)</span></td>
+            <td><span class="th-only">จ่ายกระแสคงที่ให้วงจรอินติเกรเตอร์ทำงานได้</span><span class="en-only">Provides stable current for integrator operation</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><span class="th-only">วงจรอินติเกรเตอร์ (Integrator)</span><span class="en-only">Integrator Circuit</span></td>
+            <td><span class="th-only">กำเนิดคลื่นสามเหลี่ยม (Triangle wave)</span><span class="en-only">Generates triangle wave</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><span class="th-only">วงจรมัลติไวเบรเตอร์ (Multi-vibrator)</span><span class="en-only">Multi-vibrator Circuit</span></td>
+            <td><span class="th-only">กำเนิดคลื่นสี่เหลี่ยม (Square wave)</span><span class="en-only">Generates square wave</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><span class="th-only">วงจรขยายเอาต์พุต (Output Amplifier)</span><span class="en-only">Output Amplifier (×2)</span></td>
+            <td><span class="th-only">ปรับขนาดแอมพลิจูด 0.1V<sub>P-P</sub> ถึง 10V<sub>P-P</sub></span><span class="en-only">Adjusts amplitude from 0.1V<sub>P-P</sub> to 10V<sub>P-P</sub></span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><span class="th-only">สวิตช์เลือกสัญญาณ (Selector Switch)</span><span class="en-only">Selector Switch</span></td>
+            <td><span class="th-only">เลือกชนิดรูปคลื่นที่ต้องการส่งออก</span><span class="en-only">Selects the desired output waveform type</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><span class="th-only">วงจรเปลี่ยนรูปคลื่น (Shaping Circuit)</span><span class="en-only">Shaping Circuit</span></td>
+            <td><span class="th-only">แปลงคลื่นสามเหลี่ยมเป็นคลื่นไซน์ โดยใช้ R + Diode</span><span class="en-only">Converts triangle to sine wave using R + Diode network</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 5: คุณสมบัติที่ดี ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">คุณสมบัติที่ดีของ Function Generator</span>
+      <span class="en-only">Characteristics of a Good Function Generator</span>
+    </div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li>ปรับความถี่ได้กว้าง <strong>1 Hz – 1 MHz</strong> ค่าความถี่คงที่และแม่นยำ อ่านค่าได้ชัดเจน</li>
+        <li>สัญญาณ <strong>ไม่ผิดเพี้ยน (low distortion)</strong> ไม่มีสัญญาณรบกวน (low noise)</li>
+        <li>ปรับ <strong>Amplitude</strong> ได้ต่อเนื่องตั้งแต่ต่ำสุดถึงสูงสุด</li>
+        <li>เลือกรูปคลื่นได้หลายแบบ: <strong>Sine, Triangle, Sawtooth, Square, Pulse</strong></li>
+        <li>มีความต้านทานเอาต์พุต <strong>50 Ω</strong> มาตรฐาน ลดการสูญเสียกำลัง</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li>Wide frequency range <strong>1 Hz – 1 MHz</strong> with stable, accurate, readable frequency</li>
+        <li>Signal has <strong>low distortion</strong> and <strong>low noise</strong></li>
+        <li>Continuously adjustable <strong>Amplitude</strong> from minimum to maximum</li>
+        <li>Multiple waveform selections: <strong>Sine, Triangle, Sawtooth, Square, Pulse</strong></li>
+        <li>Standard <strong>50 Ω</strong> output impedance to minimize power loss</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 6: พารามิเตอร์สำคัญ ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">พารามิเตอร์สำคัญของสัญญาณ</span>
+      <span class="en-only">Key Signal Parameters</span>
+    </div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+
+        <div>
+          <div class="section-subtitle" style="margin-top:0;">
+            <span class="th-only">ความถี่ &amp; คาบเวลา</span><span class="en-only">Frequency &amp; Period</span>
+          </div>
+          <p class="th-only" style="font-size:.9rem;color:var(--text-light);margin:.3rem 0 .5rem;">
+            <strong>ความถี่ (f)</strong> = จำนวนรอบต่อวินาที (Hz) • <strong>คาบ (T)</strong> = เวลาต่อ 1 รอบ (s)
+          </p>
+          <p class="en-only" style="font-size:.9rem;color:var(--text-light);margin:.3rem 0 .5rem;">
+            <strong>Frequency (f)</strong> = cycles per second (Hz) • <strong>Period (T)</strong> = time per cycle (s)
+          </p>
+          <div class="formula-box" style="margin:.4rem 0;padding:.6rem .9rem;"><div class="formula" style="font-size:1rem;">f = 1 / T</div></div>
+          <div class="formula-box" style="margin:.4rem 0;padding:.6rem .9rem;"><div class="formula" style="font-size:1rem;">T = 1 / f</div></div>
+        </div>
+
+        <div>
+          <div class="section-subtitle" style="margin-top:0;">
+            <span class="th-only">ขนาดสัญญาณ (Amplitude)</span><span class="en-only">Amplitude</span>
+          </div>
+          <p class="th-only" style="font-size:.9rem;color:var(--text-light);margin:.3rem 0 .5rem;">
+            <strong>V<sub>P-P</sub></strong> = ยอดถึงยอด • <strong>V<sub>p</sub></strong> = ยอดถึงศูนย์ • <strong>V<sub>rms</sub></strong> = ค่าประสิทธิผล
+          </p>
+          <p class="en-only" style="font-size:.9rem;color:var(--text-light);margin:.3rem 0 .5rem;">
+            <strong>V<sub>P-P</sub></strong> = peak-to-peak • <strong>V<sub>p</sub></strong> = peak • <strong>V<sub>rms</sub></strong> = effective value
+          </p>
+          <div class="formula-box" style="margin:.4rem 0;padding:.6rem .9rem;"><div class="formula" style="font-size:1rem;">V<sub>p</sub> = V<sub>P-P</sub> / 2</div></div>
+          <div class="formula-box" style="margin:.4rem 0;padding:.6rem .9rem;"><div class="formula" style="font-size:.95rem;">V<sub>rms</sub> = V<sub>p</sub> / √2 <span style="font-size:.8rem;color:var(--text-light);">(sine)</span></div></div>
+        </div>
+
+        <div>
+          <div class="section-subtitle" style="margin-top:0;">
+            <span class="th-only">Duty Cycle &amp; DC Offset</span><span class="en-only">Duty Cycle &amp; DC Offset</span>
+          </div>
+          <p class="th-only" style="font-size:.9rem;color:var(--text-light);margin:.3rem 0 .5rem;">
+            <strong>Duty Cycle</strong> = สัดส่วนเวลาที่สัญญาณอยู่ระดับสูง (สำคัญกับคลื่นสี่เหลี่ยม/พัลส์)
+          </p>
+          <p class="en-only" style="font-size:.9rem;color:var(--text-light);margin:.3rem 0 .5rem;">
+            <strong>Duty Cycle</strong> = fraction of time the signal is high (key for square/pulse)
+          </p>
+          <div class="formula-box" style="margin:.4rem 0;padding:.6rem .9rem;"><div class="formula" style="font-size:.95rem;">D = (t<sub>on</sub> / T) × 100%</div></div>
+          <p class="th-only" style="font-size:.86rem;color:var(--text-light);margin:.5rem 0 0;">
+            <strong>DC Offset</strong> เลื่อนทั้งสัญญาณขึ้น/ลง → V<sub>max</sub> = Offset + V<sub>p</sub>
+          </p>
+          <p class="en-only" style="font-size:.86rem;color:var(--text-light);margin:.5rem 0 0;">
+            <strong>DC Offset</strong> shifts the whole signal up/down → V<sub>max</sub> = Offset + V<sub>p</sub>
+          </p>
+        </div>
+      </div>
+
+      <!-- Vrms / Vavg table per waveform -->
+      <div class="table-wrap" style="margin-top:1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="th-only">รูปคลื่น</span><span class="en-only">Waveform</span></th>
+              <th>V<sub>rms</sub></th>
+              <th><span class="th-only">V<sub>avg</sub> (เต็มคลื่น)</span><span class="en-only">V<sub>avg</sub> (full-wave)</span></th>
+              <th><span class="th-only">หมายเหตุ</span><span class="en-only">Note</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="th-only">ไซน์ (Sine)</span><span class="en-only">Sine</span></td>
+              <td>V<sub>p</sub> / √2 ≈ 0.707 V<sub>p</sub></td>
+              <td>0.637 V<sub>p</sub></td>
+              <td><span class="th-only">ใช้มากที่สุด</span><span class="en-only">Most common</span></td>
+            </tr>
+            <tr>
+              <td><span class="th-only">สี่เหลี่ยม (Square)</span><span class="en-only">Square</span></td>
+              <td>V<sub>p</sub></td>
+              <td>V<sub>p</sub></td>
+              <td><span class="th-only">V<sub>rms</sub> = V<sub>p</sub> (duty 50%)</span><span class="en-only">V<sub>rms</sub> = V<sub>p</sub> at 50% duty</span></td>
+            </tr>
+            <tr>
+              <td><span class="th-only">สามเหลี่ยม (Triangle)</span><span class="en-only">Triangle</span></td>
+              <td>V<sub>p</sub> / √3 ≈ 0.577 V<sub>p</sub></td>
+              <td>0.5 V<sub>p</sub></td>
+              <td><span class="th-only">—</span><span class="en-only">—</span></td>
+            </tr>
+            <tr>
+              <td><span class="th-only">ฟันเลื่อย (Sawtooth)</span><span class="en-only">Sawtooth</span></td>
+              <td>V<sub>p</sub> / √3 ≈ 0.577 V<sub>p</sub></td>
+              <td>0.5 V<sub>p</sub></td>
+              <td><span class="th-only">—</span><span class="en-only">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 7: Interactive Waveform Generator ============ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">⚡ ทดลองปรับสัญญาณ (โต้ตอบได้)</span>
+      <span class="en-only">⚡ Interactive Waveform Generator</span>
+    </div>
+    <div class="card" style="padding:1.25rem;">
+      <div class="sg-wrap">
+        <div>
+          <canvas id="sg-canvas" class="sg-screen"></canvas>
+          <p class="th-only" style="font-size:.8rem;color:var(--text-light);margin:.6rem 0 0;text-align:center;">
+            จอจำลองออสซิลโลสโคป — ฐานเวลาคงที่ 0.2 ms/div, แนวตั้ง 2.5 V/div • เปลี่ยนความถี่เพื่อดูจำนวนรอบที่เปลี่ยนไป
+          </p>
+          <p class="en-only" style="font-size:.8rem;color:var(--text-light);margin:.6rem 0 0;text-align:center;">
+            Simulated oscilloscope screen — fixed 0.2 ms/div, 2.5 V/div • change frequency to see the number of cycles change
+          </p>
+        </div>
+        <div>
+          <div class="sg-panel">
+            <div style="font-weight:700;font-size:.9rem;margin-bottom:.7rem;color:var(--primary);">
+              <span class="th-only">⚙ ปรับค่า</span><span class="en-only">⚙ Adjust</span>
+            </div>
+            <div class="sg-waves">
+              <button class="sg-wave-btn active" data-wave="sine">∿<br><span class="th-only">ไซน์</span><span class="en-only">Sine</span></button>
+              <button class="sg-wave-btn" data-wave="square">⊓<br><span class="th-only">สี่เหลี่ยม</span><span class="en-only">Square</span></button>
+              <button class="sg-wave-btn" data-wave="triangle">△<br><span class="th-only">สามเหลี่ยม</span><span class="en-only">Triangle</span></button>
+              <button class="sg-wave-btn" data-wave="sawtooth">◺<br><span class="th-only">ฟันเลื่อย</span><span class="en-only">Saw</span></button>
+            </div>
+            <div class="sg-ctrl">
+              <div class="sg-ctrl-row"><label><span class="th-only">ความถี่</span><span class="en-only">Frequency</span></label><span id="sg-freq-val">2.00 kHz</span></div>
+              <input type="range" id="sg-freq" min="500" max="5000" step="100" value="2000">
+            </div>
+            <div class="sg-ctrl">
+              <div class="sg-ctrl-row"><label>Amplitude (V<sub>P-P</sub>)</label><span id="sg-amp-val">10 V</span></div>
+              <input type="range" id="sg-amp" min="2" max="14" step="1" value="10">
+            </div>
+            <div class="sg-ctrl disabled" id="sg-duty-ctrl">
+              <div class="sg-ctrl-row"><label>Duty Cycle</label><span id="sg-duty-val">50 %</span></div>
+              <input type="range" id="sg-duty" min="10" max="90" step="5" value="50">
+            </div>
+            <div class="sg-ctrl">
+              <div class="sg-ctrl-row"><label>DC Offset</label><span id="sg-offset-val">0 V</span></div>
+              <input type="range" id="sg-offset" min="-3" max="3" step="1" value="0">
+            </div>
+          </div>
+          <div class="sg-readout">
+            <div class="sg-rb hl"><div class="sg-rl"><span class="th-only">คาบ T</span><span class="en-only">Period T</span></div><div class="sg-rv" id="sg-r-T">0.50 ms</div></div>
+            <div class="sg-rb"><div class="sg-rl"><span class="th-only">ความถี่ f</span><span class="en-only">Freq f</span></div><div class="sg-rv" id="sg-r-f">2.00 kHz</div></div>
+            <div class="sg-rb"><div class="sg-rl">V<sub>P-P</sub></div><div class="sg-rv" id="sg-r-vpp">10.0 V</div></div>
+            <div class="sg-rb"><div class="sg-rl">V<sub>p</sub></div><div class="sg-rv" id="sg-r-vp">5.0 V</div></div>
+            <div class="sg-rb s2 hl"><div class="sg-rl">V<sub>rms</sub> = <span id="sg-r-vrms-f">V<sub>p</sub>/√2</span></div><div class="sg-rv" id="sg-r-vrms">3.54 V</div></div>
+            <div class="sg-rb"><div class="sg-rl">DC Offset</div><div class="sg-rv" id="sg-r-offset">0 V</div></div>
+            <div class="sg-rb"><div class="sg-rl">Duty</div><div class="sg-rv" id="sg-r-duty">—</div></div>
+            <div class="sg-rb s2"><div class="sg-rl"><span class="th-only">ฐานเวลา / แนวตั้ง</span><span class="en-only">Timebase / Vertical</span></div><div class="sg-rv" id="sg-r-tdiv" style="font-size:.82rem;">0.2 ms/div • 2.5 V/div</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+</main>
+
+<footer>
+  <strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong>
+  <strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong>
+</footer>
+<script>const CURRENT_PAGE='signal-generator';</script>
+<script src="js/nav.js"></script>
+<script src="js/signal-gen-sim.js"></script>
+</body>
+</html>

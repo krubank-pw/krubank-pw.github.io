@@ -1,23 +1,413 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-title-th="สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์" data-title-en="Teaching Materials: Electricity & Electronics">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>เรียน IoT & ESP32</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="hero"><div class="in">
-<h1>เรียน IoT & ESP32</h1>
-<p>บทเรียนภาษาไทยสำหรับเริ่มต้นกับบอร์ด ESP32 เรียนทีละบท พร้อมตัวอย่างและตารางให้ลองใช้</p>
-</div></header>
-<main>
-<div class="sec"><h2>📚 บทเรียน</h2></div>
-<div id="cards"></div>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="hero">
+  <h1 class="th-only">สื่อการเรียนการสอน<br>วิชาไฟฟ้าและอิเล็กทรอนิกส์</h1>
+  <h1 class="en-only">Teaching Materials<br>Electricity &amp; Electronics</h1>
+  <p class="th-only">ครอบคลุมทุกหัวข้อ — ทฤษฎี สูตร และเครื่องคิดเลขเชิงโต้ตอบ</p>
+  <p class="en-only">Covers all topics — theory, formulas, and interactive calculators</p>
+</div>
+
+<div class="container">
+
+  <!-- ข่าวสาร/อัปเดตล่าสุด (เนื้อหาถูกสร้างโดย announcements.js) -->
+  <div id="announcements" class="announcements"></div>
+
+  <!-- บทเรียน -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">📚 บทเรียน</span>
+      <span class="en-only">📚 Lessons</span>
+    </div>
+    <div class="section-subtitle"><span class="th-only">พื้นฐานไฟฟ้า</span><span class="en-only">Electrical Fundamentals</span></div>
+    <div class="grid-3">
+      <a class="topic-card topic-card-blue" href="electricity.html">
+        <span class="icon">⚡</span>
+        <h3 class="th-only">แหล่งกำเนิดและประเภทไฟฟ้า</h3>
+        <h3 class="en-only">Electricity Sources &amp; Types</h3>
+        <p class="th-only">6 แหล่งกำเนิด • โครงสร้างอะตอม • DC/AC</p>
+        <p class="en-only">6 sources • Atom structure • DC/AC</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="ohm.html">
+        <span class="icon">🔢</span>
+        <h3 class="th-only">กฎของโอห์ม กำลังและพลังงาน</h3>
+        <h3 class="en-only">Ohm's Law, Power &amp; Energy</h3>
+        <p class="th-only">I=E/R • P=EI • W=Pt • การแปลงหน่วย</p>
+        <p class="en-only">I=E/R • P=EI • W=Pt • Unit conversion</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="kirchhoff.html">
+        <span class="icon">🔗</span>
+        <h3 class="th-only">กฎของเคอร์ชฮอฟฟ์ (KVL/KCL)</h3>
+        <h3 class="en-only">Kirchhoff's Laws (KVL/KCL)</h3>
+        <p class="th-only">กฎกระแส • กฎแรงดัน • วงจร 2 ลูปโต้ตอบได้</p>
+        <p class="en-only">Current law • Voltage law • Interactive two-loop circuit</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="filter.html">
+        <span class="icon">📉</span>
+        <h3 class="th-only">ฟิลเตอร์และเรโซแนนซ์</h3>
+        <h3 class="en-only">Filters &amp; Resonance</h3>
+        <p class="th-only">ผ่านต่ำ • ผ่านสูง • −3 dB • RLC เรโซแนนซ์ + ซิม</p>
+        <p class="en-only">Low-pass • High-pass • −3 dB • RLC resonance + sim</p>
+      </a>
+    </div>
+
+    <div class="section-subtitle"><span class="th-only">อุปกรณ์อิเล็กทรอนิกส์</span><span class="en-only">Electronic Components</span></div>
+    <div class="grid-3">
+      <a class="topic-card topic-card-blue" href="resistor.html">
+        <span class="icon">🎨</span>
+        <h3 class="th-only">ตัวต้านทาน (Resistor)</h3>
+        <h3 class="en-only">Resistor</h3>
+        <p class="th-only">รหัสสี 4-5 แถบ • EIA96 • อนุกรม/ขนาน</p>
+        <p class="en-only">4-5 band color code • EIA96 • Series/Parallel</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="diode.html">
+        <span class="icon">💡</span>
+        <h3 class="th-only">ไดโอด (Diode)</h3>
+        <h3 class="en-only">Diode</h3>
+        <p class="th-only">PN Junction • LED • Zener • การอ่านขั้ว</p>
+        <p class="en-only">PN Junction • LED • Zener • Polarity reading</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="capacitor.html">
+        <span class="icon">🔋</span>
+        <h3 class="th-only">ตัวเก็บประจุ (Capacitor)</h3>
+        <h3 class="en-only">Capacitor</h3>
+        <p class="th-only">ชนิด • รหัส pF/nF/μF • อนุกรม/ขนาน</p>
+        <p class="en-only">Types • Code pF/nF/μF • Series/Parallel</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="transistor.html">
+        <span class="icon">🎚️</span>
+        <h3 class="th-only">ทรานซิสเตอร์ (Transistor)</h3>
+        <h3 class="en-only">Transistor</h3>
+        <p class="th-only">BJT • NPN/PNP • สวิตช์ & ขยายสัญญาณ • β</p>
+        <p class="en-only">BJT • NPN/PNP • Switch &amp; Amplifier • β</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="igbt.html">
+        <span class="icon">⚡</span>
+        <h3 class="th-only">IGBT (ทรานซิสเตอร์กำลัง)</h3>
+        <h3 class="en-only">IGBT (Power Transistor)</h3>
+        <p class="th-only">เกตมอสเฟต + กระแสแบบ BJT • ขับเกต 18V • ตรวจเช็ค + ซิมเทียบกำลังสูญเสีย</p>
+        <p class="en-only">MOSFET gate + BJT current path • 18V drive • testing + loss-comparison sim</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="thyristor.html">
+        <span class="icon">🔺</span>
+        <h3 class="th-only">ไทริสเตอร์ (SCR / TRIAC / DIAC)</h3>
+        <h3 class="en-only">Thyristors (SCR / TRIAC / DIAC)</h3>
+        <p class="th-only">ทริกแล้วค้าง • กระแสโฮลดิ้ง • ดิมเมอร์ควบคุมมุมจุดชนวน</p>
+        <p class="en-only">Latching • holding current • phase-control dimmer</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="inductor.html">
+        <span class="icon">🌀</span>
+        <h3 class="th-only">ตัวเหนี่ยวนำและหม้อแปลง</h3>
+        <h3 class="en-only">Inductor &amp; Transformer</h3>
+        <p class="th-only">Inductor • Transformer • H/mH/μH</p>
+        <p class="en-only">Inductor • Transformer • H/mH/μH</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="transformer.html">
+        <span class="icon">🔄</span>
+        <h3 class="th-only">หม้อแปลงไฟฟ้า</h3>
+        <h3 class="en-only">Transformer</h3>
+        <p class="th-only">อัตราส่วนรอบ • การสูญเสีย • ตรวจเช็ค • ซิม 3 โหมด</p>
+        <p class="en-only">Turns ratio • Losses • Testing • 3-mode sim</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="relay.html">
+        <span class="icon">🧲</span>
+        <h3 class="th-only">รีเลย์ (Relay)</h3>
+        <h3 class="en-only">Relay</h3>
+        <p class="th-only">สวิตช์แม่เหล็กไฟฟ้า • COM/NO/NC • ขับด้วยทรานซิสเตอร์</p>
+        <p class="en-only">Electromagnetic switch • COM/NO/NC • Transistor driver</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="optoelectronics.html">
+        <span class="icon">🔦</span>
+        <h3 class="th-only">ออปโตอิเล็กทรอนิกส์</h3>
+        <h3 class="en-only">Optoelectronics</h3>
+        <p class="th-only">LED/IR • 7-Segment • ตัวรับแสง • ออปโตคัปเปลอร์ + ซิม</p>
+        <p class="en-only">LED/IR • 7-Segment • Detectors • Optocoupler + sim</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="power-supply.html">
+        <span class="icon">🔌</span>
+        <h3 class="th-only">แหล่งจ่ายไฟ (Power Supply)</h3>
+        <h3 class="en-only">Power Supply</h3>
+        <p class="th-only">เรียงกระแส • กรอง • เรกูเลต • AC→DC</p>
+        <p class="en-only">Rectify • Filter • Regulate • AC→DC</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="inverter.html">
+        <span class="icon">🔁</span>
+        <h3 class="th-only">อินเวอร์เตอร์ / VFD</h3>
+        <h3 class="en-only">Inverter / VFD</h3>
+        <p class="th-only">DC→AC • คุมความเร็วมอเตอร์ • V/f คงที่ + ซิม</p>
+        <p class="en-only">DC→AC • Motor speed control • Constant V/f + sim</p>
+      </a>
+    </div>
+
+    <div class="section-subtitle"><span class="th-only">วงจรรวมและดิจิทัล</span><span class="en-only">ICs &amp; Digital</span></div>
+    <div class="grid-3">
+      <a class="topic-card topic-card-blue" href="ic.html">
+        <span class="icon">🧩</span>
+        <h3 class="th-only">IC วงจรรวม</h3>
+        <h3 class="en-only">Integrated Circuit (IC)</h3>
+        <p class="th-only">วงจรรวม • แพ็กเกจ DIP/SMD • นับขา/Pin 1 • Datasheet</p>
+        <p class="en-only">Integration • DIP/SMD • Pin 1 • Datasheet</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="555.html">
+        <span class="icon">⏱️</span>
+        <h3 class="th-only">IC ตั้งเวลา 555</h3>
+        <h3 class="en-only">555 Timer IC</h3>
+        <p class="th-only">Astable/Monostable • f/T/Duty • ไฟกระพริบ + ซิม</p>
+        <p class="en-only">Astable/Monostable • f/T/Duty • Blinker + sim</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="op-amp.html">
+        <span class="icon">📐</span>
+        <h3 class="th-only">ออปแอมป์ (Op-Amp)</h3>
+        <h3 class="en-only">Operational Amplifier</h3>
+        <p class="th-only">กฎทอง • Inverting/Non-inverting • อัตราขยาย + ซิม</p>
+        <p class="en-only">Golden rules • Inverting/Non-inv. • Gain + sim</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="logic-gates.html">
+        <span class="icon">🔢</span>
+        <h3 class="th-only">ลอจิกเกต (Logic Gates)</h3>
+        <h3 class="en-only">Logic Gates</h3>
+        <p class="th-only">ดิจิทัล 0/1 • AND/OR/NOT/XOR • ตารางความจริง + ซิม</p>
+        <p class="en-only">Digital 0/1 • AND/OR/NOT/XOR • Truth tables + sim</p>
+      </a>
+    </div>
+
+    <div class="section-subtitle"><span class="th-only">เครื่องมือวัดและทดสอบ</span><span class="en-only">Measurement &amp; Testing</span></div>
+    <div class="grid-3">
+      <a class="topic-card topic-card-blue" href="multimeter.html">
+        <span class="icon">📏</span>
+        <h3 class="th-only">เครื่องมือวัดไฟฟ้า</h3>
+        <h3 class="en-only">Measuring Instruments</h3>
+        <p class="th-only">Multimeter อนาล็อก/ดิจิตัล • DCV/ACV/Ω</p>
+        <p class="en-only">Analog/Digital Multimeter • DCV/ACV/Ω</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="signal-generator.html">
+        <span class="icon">📶</span>
+        <h3 class="th-only">เครื่องกำเนิดสัญญาณ</h3>
+        <h3 class="en-only">Signal Generator</h3>
+        <p class="th-only">คลื่นซายน์/สแควร์/ไตรแองเกิล • ย่านความถี่</p>
+        <p class="en-only">Sine/Square/Triangle • Frequency range</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="oscilloscope.html">
+        <span class="icon">📡</span>
+        <h3 class="th-only">ออสซิลโลสโคป</h3>
+        <h3 class="en-only">Oscilloscope</h3>
+        <p class="th-only">โครงสร้าง CRT • การอ่านค่า • การวัดสัญญาณ</p>
+        <p class="en-only">CRT structure • Reading waveforms • Signal measurement</p>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- งานซ่อมเครื่องใช้ไฟฟ้า -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">🔧 งานซ่อมเครื่องใช้ไฟฟ้า</span>
+      <span class="en-only">🔧 Appliance Repair</span>
+    </div>
+    <div class="grid-3">
+      <a class="topic-card topic-card-blue" href="fan-motor.html">
+        <span class="icon">🌀</span>
+        <h3 class="th-only">มอเตอร์พัดลมไฟฟ้า</h3>
+        <h3 class="en-only">Electric Fan Motor</h3>
+        <p class="th-only">ขดรัน/สตาร์ท/โช้ค • หาขั้วสายด้วยมัลติมิเตอร์</p>
+        <p class="en-only">Run/start/choke windings • Finding leads with a multimeter</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="switching-psu.html">
+        <span class="icon">🔌</span>
+        <h3 class="th-only">ภาคจ่ายไฟสวิตชิ่ง (LNK304)</h3>
+        <h3 class="en-only">Switching PSU (LNK304)</h3>
+        <p class="th-only">220VAC → 5VDC • บัคไม่แยกกราวด์ • คลินิกอาการเสีย</p>
+        <p class="en-only">220VAC → 5VDC • Non-isolated buck • Fault clinic</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="induction-stove.html">
+        <span class="icon">🔥</span>
+        <h3 class="th-only">เตาแม่เหล็กไฟฟ้า</h3>
+        <h3 class="en-only">Induction Stove</h3>
+        <p class="th-only">หลักการเหนี่ยวนำ • บอร์ด IGBT • คลินิกวิเคราะห์อาการเสีย</p>
+        <p class="en-only">Induction theory • IGBT board • Fault-diagnosis clinic</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="microwave.html">
+        <span class="icon">📡</span>
+        <h3 class="th-only">เตาไมโครเวฟ</h3>
+        <h3 class="en-only">Microwave Oven</h3>
+        <p class="th-only">วงจร 4 โซน • เซฟตี้ประตู 3 ตัว • ทวีแรงดัน 4,000V • ตารางจุดวัด</p>
+        <p class="en-only">4 circuit zones • 3-switch interlock • 4,000V doubler • Cold-test table</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="water-heater.html">
+        <span class="icon">🚿</span>
+        <h3 class="th-only">เครื่องทำน้ำอุ่น</h3>
+        <h3 class="en-only">Water Heater</h3>
+        <p class="th-only">ทำน้ำร้อนทันที • ฟลุกซ์สวิตช์ • วงจรอย่างง่าย • ELCB กับสายดิน</p>
+        <p class="en-only">Instant heating • Flow switch • Simple circuit • ELCB &amp; earthing</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="rice-cooker.html">
+        <span class="icon">🍚</span>
+        <h3 class="th-only">หม้อหุงข้าว</h3>
+        <h3 class="en-only">Rice Cooker</h3>
+        <p class="th-only">จุดคูรีของแม่เหล็ก • วงจรหุง-อุ่น • อุ่นทิพย์ 3D • รุ่นดิจิทัล MCU + รีเลย์</p>
+        <p class="en-only">The magnet Curie point • Cook/Warm circuit • 3D warming • Digital MCU + relay</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="washing-machine.html">
+        <span class="icon">🧺</span>
+        <h3 class="th-only">เครื่องซักผ้า — เลือกชนิดเครื่อง</h3>
+        <h3 class="en-only">Washing Machine — Which Type?</h3>
+        <p class="th-only">ตารางเทียบ 3 แบบ • วิธีคัดแยกจากมอเตอร์ • รหัสสีสายไฟ • ความปลอดภัย</p>
+        <p class="en-only">The three types compared • Telling them apart by the motor • Wire colours • Safety</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="washing-machine-twin.html">
+        <span class="icon">⚙️</span>
+        <h3 class="th-only">เครื่องซักผ้า 2 ถัง</h3>
+        <h3 class="en-only">Twin-Tub Washing Machine</h3>
+        <p class="th-only">กลไกล้วน ไม่มีบอร์ด • ลานตั้งเวลา • คาปาซิเตอร์คู่ + วงจรโต้ตอบ 5 ขั้น</p>
+        <p class="en-only">Pure mechanics, no board • Clockwork timers • Dual capacitor + 5-step interactive circuit</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="washing-machine-top.html">
+        <span class="icon">🔁</span>
+        <h3 class="th-only">เครื่องซักผ้าฝาบนอินเวอร์เตอร์</h3>
+        <h3 class="en-only">Inverter Top Loader</h3>
+        <p class="th-only">ลำดับการทำงาน 8 สเต็ป • R-Factor • บอร์ดไตรแอค vs บอร์ด IPM + วงจรโต้ตอบ 6 ขั้น</p>
+        <p class="en-only">The eight-step cycle • R-factor • Triac boards vs IPM boards + 6-step interactive circuit</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="washing-machine-front.html">
+        <span class="icon">🚪</span>
+        <h3 class="th-only">เครื่องซักผ้าฝาหน้า Direct Drive</h3>
+        <h3 class="en-only">Direct-Drive Front Loader</h3>
+        <p class="th-only">ล็อกประตูก่อนเสมอ • ฮีตเตอร์ + NTC • IPM 3 เฟส + วงจรโต้ตอบ 5 ขั้น</p>
+        <p class="en-only">Door locks first • Heater and NTC • Three-phase IPM + 5-step interactive circuit</p>
+      </a>
+      <a class="topic-card topic-card-blue" href="iron.html">
+        <span class="icon">🔌</span>
+        <h3 class="th-only">เตารีดไฟฟ้า</h3>
+        <h3 class="en-only">Electric Iron</h3>
+        <p class="th-only">เทอร์โมสตัทไบเมทัล • เทอร์โมฟิวส์ • ฮีตเตอร์นิโครม • สายขาดในที่ขั้วยาง</p>
+        <p class="en-only">Bimetal thermostat • Thermal fuse • Nichrome element • The cord that breaks at the boot</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- งานปฏิบัติ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">🧰 งานปฏิบัติ</span>
+      <span class="en-only">🧰 Practical</span>
+    </div>
+    <div class="grid-3">
+      <a class="topic-card topic-card-teal" href="soldering.html">
+        <span class="icon">🔥</span>
+        <h3 class="th-only">การบัดกรี (Soldering)</h3>
+        <h3 class="en-only">Soldering</h3>
+        <p class="th-only">เครื่องมือ • 4 ขั้นตอน • รอยบัดกรีที่ดี</p>
+        <p class="en-only">Tools • 4 steps • Good solder joints</p>
+      </a>
+      <a class="topic-card topic-card-teal" href="home-wiring.html">
+        <span class="icon">🔌</span>
+        <h3 class="th-only">ไฟบ้านและความปลอดภัย</h3>
+        <h3 class="en-only">Home Wiring &amp; Safety</h3>
+        <p class="th-only">L/N/G • Y Cap / EMI Filter • Touch Current • วินิจฉัยด้วยมิเตอร์</p>
+        <p class="en-only">L/N/G • Y Cap / EMI Filter • Touch Current • Multimeter Diagnosis</p>
+      </a>
+      <a class="topic-card topic-card-teal" href="inverter-appliances.html">
+        <span class="icon">❄️</span>
+        <h3 class="th-only">เครื่องใช้ไฟฟ้าระบบอินเวอร์เตอร์</h3>
+        <h3 class="en-only">Inverter Appliances</h3>
+        <p class="th-only">ต่างจากรุ่นธรรมดาอย่างไร • คุ้มไหม • ใช้อย่างไรให้ทน • ซิมเทียบ 2 ระบบ</p>
+        <p class="en-only">How it differs • Is it worth it • Making it last • Side-by-side sim</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- เครื่องมือ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">🛠 เครื่องมือ</span>
+      <span class="en-only">🛠 Tools</span>
+    </div>
+    <div class="grid-3">
+      <a class="topic-card topic-card-teal" href="simulation.html">
+        <span class="icon">🔬</span>
+        <h3 class="th-only">จำลองวงจรไฟฟ้า</h3>
+        <h3 class="en-only">Circuit Simulation</h3>
+        <p class="th-only">วงจรอนุกรม/ขนาน/ผสม • คำนวณ real-time</p>
+        <p class="en-only">Series/Parallel/Mixed • Real-time calculation</p>
+      </a>
+      <a class="topic-card topic-card-teal" href="breadboard.html">
+        <span class="icon">🔧</span>
+        <h3 class="th-only">ทดลองบนเบรดบอร์ด</h3>
+        <h3 class="en-only">Breadboard Lab</h3>
+        <p class="th-only">วางอุปกรณ์เอง • R/LED/C/L • มัลติมิเตอร์ + กราฟตามเวลา</p>
+        <p class="en-only">Place components • R/LED/C/L • multimeter + transient graph</p>
+      </a>
+      <a class="topic-card topic-card-teal" href="relay-lab.html">
+        <span class="icon">🎛</span>
+        <h3 class="th-only">ห้องแล็บวงจรรีเลย์ MY4</h3>
+        <h3 class="en-only">Relay Control Lab (MY4)</h3>
+        <p class="th-only">รีเลย์ 4PDT 24VDC • ปุ่มกด/ไฟ/บัซเซอร์ • เดินสายเอง • วงจรล็อกตัวเอง/อินเตอร์ล็อก + แผนภาพ</p>
+        <p class="en-only">4PDT 24VDC relays • buttons/lamps/buzzer • self-wire • latch/interlock + ladder view</p>
+      </a>
+      <a class="topic-card topic-card-teal" href="formulas.html">
+        <span class="icon">📐</span>
+        <h3 class="th-only">สูตรสรุป</h3>
+        <h3 class="en-only">Formula Reference</h3>
+        <p class="th-only">สูตรทุกบท • พิมพ์ได้ • ค้นได้เร็ว</p>
+        <p class="en-only">All formulas • Printable • Quick reference</p>
+      </a>
+      <a class="topic-card topic-card-teal" href="tools.html">
+        <span class="icon">🧮</span>
+        <h3 class="th-only">เครื่องคิดเลขเชิงโต้ตอบ</h3>
+        <h3 class="en-only">Interactive Calculators</h3>
+        <p class="th-only">รหัสสี • โอห์ม • กำลัง • แปลงหน่วย</p>
+        <p class="en-only">Color code • Ohm's • Power • Unit conversion</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- คลังการเรียนรู้ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="th-only">📚 คลังการเรียนรู้</span>
+      <span class="en-only">📚 Resources</span>
+    </div>
+    <div class="grid-2">
+      <a class="topic-card topic-card-orange" href="quiz.html">
+        <span class="icon">📝</span>
+        <h3 class="th-only">แบบทดสอบ</h3>
+        <h3 class="en-only">Quiz</h3>
+        <p class="th-only">132 ข้อ • 19 หมวด • บันทึกคะแนน</p>
+        <p class="en-only">132 questions • 19 categories • Score tracking</p>
+      </a>
+      <a class="topic-card topic-card-green" href="downloads.html">
+        <span class="icon">📥</span>
+        <h3 class="th-only">ดาวน์โหลด PDF</h3>
+        <h3 class="en-only">Download PDF</h3>
+        <p class="th-only">เอกสารประกอบการเรียน 55 ไฟล์</p>
+        <p class="en-only">55 learning resource files</p>
+      </a>
+    </div>
+  </div>
+
+</div>
+
 </main>
-<footer>สื่อการเรียนการสอน IoT & ESP32 · จัดทำโดยครูแบงค์ ประเวศ</footer>
-<script src="app.js"></script>
+
+<footer>
+  <strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong>
+  <strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong>
+</footer>
+<script>const CURRENT_PAGE='home';</script>
+<script src="js/announcements.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>

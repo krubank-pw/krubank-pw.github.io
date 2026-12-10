@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th" data-title-th="ซ่อมเครื่องซักผ้า | สื่อการเรียนการสอน" data-title-en="Washing Machine Repair | Teaching Materials">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ซ่อมเครื่องซักผ้า | สื่อการเรียนการสอน</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<script>!function(){var l=localStorage.getItem('lang');if(l==='en')document.documentElement.lang='en'}()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main id="main-content" tabindex="-1">
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-header-icon">🧺</div>
+    <div>
+      <h1 class="th-only">ซ่อมเครื่องซักผ้า (Washing Machine)</h1>
+      <h1 class="en-only">Washing Machine Repair</h1>
+      <p class="th-only">เริ่มที่นี่ — ตอบให้ได้ก่อนว่าเครื่องตรงหน้าเป็นแบบไหน แล้วค่อยเลือกบทที่ตรงกับเครื่องนั้น</p>
+      <p class="en-only">Start here — work out which machine is in front of you first, then open the lesson that matches it</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card" style="border-left:4px solid #dc2626; display:flex; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+    <div style="font-size:1.6rem;">⚠️</div>
+    <div style="flex:1; min-width:220px;">
+      <strong class="th-only">เครื่องซักผ้าคือ "ไฟ 220V กับน้ำ" อยู่ในกล่องเดียวกัน — 3 กฎนี้ห้ามละเมิด</strong>
+      <strong class="en-only">A washing machine is 220 V and water in the same box — three rules you must never break</strong><br>
+      <span class="th-only">① <strong>สายดินสีเขียว/เขียวแถบเหลืองที่ขันกับโครงเหล็กต้องขันกลับให้แน่นทุกครั้ง ห้ามตัดทิ้ง</strong> — เครื่องฝาหน้ามีฮีตเตอร์แช่อยู่ในน้ำ ถ้าไฟรั่วแล้วไม่มีสายดิน ผู้ใช้คือทางลงดิน<br>② <strong>ต้องเสียบกับเต้ารับที่มีเบรกเกอร์กันดูด (RCD/ELCB)</strong> — ดูวิธีวัดและเหตุผลได้ในบท <a href="home-wiring.html">ระบบไฟบ้าน L/N/G</a><br>③ <strong>บอร์ดคอนโทรลอมไฟ DC ~300V ค้างหลังถอดปลั๊ก</strong> — ต้องคายประจุคาปาซิเตอร์ตัวใหญ่ก่อนจับหรือบัดกรีเสมอ</span>
+      <span class="en-only">① <strong>The green (or green/yellow) earth screw on the steel chassis goes back on, tight, every time — never cut it off.</strong> A front loader has an element sitting in water; with no earth, the user is the path to ground.<br>② <strong>It must be plugged into a socket protected by an RCD.</strong> See <a href="home-wiring.html">House wiring: L/N/G</a> for how to check one and why it matters.<br>③ <strong>The control board holds ~300 V DC after you unplug it.</strong> Always discharge the large capacitor before touching or soldering.</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><span class="th-only">เลือกเครื่องที่คุณกำลังซ่อม</span><span class="en-only">Pick the Machine You Are Working On</span></div>
+    <div class="card">
+      <p class="th-only">บทเครื่องซักผ้าแยกเป็น <strong>3 หน้าตามชนิดเครื่อง</strong> เพราะวิธีไล่ซ่อมต่างกันคนละเรื่อง ถ้ายังไม่แน่ใจว่าเครื่องตรงหน้าเป็นแบบไหน ให้ดูที่<strong>มอเตอร์ซัก</strong>เป็นหลัก:</p>
+      <p class="en-only">The washing-machine lessons are split into <strong>three pages, one per machine type</strong>, because the diagnostic route is completely different for each. If you are not sure which one you have, look at the <strong>wash motor</strong> first:</p>
+      <ul class="content-list th-only">
+        <li><strong>มีคาปาซิเตอร์รันต่ออยู่กับมอเตอร์ + ลานตั้งเวลาบิดมือ</strong> → เครื่อง 2 ถัง</li>
+        <li><strong>มีบอร์ด มีคาปาซิเตอร์รัน หรือมีมอเตอร์เดรนดึงสลิง</strong> → ฝาบน (อาจเป็นบอร์ดไตรแอค ไม่ใช่อินเวอร์เตอร์)</li>
+        <li><strong>สายมอเตอร์ 3 เส้น U/V/W ไม่มีคาปาซิเตอร์รัน</strong> → อินเวอร์เตอร์ (ฝาบนหรือฝาหน้า) — ถ้ามอเตอร์ยึดติดหลังถังไม่มีสายพาน คือฝาหน้า Direct Drive</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li><strong>A run capacitor wired to the motor and hand-wound timers</strong> → twin tub.</li>
+        <li><strong>A board, plus a run capacitor or a cable-pulling drain tractor</strong> → top loader (it may be a triac board, not an inverter).</li>
+        <li><strong>Three motor wires U/V/W and no run capacitor</strong> → inverter (top or front). If the motor is bolted straight to the drum with no belt, it is a direct-drive front loader.</li>
+      </ul>
+      <div class="grid-3" style="margin-top:1.25rem;">
+        <a class="topic-card topic-card-blue" href="washing-machine-twin.html">
+          <span class="icon">⚙️</span>
+          <h3 class="th-only">เครื่อง 2 ถัง (กึ่งอัตโนมัติ)</h3>
+          <h3 class="en-only">Twin Tub (Semi-Automatic)</h3>
+          <p class="th-only">กลไกล้วน ไม่มีบอร์ด • ลานตั้งเวลา • คาปาซิเตอร์คู่ • สวิตช์ฝาถัง + วงจรโต้ตอบ 5 ขั้น</p>
+          <p class="en-only">Pure mechanics, no board • Clockwork timers • Dual capacitor • Lid switch + 5-step interactive circuit</p>
+        </a>
+        <a class="topic-card topic-card-blue" href="washing-machine-top.html">
+          <span class="icon">🔁</span>
+          <h3 class="th-only">ฝาบนอินเวอร์เตอร์</h3>
+          <h3 class="en-only">Inverter Top Loader</h3>
+          <p class="th-only">ลำดับ 8 สเต็ป • R-Factor • บอร์ดไตรแอค vs IPM • วงจรโต้ตอบ 6 ขั้น</p>
+          <p class="en-only">The eight-step cycle • R-factor • Triac vs IPM boards • 6-step interactive circuit</p>
+        </a>
+        <a class="topic-card topic-card-blue" href="washing-machine-front.html">
+          <span class="icon">🚪</span>
+          <h3 class="th-only">ฝาหน้า Direct Drive</h3>
+          <h3 class="en-only">Direct-Drive Front Loader</h3>
+          <p class="th-only">ล็อกประตูก่อนเสมอ • ฮีตเตอร์ + NTC • IPM 3 เฟส ไม่มีสายพาน + วงจรโต้ตอบ 5 ขั้น</p>
+          <p class="en-only">Door locks first, always • Heater and NTC • Three-phase IPM, no belt + 5-step interactive circuit</p>
+        </a>
+      </div>
+      <div class="info-box" style="margin-top:1rem;">
+        <span class="th-only"><strong>ยังใหม่กับงานนี้?</strong> เริ่มที่ <a href="washing-machine-twin.html">เครื่อง 2 ถัง</a> เสมอ มันคือ "เครื่องครู" ของช่างทุกคน เพราะไม่มีบอร์ดอิเล็กทรอนิกส์เลยสักแผ่น ทุกอย่างเป็นหน้าสัมผัสที่มองเห็นและวัดได้ตรงๆ — ไล่วงจรเครื่อง 2 ถังเป็นแล้ว เครื่องอินเวอร์เตอร์ก็คือวงจรเดิมที่เอา MCU มาแทนลานสปริงเท่านั้นเอง</span>
+        <span class="en-only"><strong>New to this work?</strong> Always start with the <a href="washing-machine-twin.html">twin tub</a>. It is every technician's teaching machine, because it has no electronics at all — every contact can be seen and measured directly. Once you can trace a twin tub, an inverter machine is the same circuit with an MCU standing in for the clockwork.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. สามประเภท -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">เครื่องซักผ้า 3 แบบ — ใครเป็นคนตัดสินใจ?</span><span class="en-only">Three Kinds of Machine — Who Makes the Decisions?</span></div>
+    <div class="card">
+      <p class="th-only">ก่อนจะแตะไขควง ต้องตอบให้ได้ก่อนว่าเครื่องตรงหน้าเป็นแบบไหน เพราะ<strong>วิธีไล่ซ่อมต่างกันคนละเรื่อง</strong> เครื่อง 2 ถังไม่มีสมองกลให้รวน ส่วนเครื่องอินเวอร์เตอร์อาจไม่มีอะไหล่เสียเลยแต่บอร์ดสั่งไม่ทำงานเพราะเซ็นเซอร์ตัวเดียว</p>
+      <p class="en-only">Before you pick up a screwdriver, decide which machine you are looking at — <strong>the diagnostic route is completely different</strong>. A twin-tub has no brain to go wrong; an inverter machine may have nothing broken at all, yet refuse to run because of one sensor.</p>
+      <div class="wm-scroll"><table class="fs-ref-table wm-tbl">
+        <thead>
+          <tr>
+            <th><span class="th-only">หัวข้อ</span><span class="en-only">Aspect</span></th>
+            <th><span class="th-only">2 ถัง (กึ่งอัตโนมัติ)</span><span class="en-only">Twin tub (semi-auto)</span></th>
+            <th><span class="th-only">ฝาบน อินเวอร์เตอร์</span><span class="en-only">Top load, inverter</span></th>
+            <th><span class="th-only">ฝาหน้า Direct Drive</span><span class="en-only">Front load, direct drive</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="hi"><span class="th-only">คนตัดสินใจ</span><span class="en-only">Decision maker</span></td>
+              <td><span class="th-only">ลานสปริงกลไก + มือคน</span><span class="en-only">Clockwork timers + the user</span></td>
+              <td><span class="th-only">MCU บนบอร์ดคอนโทรล</span><span class="en-only">MCU on the main board</span></td>
+              <td><span class="th-only">MCU + เซ็นเซอร์หลายตัว</span><span class="en-only">MCU plus several sensors</span></td></tr>
+          <tr><td class="hi"><span class="th-only">มอเตอร์ซัก</span><span class="en-only">Wash motor</span></td>
+              <td><span class="th-only">เหนี่ยวนำ 2 ขด + คาปาฯ กลับทางหมุน</span><span class="en-only">Two-winding induction, capacitor reversing</span></td>
+              <td><span class="th-only">BLDC ขับด้วย IPM 3 เฟส</span><span class="en-only">BLDC driven by a 3-phase IPM</span></td>
+              <td><span class="th-only">BLDC ต่อตรงหลังถัง ไม่มีสายพาน</span><span class="en-only">BLDC bolted to the drum, no belt</span></td></tr>
+          <tr><td class="hi"><span class="th-only">ทำน้ำร้อน</span><span class="en-only">Water heating</span></td>
+              <td><span class="th-only">ไม่มี</span><span class="en-only">None</span></td>
+              <td><span class="th-only">ส่วนใหญ่ไม่มี</span><span class="en-only">Usually none</span></td>
+              <td><span class="th-only">มีฮีตเตอร์ ~2,000W + NTC</span><span class="en-only">~2,000 W element + NTC</span></td></tr>
+          <tr><td class="hi"><span class="th-only">ระบบนิรภัยประตู</span><span class="en-only">Door safety</span></td>
+              <td><span class="th-only">สวิตช์ฝาถังปั่นตัดไฟตรง</span><span class="en-only">Lid switch cuts power directly</span></td>
+              <td><span class="th-only">สวิตช์ฝาถังส่งสัญญาณให้บอร์ด</span><span class="en-only">Lid switch reports to the board</span></td>
+              <td><span class="th-only">ล็อกประตูด้วย PTC + หน่วงเวลาปลดล็อก</span><span class="en-only">PTC lock with a timed release</span></td></tr>
+          <tr><td class="hi"><span class="th-only">อาการเสียที่พบบ่อย</span><span class="en-only">Typical failures</span></td>
+              <td><span class="th-only">คาปาฯ เสื่อม · สวิตช์ขี้เกลือ · ซีลรั่ว · เบรกติด</span><span class="en-only">Tired capacitor, corroded switch, leaking seal, stuck brake</span></td>
+              <td><span class="th-only">วาล์วน้ำ · มอเตอร์เดรน · เซ็นเซอร์ระดับน้ำ</span><span class="en-only">Inlet valve, drain tractor, level sensor</span></td>
+              <td><span class="th-only">ล็อกประตู · ปั๊มอุดตัน · NTC · ฮอลล์เซ็นเซอร์ · โช้คอัพ</span><span class="en-only">Door lock, blocked pump, NTC, hall sensor, shock absorbers</span></td></tr>
+          <tr><td class="hi"><span class="th-only">บอกอาการยังไง</span><span class="en-only">How it complains</span></td>
+              <td><span class="th-only">เงียบ หรือ ครางแล้วไม่หมุน</span><span class="en-only">Silence, or a hum with no rotation</span></td>
+              <td><span class="th-only">Error code บนหน้าจอ</span><span class="en-only">Error code on the display</span></td>
+              <td><span class="th-only">Error code (dE / LE / UE)</span><span class="en-only">Error codes (dE / LE / UE)</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. รหัสสีสายไฟ -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">อ่านรหัสสีสายไฟ — ทางลัดของช่างมืออาชีพ</span><span class="en-only">Reading the Wire Colours — The Professional's Shortcut</span></div>
+    <div class="card">
+      <p class="th-only">ไดอะแกรมที่ดีจะระบุสีสายไว้เสมอ ถ้าจำโค้ดสีได้ จะไล่วงจรหน้างานได้เร็วขึ้นมาก และไม่ต่อผิดจนช็อต หลักการกว้างๆ ที่ใช้ได้เกือบทุกยี่ห้อ: <strong>สายเส้นใหญ่ = ไฟ AC 220V กระแสสูง · สายเส้นเล็ก = สัญญาณหรือไฟ DC แรงดันต่ำ</strong></p>
+      <p class="en-only">A good diagram always names the wire colours, and knowing them makes tracing far quicker — and stops you from wiring a short. The broad rule holds across most brands: <strong>thick wires carry 220 V AC at current; thin wires carry signals or low-voltage DC</strong>.</p>
+      <div class="wm-scroll"><table class="fs-ref-table wm-tbl">
+        <thead>
+          <tr>
+            <th><span class="th-only">สี</span><span class="en-only">Colour</span></th>
+            <th><span class="th-only">หน้าที่</span><span class="en-only">Role</span></th>
+            <th><span class="th-only">แรงดันที่คาดว่าจะเจอ</span><span class="en-only">Voltage you should find</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="hi"><span class="wm-wire" style="background:#ef4444"></span><span class="th-only">แดง</span><span class="en-only">Red</span></td>
+              <td><span class="th-only">ไฟเข้า AC Live (L)</span><span class="en-only">Incoming AC live (L)</span></td><td class="val">220 VAC</td></tr>
+          <tr><td class="hi"><span class="wm-wire" style="background:#334155"></span><span class="th-only">ดำ</span><span class="en-only">Black</span></td>
+              <td><span class="th-only">ไฟเข้า AC Neutral (N)</span><span class="en-only">Incoming AC neutral (N)</span></td><td class="val">0 V</td></tr>
+          <tr><td class="hi"><span class="wm-wire" style="background:#a16207"></span><span class="th-only">น้ำตาล</span><span class="en-only">Brown</span></td>
+              <td><span class="th-only">จ่ายไฟกระแสสูงเข้าฮีตเตอร์ต้มน้ำ</span><span class="en-only">High-current feed to the water heater</span></td><td class="val">220 VAC</td></tr>
+          <tr><td class="hi"><span class="wm-wire" style="background:#3b82f6"></span><span class="th-only">น้ำเงิน</span><span class="en-only">Blue</span></td>
+              <td><span class="th-only">จ่ายไฟไปเปิดวาล์วน้ำเข้า</span><span class="en-only">Feed to the inlet valve</span></td><td class="val">220 VAC</td></tr>
+          <tr><td class="hi"><span class="wm-wire" style="background:#8b5cf6"></span><span class="th-only">ม่วง</span><span class="en-only">Purple</span></td>
+              <td><span class="th-only">ไฟ DC จากภาคจ่ายไฟ ไปเลี้ยงสมองกล</span><span class="en-only">DC from the supply to the controller</span></td><td class="val">5 V / 12 V DC</td></tr>
+          <tr><td class="hi"><span class="wm-wire" style="background:#ec4899"></span><span class="th-only">ชมพู</span><span class="en-only">Pink</span></td>
+              <td><span class="th-only">สัญญาณยืนยันจากสวิตช์ล็อกประตู</span><span class="en-only">Confirmation signal from the door lock</span></td><td class="val"><span class="th-only">สัญญาณแรงดันต่ำ</span><span class="en-only">Low-voltage signal</span></td></tr>
+          <tr><td class="hi"><span class="wm-wire" style="background:#f59e0b"></span><span class="th-only">ส้ม</span><span class="en-only">Orange</span></td>
+              <td><span class="th-only">สัญญาณความถี่จากเซ็นเซอร์ระดับน้ำ</span><span class="en-only">Frequency signal from the level sensor</span></td><td class="val"><span class="th-only">~26 kHz เมื่อถังแห้ง</span><span class="en-only">~26 kHz with an empty tub</span></td></tr>
+          <tr><td class="hi"><span class="wm-wire" style="background:#10b981"></span><span class="th-only">เขียว / เขียวแถบเหลือง</span><span class="en-only">Green / green-yellow</span></td>
+              <td><span class="th-only"><strong>สายดิน — ห้ามตัดทิ้งเด็ดขาด</strong></span><span class="en-only"><strong>Earth — never cut it off</strong></span></td>
+              <td class="val"><span class="th-only">0 V และไม่มีกระแสไหลตอนปกติ</span><span class="en-only">0 V, and no current when healthy</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="warn-box">
+        <span class="th-only"><strong>ข้อควรจำ:</strong> รหัสสีเหล่านี้เป็นแนวทางที่พบบ่อย <strong>ไม่ใช่มาตรฐานบังคับของทุกยี่ห้อ</strong> ก่อนถอดสายทุกครั้งให้ถ่ายรูปไว้ก่อน และยึด<strong>ไดอะแกรมที่ติดอยู่หลังเครื่องหรือใต้ฝา</strong>เป็นหลักเสมอ</span>
+        <span class="en-only"><strong>Remember:</strong> these colours are a common convention, <strong>not a binding standard across every brand</strong>. Photograph the loom before you unplug anything, and always defer to <strong>the diagram stuck to the back panel or under the lid</strong>.</span>
+      </div>
+    </div>
+  </div>
+  <!-- 8. ความปลอดภัย -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">ความปลอดภัยและลำดับการทำงานหน้างาน</span><span class="en-only">Safety and the Order of Work on Site</span></div>
+    <div class="card">
+      <ul class="content-list th-only">
+        <li><strong>ถอดปลั๊กก่อนเสมอ แล้วปิดก๊อกน้ำเข้าเครื่อง</strong> — และถ้าจะถอดสายยาง ให้เตรียมถาดรองน้ำ เพราะในถังกับในปั๊มมักมีน้ำค้างอยู่มากกว่าที่คิด</li>
+        <li><strong>สายดินคือสิ่งสุดท้ายที่ถอด และสิ่งแรกที่ต่อกลับ</strong> — เครื่องซักผ้าเป็นโครงโลหะที่มีทั้งน้ำและไฟ 220V อยู่ภายใน ถ้าไม่มีสายดินและเกิดไฟรั่ว ผู้ใช้จะกลายเป็นทางลงดินแทน</li>
+        <li><strong>ยืนยันว่าเต้ารับมีเบรกเกอร์กันดูด (RCD/ELCB)</strong> ก่อนส่งเครื่องคืน — โดยเฉพาะเครื่องฝาหน้าที่มีฮีตเตอร์แช่อยู่ในน้ำ อ่านวิธีตรวจสอบได้ที่บท <a href="home-wiring.html">ระบบไฟบ้าน L/N/G</a></li>
+        <li><strong>คายประจุคาปาซิเตอร์ตัวใหญ่บนบอร์ดด้วยหลอดไฟไส้ 100W ทุกครั้ง</strong> ก่อนจับหรือบัดกรี — ไฟ 300V DC ยังค้างอยู่ได้หลายนาทีหลังถอดปลั๊ก และห้ามใช้ไขควงเขี่ยให้สปาร์ค</li>
+        <li><strong>วัดฉนวนก่อนส่งคืน:</strong> จิ้มขั้วฮีตเตอร์และขั้วมอเตอร์เทียบกับโครงเหล็ก <strong>ต้องขึ้น OL ทุกจุด</strong> ถ้ามีค่าโอห์มหรือเสียงปี๊บ แปลว่ายังมีไฟรั่วอยู่ ห้ามส่งคืนเด็ดขาด</li>
+        <li><strong>ถ่ายรูปสายไฟก่อนถอดทุกครั้ง</strong> — โดยเฉพาะขั้วคาปาซิเตอร์ 4 สายของเครื่อง 2 ถัง ต่อสลับคู่แล้วมอเตอร์จะหมุนผิดทางหรือไม่ออกตัว</li>
+        <li><strong>ทดสอบเต็มรอบก่อนส่งคืน</strong> — ใส่น้ำจริง เดินให้ครบทั้งซัก เดรน และปั่น ฟังเสียงผิดปกติ ดูรอยรั่วใต้เครื่อง และตรวจว่าประตู/ฝาถังตัดการทำงานได้จริงเมื่อเปิด</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li><strong>Unplug first, then close the water tap.</strong> If you are pulling hoses, have a tray ready — the tub and pump hold more water than you would guess.</li>
+        <li><strong>The earth wire is the last thing off and the first thing back on.</strong> A washing machine is a metal cabinet containing both water and 220 V; with no earth and a leak, the user becomes the path to ground.</li>
+        <li><strong>Confirm the socket is RCD protected</strong> before you hand the machine back — particularly a front loader with an element sitting in water. See <a href="home-wiring.html">House wiring: L/N/G</a> for how to check.</li>
+        <li><strong>Discharge the large board capacitor with a 100 W lamp every time</strong> before touching or soldering. 300 V DC lingers for minutes after unplugging, and never short it with a screwdriver.</li>
+        <li><strong>Do an insulation check before returning it:</strong> heater terminals and motor terminals against the steel chassis <strong>must all read OL</strong>. Any resistance or beep means live leakage, and the machine does not go back.</li>
+        <li><strong>Photograph the wiring before disconnecting anything</strong> — especially the four capacitor wires on a twin tub. Swap the pairs and the motor will run the wrong way or refuse to start.</li>
+        <li><strong>Run a full cycle before handover</strong> — real water, all the way through wash, drain and spin. Listen for noises, look underneath for leaks, and verify the door or lid really does cut the machine when opened.</li>
+      </ul>
+    </div>
+  </div>
+  <!-- 9. ดาวน์โหลด -->
+  <div class="section">
+    <div class="section-title"><span class="th-only">เอกสารประกอบบทนี้</span><span class="en-only">Documents for This Lesson</span></div>
+    <div class="card">
+      <p class="th-only">ใบความรู้ทั้ง 4 ใบที่เป็นที่มาของบทนี้ถูกรวมเป็นเล่มเดียว 13 หน้า พร้อมสารบัญกระโดดตามหัวข้อ ดาวน์โหลดได้ในหมวด <strong>🛠️ งานซ่อม</strong> ของหน้าดาวน์โหลด:</p>
+      <p class="en-only">All four source sheets behind this lesson are bound into a single 13-page document with bookmarks, in the <strong>🛠️ Repair</strong> section of the downloads page:</p>
+      <ul class="content-list th-only">
+        <li><a href="downloads.html?cat=repair&amp;file=pdf/workshop/%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B9%80%E0%B8%8A%E0%B9%87%E0%B8%84_%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%8B%E0%B8%B1%E0%B8%81%E0%B8%9C%E0%B9%89%E0%B8%B2.pdf"><strong>ตรวจเช็คเครื่องซักผ้า (รวม 4 ใบ)</strong></a> — เครื่อง 2 ถัง · ฝาบน · ฝาหน้า · วงจรบอร์ดควบคุม</li>
+      </ul>
+      <ul class="content-list en-only">
+        <li><a href="downloads.html?cat=repair&amp;file=pdf/workshop/%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B9%80%E0%B8%8A%E0%B9%87%E0%B8%84_%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%8B%E0%B8%B1%E0%B8%81%E0%B8%9C%E0%B9%89%E0%B8%B2.pdf"><strong>Washing Machine Inspection Sheets (4 in 1)</strong></a> — twin tub · top load · front load · control board</li>
+      </ul>
+      <p class="th-only" style="margin-top:.8rem">บทเรียนที่เกี่ยวข้อง: <a href="switching-psu.html">ภาคจ่ายไฟสวิตชิ่ง</a> (ภาคจ่ายไฟบนบอร์ด) · <a href="thyristor.html">ไทริสเตอร์ SCR/TRIAC</a> (ไตรแอคที่ขับโหลด) · <a href="igbt.html">IGBT</a> (ทรานซิสเตอร์กำลังในโมดูล IPM) · <a href="inductor.html">ตัวเหนี่ยวนำ</a> (รีแอคเตอร์) · <a href="relay.html">รีเลย์</a> · <a href="home-wiring.html">ระบบไฟบ้าน L/N/G</a> (สายดินและเบรกเกอร์กันดูด)</p>
+      <p class="en-only" style="margin-top:.8rem">Related lessons: <a href="switching-psu.html">Switching power supplies</a> (the supply on the board) · <a href="thyristor.html">Thyristors: SCR/TRIAC</a> (the triacs driving the loads) · <a href="igbt.html">IGBT</a> (the power transistors inside an IPM) · <a href="inductor.html">Inductors</a> (the reactor) · <a href="relay.html">Relays</a> · <a href="home-wiring.html">House wiring: L/N/G</a> (earthing and RCDs)</p>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<footer><strong class="th-only">สื่อการเรียนการสอน วิชาไฟฟ้าและอิเล็กทรอนิกส์</strong><strong class="en-only">Teaching Materials: Electricity &amp; Electronics</strong></footer>
+<script>const CURRENT_PAGE='repair-washing-machine';</script>
+<script src="js/nav.js"></script>
+</body>
+</html>
