@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทที่ 1 ESP32 มีขาอะไรบ้าง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<p><a href="index.html">← กลับหน้าบทเรียน</a></p>
+<h1>บทที่ 1 ESP32 มีขาอะไรบ้าง</h1>
+<p>ก่อนต่อวงจร ต้องรู้ก่อนว่าขาไหนใช้ทำอะไร และขาไหนไม่ควรแตะ</p>
+</div></header>
+<main>
+<h2>ภาพรวม</h2>
+<p>ขาของ ESP32 ส่วนใหญ่เรียกว่า <strong>GPIO</strong> (General Purpose Input/Output) คือขาที่ตั้งให้เป็นขาเข้าหรือขาออกดิจิทัลได้ นอกจากนี้หลายขายังมีหน้าที่พิเศษเพิ่ม เช่น อ่านค่าอนาล็อก (ADC) หรือสื่อสารแบบ I2C/SPI/UART จำนวนขาบนบอร์ดต่างกันตามรุ่น (เช่น 30 ขา หรือ 38 ขา) แต่หมายเลข GPIO ใช้ชุดเดียวกัน ให้ดูชื่อที่พิมพ์บนบอร์ดเป็นหลัก</p>
+<div class="note"><strong>จำไว้ 3 ข้อ</strong><br>1) ระดับแรงดันของขา GPIO คือ <strong>3.3V</strong> ไม่ทนไฟ 5V<br>2) GPIO 34, 35, 36, 39 เป็น <strong>ขาเข้าอย่างเดียว</strong><br>3) GPIO 6–11 ต่อกับหน่วยความจำแฟลช <strong>อย่าใช้</strong></div>
+<div class="warn"><strong>ระวัง:</strong> การป้อน 5V เข้าขา GPIO ตรง ๆ อาจทำให้ชิปเสียหาย ถ้าต้องอ่านสัญญาณ 5V ให้ใช้วงจรแบ่งแรงดันหรือโมดูลแปลงระดับสัญญาณ</div>
+
+<h2>ตารางขา</h2>
+<p>กดปุ่มเพื่อกรองดูตามหน้าที่</p>
+<div class="filters" role="group" aria-label="กรองตามหน้าที่">
+<button data-f="all" aria-pressed="true">ทั้งหมด</button>
+<button data-f="adc" aria-pressed="false">ADC</button>
+<button data-f="dac" aria-pressed="false">DAC</button>
+<button data-f="touch" aria-pressed="false">Touch</button>
+<button data-f="bus" aria-pressed="false">I2C / SPI / UART</button>
+<button data-f="caution" aria-pressed="false">ขาที่ต้องระวัง</button>
+</div>
+<div class="tw"><table>
+<thead><tr><th>GPIO</th><th>สถานะ</th><th>หน้าที่ / หมายเหตุ</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p style="color:var(--mut);font-size:.9rem">ข้อมูลอ้างอิงบอร์ด ESP32 DevKit ทั่วไป หน้าที่เริ่มต้นของ I2C/SPI/UART เปลี่ยนไปใช้ขาอื่นได้ในโค้ด ขอให้ตรวจสอบกับ datasheet และผังขาของบอร์ดรุ่นที่ใช้อีกครั้ง</p>
+
+<h2 style="margin-top:2rem">สรุปที่ควรจำ</h2>
+<ul>
+<li>ขาที่ใช้ได้สบายใจสำหรับงานทั่วไป: 4, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33</li>
+<li>ขา 0, 2, 5, 12, 15 เป็นขา strapping ตอนเปิดเครื่องระดับสัญญาณมีผลต่อการบูต ถ้าต่ออุปกรณ์แล้วบอร์ดไม่ยอมบูตหรืออัปโหลดไม่ได้ ให้สงสัยขากลุ่มนี้ก่อน</li>
+<li>ADC2 (เช่น GPIO 4, 12–15, 25–27) ใช้ไม่ได้ขณะเปิด Wi-Fi ถ้าต้องอ่านอนาล็อกพร้อม Wi-Fi ให้ใช้ ADC1 (GPIO 32–39)</li>
+<li>ขาแต่ละขาจ่ายกระแสได้จำกัด อย่าต่อมอเตอร์หรือรีเลย์ตรง ๆ ให้ผ่านทรานซิสเตอร์หรือโมดูลขับเสมอ</li>
+</ul>
+
+<nav class="pager"><a href="index.html">← สารบัญ</a><span style="color:var(--mut)">บทถัดไป เร็ว ๆ นี้</span></nav>
+</main>
+<footer>จัดทำโดยครูแบงค์ ประเวศ</footer>
+<script>
+var P=[
+["0","str","ขา strapping, ปุ่ม BOOT, Touch1, ADC2","caution touch adc"],
+["1","bad","UART0 TX (สื่อสารกับคอมพิวเตอร์) ไม่ควรใช้ขณะอัปโหลดโค้ด","caution bus"],
+["2","str","ขา strapping, LED บนบอร์ดหลายรุ่น, Touch2, ADC2","caution touch adc"],
+["3","bad","UART0 RX (สื่อสารกับคอมพิวเตอร์) ไม่ควรใช้ขณะอัปโหลดโค้ด","caution bus"],
+["4","ok","ใช้งานทั่วไป, Touch0, ADC2","touch adc"],
+["5","str","ขา strapping, SPI (VSPI) CS","caution bus"],
+["6–11","bad","ต่อกับแฟลชภายใน ห้ามใช้","caution"],
+["12","str","ขา strapping (ถ้าเป็น HIGH ตอนบูตอาจบูตไม่ขึ้น), Touch5, ADC2","caution touch adc"],
+["13","ok","ใช้งานทั่วไป, Touch4, ADC2","touch adc"],
+["14","ok","ใช้งานทั่วไป, Touch6, ADC2","touch adc"],
+["15","str","ขา strapping, Touch3, ADC2","caution touch adc"],
+["16","ok","UART2 RX","bus"],
+["17","ok","UART2 TX","bus"],
+["18","ok","SPI (VSPI) SCK","bus"],
+["19","ok","SPI (VSPI) MISO","bus"],
+["21","ok","I2C SDA","bus"],
+["22","ok","I2C SCL","bus"],
+["23","ok","SPI (VSPI) MOSI","bus"],
+["25","ok","DAC1 (เอาต์พุตอนาล็อก), ADC2","dac adc"],
+["26","ok","DAC2 (เอาต์พุตอนาล็อก), ADC2","dac adc"],
+["27","ok","ใช้งานทั่วไป, Touch7, ADC2","touch adc"],
+["32","ok","ใช้งานทั่วไป, Touch9, ADC1","touch adc"],
+["33","ok","ใช้งานทั่วไป, Touch8, ADC1","touch adc"],
+["34","in","ขาเข้าอย่างเดียว, ADC1, ไม่มี pull-up/pull-down ภายใน","adc caution"],
+["35","in","ขาเข้าอย่างเดียว, ADC1, ไม่มี pull-up/pull-down ภายใน","adc caution"],
+["36 (VP)","in","ขาเข้าอย่างเดียว, ADC1, ไม่มี pull-up/pull-down ภายใน","adc caution"],
+["39 (VN)","in","ขาเข้าอย่างเดียว, ADC1, ไม่มี pull-up/pull-down ภายใน","adc caution"]
+];
+var L={ok:["ใช้ได้","t-ok"],in:["เข้าอย่างเดียว","t-in"],bad:["ไม่ควรใช้","t-bad"],str:["strapping","t-str"]};
+var body=document.getElementById("rows"),btns=document.querySelectorAll(".filters button");
+function draw(f){body.innerHTML="";P.forEach(function(p){
+ if(f!=="all"&&p[3].split(" ").indexOf(f)<0)return;
+ var tr=document.createElement("tr");
+ tr.innerHTML='<td class="g">'+p[0]+'</td><td><span class="tag '+L[p[1]][1]+'">'+L[p[1]][0]+'</span></td><td>'+p[2]+'</td>';
+ body.appendChild(tr);});}
+btns.forEach(function(b){b.addEventListener("click",function(){
+ btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
+ b.setAttribute("aria-pressed","true");draw(b.dataset.f);});});
+draw("all");
+</script>
+</body>
+</html>
