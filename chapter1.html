@@ -5,20 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>บทที่ 1 ESP32 มีขาอะไรบ้าง</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="in">
-<p><a href="index.html">← กลับหน้าบทเรียน</a></p>
-<h1>บทที่ 1 ESP32 มีขาอะไรบ้าง</h1>
-<p>ก่อนต่อวงจร ต้องรู้ก่อนว่าขาไหนใช้ทำอะไร และขาไหนไม่ควรแตะ</p>
-</div></header>
+<header class="hero small"><div class="in"><h1>บทที่ 1 ESP32 มีขาอะไรบ้าง</h1><p>ก่อนต่อวงจร ต้องรู้ก่อนว่าขาไหนใช้ทำอะไร และขาไหนไม่ควรแตะ</p></div></header>
 <main>
 <h2>ภาพรวม</h2>
 <p>ขาของ ESP32 ส่วนใหญ่เรียกว่า <strong>GPIO</strong> (General Purpose Input/Output) คือขาที่ตั้งให้เป็นขาเข้าหรือขาออกดิจิทัลได้ นอกจากนี้หลายขายังมีหน้าที่พิเศษเพิ่ม เช่น อ่านค่าอนาล็อก (ADC) หรือสื่อสารแบบ I2C/SPI/UART จำนวนขาบนบอร์ดต่างกันตามรุ่น (เช่น 30 ขา หรือ 38 ขา) แต่หมายเลข GPIO ใช้ชุดเดียวกัน ให้ดูชื่อที่พิมพ์บนบอร์ดเป็นหลัก</p>
-<div class="note"><strong>จำไว้ 3 ข้อ</strong><br>1) ระดับแรงดันของขา GPIO คือ <strong>3.3V</strong> ไม่ทนไฟ 5V<br>2) GPIO 34, 35, 36, 39 เป็น <strong>ขาเข้าอย่างเดียว</strong><br>3) GPIO 6–11 ต่อกับหน่วยความจำแฟลช <strong>อย่าใช้</strong></div>
-<div class="warn"><strong>ระวัง:</strong> การป้อน 5V เข้าขา GPIO ตรง ๆ อาจทำให้ชิปเสียหาย ถ้าต้องอ่านสัญญาณ 5V ให้ใช้วงจรแบ่งแรงดันหรือโมดูลแปลงระดับสัญญาณ</div>
+<div class="box note"><strong>จำไว้ 3 ข้อ</strong><br>1) ระดับแรงดันของขา GPIO คือ <strong>3.3V</strong> ไม่ทนไฟ 5V<br>2) GPIO 34, 35, 36, 39 เป็น <strong>ขาเข้าอย่างเดียว</strong><br>3) GPIO 6–11 ต่อกับหน่วยความจำแฟลช <strong>อย่าใช้</strong></div>
+<div class="box warn"><strong>ระวัง:</strong> การป้อน 5V เข้าขา GPIO ตรง ๆ อาจทำให้ชิปเสียหาย ถ้าต้องอ่านสัญญาณ 5V ให้ใช้วงจรแบ่งแรงดันหรือโมดูลแปลงระดับสัญญาณ</div>
 
 <h2>ตารางขา</h2>
 <p>กดปุ่มเพื่อกรองดูตามหน้าที่</p>
@@ -44,9 +40,9 @@
 <li>ขาแต่ละขาจ่ายกระแสได้จำกัด อย่าต่อมอเตอร์หรือรีเลย์ตรง ๆ ให้ผ่านทรานซิสเตอร์หรือโมดูลขับเสมอ</li>
 </ul>
 
-<nav class="pager"><a href="index.html">← สารบัญ</a><span style="color:var(--mut)">บทถัดไป เร็ว ๆ นี้</span></nav>
+<div class="pager"><a href="index.html">← สารบัญ</a><span style="color:var(--mut)">บทถัดไป เร็ว ๆ นี้</span></div>
 </main>
-<footer>จัดทำโดยครูแบงค์ ประเวศ</footer>
+<footer>สื่อการเรียนการสอน IoT & ESP32 · จัดทำโดยครูแบงค์ ประเวศ</footer>
 <script>
 var P=[
 ["0","str","ขา strapping, ปุ่ม BOOT, Touch1, ADC2","caution touch adc"],
@@ -89,5 +85,6 @@ btns.forEach(function(b){b.addEventListener("click",function(){
  b.setAttribute("aria-pressed","true");draw(b.dataset.f);});});
 draw("all");
 </script>
+<script src="app.js"></script>
 </body>
 </html>
